@@ -349,7 +349,7 @@ getLocalValue("linked").then(async (linked) => {
 
             bsAlert(
               chrome.i18n.getMessage("titleError"), 
-              chrome.i18n.getMessage("errorMessageCommunicationFailure") + "<br><code>Error: " + response.error + "</code>").then(_ => {
+              chrome.i18n.getMessage("errorMessageCommunicationFailure") + "<br><code>Error: " + escapeHtml(response.error) + "</code>").then(_ => {
               window.close();
             });
             return STOP_POLLING;
@@ -483,7 +483,7 @@ getLocalValue("linked").then(async (linked) => {
                   console.error("Failed to download vault backup:", downloadError);
                   await bsAlert(
                     chrome.i18n.getMessage("titleError"),
-                    chrome.i18n.getMessage("errorMessageCommunicationFailure") + "<br><code>Error: " + errorMessage + "</code>"
+                    chrome.i18n.getMessage("errorMessageCommunicationFailure") + "<br><code>Error: " + escapeHtml(errorMessage) + "</code>"
                   );
                 }
               }
@@ -570,7 +570,7 @@ getLocalValue("linked").then(async (linked) => {
           }
 
           bsConfirm(
-            chrome.i18n.getMessage("lblCredential") + " '" + credential.name + "'", 
+            escapeHtml(chrome.i18n.getMessage("lblCredential") + " '" + (credential.name || "") + "'"), 
             `
             <div class="container text-left">
                 <div class="row">
@@ -581,7 +581,7 @@ getLocalValue("linked").then(async (linked) => {
                   </div>
                   <div class="col-8">
                     <div class="mb-1">
-                      <a target="_blank" href="${credential.website}">${credential.website}</a>
+                      ${renderExternalUrlHtml(credential.website)}
                     </div>
                   </div>
                 
@@ -596,7 +596,7 @@ getLocalValue("linked").then(async (linked) => {
                   </div>
                   <div class="col-8">
                     <div class="mb-1">
-                      <b>${credential.user}</b>
+                      <b>${escapeHtml(credential.user)}</b>
                     </div>
                   </div>
                 

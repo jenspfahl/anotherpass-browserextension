@@ -38,7 +38,7 @@ getLocalValue("linked").then((linked) => {
         let webClientId;
         if (relink) {
           document.getElementById("headline").innerHTML = chrome.i18n.getMessage("titleAppReLinking");
-          document.getElementById("instruction").innerHTML = chrome.i18n.getMessage("messageAppReLinking", ["<b>" + currentVaultId + "</b>"]);
+          document.getElementById("instruction").innerHTML = chrome.i18n.getMessage("messageAppReLinking", ["<b>" + escapeHtml(currentVaultId) + "</b>"]);
           webClientId = await getLocalValue("web_client_id");
         }
         else {
@@ -205,7 +205,7 @@ async function linkApp(relink, webClientId) {
               console.error("linking error from server: " + response.error);
               bsAlert(
                 chrome.i18n.getMessage("titleError"),
-                chrome.i18n.getMessage("errorMessageAppHostUnreachable") + "<br><code>Error: " + response.error + "</code>");
+                chrome.i18n.getMessage("errorMessageAppHostUnreachable") + "<br><code>Error: " + escapeHtml(response.error) + "</code>");
               
             }
             else {
@@ -242,8 +242,8 @@ async function linkApp(relink, webClientId) {
                 chrome.i18n.getMessage("titleError"),
                 chrome.i18n.getMessage("errorMessageAppVaultDiffers",
                 [
-                  "<b>" + appVaultId + "</b>",
-                  "<b>" + currentVaultId + "</b>"
+                  "<b>" + escapeHtml(appVaultId) + "</b>",
+                  "<b>" + escapeHtml(currentVaultId) + "</b>"
                 ])).then(_ => {
                 window.close();
               });
@@ -262,8 +262,8 @@ async function linkApp(relink, webClientId) {
             const publicKeyFingerprint = await getPublicKeyShortenedFingerprint(appPublicKey);
 
             bsConfirm(
-              chrome.i18n.getMessage("titleConfirmAppLink", "<b>" + webClientId + "</b>"), 
-              chrome.i18n.getMessage("messageConfirmAppLink", "<h1 class=\"fingerprint\">" + publicKeyFingerprint + "</h1>"),
+              chrome.i18n.getMessage("titleConfirmAppLink", "<b>" + escapeHtml(webClientId) + "</b>"), 
+              chrome.i18n.getMessage("messageConfirmAppLink", "<h1 class=\"fingerprint\">" + escapeHtml(publicKeyFingerprint) + "</h1>"),
               chrome.i18n.getMessage("lblConfirmAppLinkYesSame"),
               chrome.i18n.getMessage("lblConfirmAppLinkNoDifferent")
             )
@@ -295,8 +295,8 @@ async function linkApp(relink, webClientId) {
                   chrome.i18n.getMessage("titleSuccess"),
                   chrome.i18n.getMessage(
                     "successMessageAppLink",
-                    [ "<b>" + appVaultId + "</b>", 
-                     "<b class=\"fingerprint\">" + webClientId + "</b>"])).then(_ => {
+                    [ "<b>" + escapeHtml(appVaultId) + "</b>", 
+                     "<b class=\"fingerprint\">" + escapeHtml(webClientId) + "</b>"])).then(_ => {
                   window.close();
                 });
               }
@@ -318,9 +318,10 @@ async function linkApp(relink, webClientId) {
         },
         error => {
           console.error("unknown linking error from server: ", error);
+          const errorMessage = error && error.message ? error.message : String(error);
           bsAlert(
             chrome.i18n.getMessage("titleError"),
-            chrome.i18n.getMessage("errorMessageAppUnknownError") + "<br><code>Error: " + response.error + "</code>");
+            chrome.i18n.getMessage("errorMessageAppUnknownError") + "<br><code>Error: " + escapeHtml(errorMessage) + "</code>");
           document.getElementById("next").disabled = false;
           document.getElementById("host").disabled = false;
           document.getElementById("port").disabled = false;

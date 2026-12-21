@@ -264,34 +264,33 @@ function updateVaultUi(unlocked) {
 
 
 function renderCredential(credential, list) {
-  let uuid = credential.uid;
+  const uuid = credential.uid;
+  const displayName = credential.name ? String(credential.name).substring(0, 25) : "";
 
   const li = document.createElement("li");
 
-  let searchable = credential.name.trim().toLowerCase();
+  let searchable = (credential.name || "").trim().toLowerCase();
   if (credential.website) {
     searchable = searchable + " " + credential.website.trim().toLowerCase();
   }
   li.setAttribute("searchable", searchable);
 
   li.classList.add("no-bullets");
-  li.innerHTML = `
-      <div class="nav-link my-1 mr-3">
-        <button id="credential_button_${uuid}" class="btn">
-        ${credential.name.substring(0, 25)}
-        </button>
-      </div>
-    `;
-  list.appendChild(li);
 
-  document.addEventListener("click", async (e) => {
+  const div = document.createElement("div");
+  div.className = "nav-link my-1 mr-3";
 
-    if (e.target.id === "credential_button_" + uuid) {
-      sendPasteCredentialMessage(credential.uid);
-    }
-
-
+  const button = document.createElement("button");
+  button.id = "credential_button_" + uuid;
+  button.className = "btn";
+  button.textContent = displayName;
+  button.addEventListener("click", () => {
+    sendPasteCredentialMessage(credential.uid);
   });
+
+  div.appendChild(button);
+  li.appendChild(div);
+  list.appendChild(li);
 }
 
 
@@ -299,9 +298,9 @@ function renderSection(text, list) {
 
   const li = document.createElement("li");
   li.classList.add("no-bullets");
-  li.innerHTML = `
-  <b>${text}</b>
-    `;
+  const b = document.createElement("b");
+  b.textContent = text || "";
+  li.appendChild(b);
   list.appendChild(li);
   
 }
@@ -310,7 +309,7 @@ function renderLine(list) {
 
   const li = document.createElement("li");
   li.classList.add("no-bullets");
-  li.innerHTML = `<hr>`;
+  li.appendChild(document.createElement("hr"));
   list.appendChild(li);
   
 }

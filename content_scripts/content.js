@@ -2,7 +2,7 @@
 
 console.debug("app content inject");
 
-let _dialog, _x, _y, _url, popupOpen;
+let _dialog, _x, _y, _url, _activeInput, popupOpen;
 
 const usernameFields = [];
 const passwordFields = [];
@@ -101,6 +101,7 @@ getTemporaryKey("linked").then(async (linked) => {
 
       if (msg.action === "paste_credential") {
         pasteCredential(msg.password, msg.user, msg.otp);
+        _activeInput = null;
 
         if (_dialog) {
           popupOpen = false;
@@ -110,8 +111,9 @@ getTemporaryKey("linked").then(async (linked) => {
       if (msg.action === "get_username_from_field") {
 
         let username;
-        for (var i = 0; i < usernameFields.length; i++) {
-          const usernameValue = usernameFields[i].value;
+        const candidates = scopeFieldsToActiveContext(usernameFields);
+        for (var i = 0; i < candidates.length; i++) {
+          const usernameValue = candidates[i].value;
           console.debug("check user " + usernameValue);
 
           if (usernameValue !== undefined && usernameValue !== null && usernameValue.trim().length > 0) {
@@ -124,6 +126,7 @@ getTemporaryKey("linked").then(async (linked) => {
         sendResponse({user: username});
       }
       if (msg.action === "close_credential_dialog") {
+        _activeInput = null;
         if (_dialog) {
           popupOpen = false;
           _dialog.close();
@@ -139,7 +142,9 @@ getTemporaryKey("linked").then(async (linked) => {
       }
       if (msg.action === "open_credential_dialog") {
         const input = document.activeElement;
-        openPopup(input.offsetLeft, input.offsetHeight, input);
+        if (input && input.nodeName && input.nodeName.toLowerCase() === "input") {
+          openPopup(input.offsetLeft, input.offsetHeight, input);
+        }
       }
     }
 
@@ -163,16 +168,47 @@ getTemporaryKey("linked").then(async (linked) => {
       }
     }
 
+    function isFieldFillable(field) {
+      if (!field || !field.isConnected || field.disabled || field.readOnly) {
+        return false;
+      }
+      const style = window.getComputedStyle(field);
+      if (!style || style.display === "none" || style.visibility === "hidden" || style.visibility === "collapse") {
+        return false;
+      }
+      let current = field;
+      while (current && current.nodeType === Node.ELEMENT_NODE) {
+        const currentStyle = window.getComputedStyle(current);
+        if (currentStyle && parseFloat(currentStyle.opacity) === 0) {
+          return false;
+        }
+        current = current.parentElement;
+      }
+      const rect = field.getBoundingClientRect();
+      return field.getClientRects().length > 0 && rect.width >= 4 && rect.height >= 4;
+    }
+
+    function scopeFieldsToActiveContext(fields) {
+      const fillable = fields.filter(isFieldFillable);
+      if (_activeInput && _activeInput.isConnected) {
+        if (_activeInput.form) {
+          return fillable.filter(field => field.form === _activeInput.form);
+        }
+        return fillable.filter(field => !field.form);
+      }
+      return fillable;
+    }
+
     function pasteCredential(password, user, otp) {
 
-      passwordFields.forEach(field => {
+      scopeFieldsToActiveContext(passwordFields).forEach(field => {
         field.value = password;
         setNativeValue(field, password);
         field.dispatchEvent(new Event('input', { bubbles: true }));
       });
 
       if (user && user.trim().length > 0) {
-        usernameFields.forEach(field => {
+        scopeFieldsToActiveContext(usernameFields).forEach(field => {
           field.value = user;
           setNativeValue(field, user);
           field.dispatchEvent(new Event('input', { bubbles: true }));
@@ -180,7 +216,7 @@ getTemporaryKey("linked").then(async (linked) => {
       }
 
       if (otp && otp.trim().length > 0) {
-        otpFields.forEach(field => {
+        scopeFieldsToActiveContext(otpFields).forEach(field => {
           field.value = otp;
           setNativeValue(field, otp);
           field.dispatchEvent(new Event('input', { bubbles: true }));
@@ -205,30 +241,38 @@ function addButton(input, renderIcons, opacityOfContentIcon, positionOfContentIc
   console.debug("input.nodeName", input.nodeName);
 
   if (input.type == "password") {
-    passwordFields.push(input);
-    console.log("Add to password fields", input);
+    if (!passwordFields.includes(input)) {
+      passwordFields.push(input);
+      console.log("Add to password fields", input);
+    }
   }
   else if (input.nodeName.toLowerCase() === "input"
     && (input.type.toLowerCase() === "text" || input.type.toLowerCase() === "email")
-    && (checkUsernameField(input.type)
+    && ((input.autocomplete && (input.autocomplete.toLowerCase().includes("username") || input.autocomplete.toLowerCase().includes("email")))
+      || checkUsernameField(input.type)
       || checkUsernameField(input.id)
-      || checkUsernameField(input.class)
+      || checkUsernameField(input.className)
       || checkUsernameField(input.name)
       || checkUsernameField(input.placeholder)
     )) {
-    console.log("Add to username fields", input);
-    usernameFields.push(input);
+    if (!usernameFields.includes(input)) {
+      console.log("Add to username fields", input);
+      usernameFields.push(input);
+    }
   }
   else if (input.nodeName.toLowerCase() === "input"
-    && (input.type.toLowerCase() === "text" || input.type.toLowerCase() === "email")
-    && (checkOtpField(input.type)
+    && (input.type.toLowerCase() === "text" || input.type.toLowerCase() === "email" || input.type.toLowerCase() === "tel" || input.type.toLowerCase() === "number")
+    && ((input.autocomplete && input.autocomplete.toLowerCase() === "one-time-code")
+      || checkOtpField(input.type)
       || checkOtpField(input.id)
-      || checkOtpField(input.class)
+      || checkOtpField(input.className)
       || checkOtpField(input.name)
       || checkOtpField(input.placeholder)
     )) {
-    console.log("Add to username fields", input);
-    otpFields.push(input);
+    if (!otpFields.includes(input)) {
+      console.log("Add to otp fields", input);
+      otpFields.push(input);
+    }
   }
   else {
     return;
@@ -285,29 +329,38 @@ function addButton(input, renderIcons, opacityOfContentIcon, positionOfContentIc
 
 
 
+const NON_USERNAME_FIELD_PATTERN = /(^|[^a-z0-9])(comment|feedback|search|query|filter|author)([^a-z0-9]|$)/;
+const USERNAME_FIELD_PATTERN = /(^|[^a-z0-9])(login|e?-?mail|emailaddress|user(name|id|login)?|account(name|id)?)([^a-z0-9]|$)/;
+
+const NON_OTP_CODE_PATTERN = /(^|[^a-z0-9])(postal|zip|country|area|coupon|promo|discount|referral|invite|gift|voucher|currency|language|product|order|tracking|bar|qr|color|hex|error|status|course|source)([^a-z0-9]|$)/;
+const OTP_FIELD_PATTERN = /(^|[^a-z0-9])(otp|totp|hotp|2fa|mfa|onetime|one-time|one_time|passcode|pincode|code)([^a-z0-9]|$)/;
+
+function normalizeFieldAttribute(field) {
+  return field.replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase();
+}
+
 function checkUsernameField(field) {
-  if (!field) {
+  if (!field || typeof field !== "string") {
     return false;
   }
-  const string = field.toString().toLowerCase();
+  const string = normalizeFieldAttribute(field);
   console.debug("check user field", string);
-  return (string.includes("login")
-    || string.includes("email")
-    || string.includes("user")
-    || string.includes("account")
-  )
+  if (NON_USERNAME_FIELD_PATTERN.test(string)) {
+    return false;
+  }
+  return USERNAME_FIELD_PATTERN.test(string);
 }
 
 function checkOtpField(field) {
-  if (!field) {
+  if (!field || typeof field !== "string") {
     return false;
   }
-  const string = field.toString().toLowerCase();
+  const string = normalizeFieldAttribute(field);
   console.debug("check otp field", string);
-  return (string.includes("otp")
-    || string.includes("onetime")
-    || string.includes("code")
-  )
+  if (NON_OTP_CODE_PATTERN.test(string)) {
+    return false;
+  }
+  return OTP_FIELD_PATTERN.test(string) || string.includes("onetime") || string.includes("otp");
 }
 
 
@@ -343,6 +396,7 @@ const showCredentialModal = (x, y, url) => {
       iframe.frameBorder = 0;
       dialog.querySelector("button").addEventListener("click", () => {
         popupOpen = false;
+        _activeInput = null;
         dialog.close();
       });
     
@@ -362,6 +416,7 @@ const showCredentialModal = (x, y, url) => {
 
 async function openPopup(posX, posY, input) {
   popupOpen = true;
+  _activeInput = input;
   input.focus();
 
   const w = window.innerWidth;

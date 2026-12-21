@@ -428,3 +428,47 @@ function translateThemeValue(string) {
     return chrome.i18n.getMessage("lblSettingsColorThemeAuto");
   }
 }
+
+function escapeHtml(value) {
+  if (value === null || value === undefined) {
+    return "";
+  }
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function sanitizeHttpUrl(url) {
+  if (!url || typeof url !== "string") {
+    return null;
+  }
+  const trimmed = url.trim();
+  if (!trimmed) {
+    return null;
+  }
+  try {
+    const normalized = trimmed.includes("://") ? trimmed : "https://" + trimmed;
+    const parsed = new URL(normalized);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      return parsed.href;
+    }
+  } catch (e) {
+    return null;
+  }
+  return null;
+}
+
+function renderExternalUrlHtml(url) {
+  if (!url) {
+    return "";
+  }
+  const safeHref = sanitizeHttpUrl(url);
+  const displayText = escapeHtml(url);
+  if (!safeHref) {
+    return displayText;
+  }
+  return `<a target="_blank" rel="noopener noreferrer" href="${escapeHtml(safeHref)}">${displayText}</a>`;
+}

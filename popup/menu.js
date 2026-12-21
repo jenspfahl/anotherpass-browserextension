@@ -181,7 +181,7 @@ getLocalValue("linked").then(async (linked) => {
 
       bsConfirm(
         chrome.i18n.getMessage("titleUnlinkFromApp"), 
-        chrome.i18n.getMessage("messageUnlinkFromApp", "<b class=\"fingerprint_medium\">" + webClientId + "</b>"),
+        chrome.i18n.getMessage("messageUnlinkFromApp", "<b class=\"fingerprint_medium\">" + escapeHtml(webClientId) + "</b>"),
         chrome.i18n.getMessage("lblUnlink")
       )
       .then((decision) => {
@@ -194,7 +194,7 @@ getLocalValue("linked").then(async (linked) => {
 
             bsAlert(
               chrome.i18n.getMessage("titleSuccess"), 
-              chrome.i18n.getMessage("successMessageUnlockLocalVault", "<b class=\"fingerprint_medium\">" + webClientId + "</b>")).then(_ => {
+              chrome.i18n.getMessage("successMessageUnlockLocalVault", "<b class=\"fingerprint_medium\">" + escapeHtml(webClientId) + "</b>")).then(_ => {
               window.close();
             });
 
@@ -397,11 +397,11 @@ getLocalValue("linked").then(async (linked) => {
       const baseKeyAsArray = await aesKeyToArray(baseKey);
       const baseKeyFingerprint = await sha256(baseKeyAsArray);
 
-      bsAlert(chrome.i18n.getMessage("titleLinkDetails", "<b class=\"fingerprint_medium\">" + webClientId + "</b>"), `
+      bsAlert(chrome.i18n.getMessage("titleLinkDetails", "<b class=\"fingerprint_medium\">" + escapeHtml(webClientId) + "</b>"), `
       <div class="container">
-        App Public Key Fingerprint: <b class=\"fingerprint_small font-monospace\">${appKeyFingerprint}</b>&nbsp;&nbsp;<br>
-        Device Public Key Fingerprint: <b class=\"fingerprint_small font-monospace\">${clientPublicKeyFingerprint}</b>&nbsp;&nbsp;<br>
-        Shared Secret Fingerprint: <b class=\"fingerprint_small font-monospace\">${bytesToHex(baseKeyFingerprint, ":")}</b>&nbsp;&nbsp;<br>
+        App Public Key Fingerprint: <b class=\"fingerprint_small font-monospace\">${escapeHtml(appKeyFingerprint)}</b>&nbsp;&nbsp;<br>
+        Device Public Key Fingerprint: <b class=\"fingerprint_small font-monospace\">${escapeHtml(clientPublicKeyFingerprint)}</b>&nbsp;&nbsp;<br>
+        Shared Secret Fingerprint: <b class=\"fingerprint_small font-monospace\">${escapeHtml(bytesToHex(baseKeyFingerprint, ":"))}</b>&nbsp;&nbsp;<br>
       </div>
       `);
     }
@@ -454,15 +454,19 @@ getLocalValue("linked").then(async (linked) => {
         }
             
         const isNewServerRow = index == 0;
+        const safeCurrentServer = escapeHtml(currentServer);
+        const safeServerHost = escapeHtml(server.host);
+        const safeServerDescription = escapeHtml(server.description);
+        const safeHostTooltip = escapeHtml(hostTooltip);
         if (isNewServerRow) {
           const htmlLine = `
           <h8> - ${chrome.i18n.getMessage("lblCurrentHostAddress")} -</h8>
-          <div id="server_row_${currentServer}" class="row mh-0 ph-0 mb-2">
+          <div id="server_row_${safeCurrentServer}" class="row mh-0 ph-0 mb-2">
             <div class="col-6">
-              <input id="server_host_${currentServer}" value="${server.host}" title="${hostTooltip}" class="form-control input-sm" type="text" placeholder="${chrome.i18n.getMessage("lblAppHost")}" aria-label="IP address or hostame">
+              <input id="server_host_${safeCurrentServer}" value="${safeServerHost}" title="${safeHostTooltip}" class="form-control input-sm" type="text" placeholder="${chrome.i18n.getMessage("lblAppHost")}" aria-label="IP address or hostame">
             </div>
             <div class="col-4">
-              <input id="server_description_${currentServer}" value="${server.description}" class="form-control input-sm" type="text" placeholder="${chrome.i18n.getMessage("lblNotes")}" aria-label="server notes">
+              <input id="server_description_${safeCurrentServer}" value="${safeServerDescription}" class="form-control input-sm" type="text" placeholder="${chrome.i18n.getMessage("lblNotes")}" aria-label="server notes">
             </div>
           </div>
 
@@ -478,16 +482,16 @@ getLocalValue("linked").then(async (linked) => {
           }
 
           const htmlLine = `
-          <div id="server_row_${server.host}" class="row mh-0 ph-0 mb-2">
+          <div id="server_row_${safeServerHost}" class="row mh-0 ph-0 mb-2">
             <div class="col-6">
-              <input id="server_host_${server.host}" value="${server.host}" title="${hostTooltip}" class="form-control input-sm" type="text" placeholder="${chrome.i18n.getMessage("lblAppHost")}" aria-label="IP address or hostame">
+              <input id="server_host_${safeServerHost}" value="${safeServerHost}" title="${safeHostTooltip}" class="form-control input-sm" type="text" placeholder="${chrome.i18n.getMessage("lblAppHost")}" aria-label="IP address or hostame">
             </div>
             <div class="col-4">
-              <input id="server_description_${server.host}" value="${server.description}" class="form-control input-sm" type="text" placeholder="${chrome.i18n.getMessage("lblNotes")}" aria-label="server notes">
+              <input id="server_description_${safeServerHost}" value="${safeServerDescription}" class="form-control input-sm" type="text" placeholder="${chrome.i18n.getMessage("lblNotes")}" aria-label="server notes">
             </div>
             <div class="col-1">
-              <button id="delete_server_${server.host}" class="btn">
-                <span id="delete_server_${server.host}" class="material-icons-outlined size-24">
+              <button id="delete_server_${safeServerHost}" class="btn">
+                <span id="delete_server_${safeServerHost}" class="material-icons-outlined size-24">
                   delete
                 </span>
               </button>
@@ -544,7 +548,9 @@ getLocalValue("linked").then(async (linked) => {
             e.target.innerText = "";
             const row = document.getElementById("server_row_" + server.host);
             if (row) {
-              row.innerHTML = "<i> - " + chrome.i18n.getMessage("lblAddressMarkedForDeletion", server.host) + " - </i>";
+              const italic = document.createElement("i");
+              italic.textContent = " - " + chrome.i18n.getMessage("lblAddressMarkedForDeletion", server.host) + " - ";
+              row.replaceChildren(italic);
               serversToBeDeleted.push(server.host);
             }
           }
@@ -866,19 +872,21 @@ async function loadCredentials(clientKey) {
     }
     li.setAttribute("searchable", searchable);
     li.classList.add("no-bullets");
+    const safeUuid = escapeHtml(uuid);
+    const safeName = escapeHtml((credential.name || "").substring(0, 35));
     li.innerHTML = `
         <div class="nav-link my-1 mr-3">
-          <button id="credential_dropdown_${uuid}" class="btn">
-          ${credential.name.substring(0, 35)}
+          <button id="credential_dropdown_${safeUuid}" class="btn">
+          ${safeName}
           </button>
           <div class="btn-group float-end">
             <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
             </button>
             <ul class="dropdown-menu">
-              <button id="apply_${uuid}" class="btn dropdown-item" title="${chrome.i18n.getMessage("tooltipApplyCredentialToWebsite")}">${chrome.i18n.getMessage("lblApplyCredentialToWebsite")}</button>
-              <button id="syncWithApp_${uuid}" class="btn dropdown-item" title="${chrome.i18n.getMessage("tooltipSyncCredentialWithApp")}">${chrome.i18n.getMessage("lblSyncCredentialWithApp")}</button>
+              <button id="apply_${safeUuid}" class="btn dropdown-item" title="${chrome.i18n.getMessage("tooltipApplyCredentialToWebsite")}">${chrome.i18n.getMessage("lblApplyCredentialToWebsite")}</button>
+              <button id="syncWithApp_${safeUuid}" class="btn dropdown-item" title="${chrome.i18n.getMessage("tooltipSyncCredentialWithApp")}">${chrome.i18n.getMessage("lblSyncCredentialWithApp")}</button>
               <li><hr class="dropdown-divider"></li>
-              <button id="delete_${uuid}" class="btn dropdown-item" title="${chrome.i18n.getMessage("tooltipDeleteCredential")}">${chrome.i18n.getMessage("lblDeleteCredential")}</button>
+              <button id="delete_${safeUuid}" class="btn dropdown-item" title="${chrome.i18n.getMessage("tooltipDeleteCredential")}">${chrome.i18n.getMessage("lblDeleteCredential")}</button>
             </ul>
           </div>
         </div>
@@ -962,7 +970,7 @@ async function loadCredentials(clientKey) {
         }
 
         bsAlert(
-          chrome.i18n.getMessage("lblCredential")+ " '" + credential.name + "'",
+          escapeHtml(chrome.i18n.getMessage("lblCredential") + " '" + (credential.name || "") + "'"),
 
           `
             <div class="container text-left">
@@ -975,7 +983,7 @@ async function loadCredentials(clientKey) {
                 </div>
                 <div class="col-8">
                   <div class="mb-1">
-                    <small>${credential.readableUid}</small>
+                    <small>${escapeHtml(credential.readableUid)}</small>
                   </div>
                 </div> 
               </div>
@@ -988,7 +996,7 @@ async function loadCredentials(clientKey) {
                 </div>
                 <div class="col-8">
                   <div class="mb-1">
-                    <small>${credential.createdAt != undefined ? new Date(credential.createdAt).toLocaleString() : ""}</small>
+                    <small>${escapeHtml(credential.createdAt != undefined ? new Date(credential.createdAt).toLocaleString() : "")}</small>
                   </div>
                 </div> 
               </div>
@@ -1002,7 +1010,7 @@ async function loadCredentials(clientKey) {
                 </div>
                 <div class="col-8">
                   <div class="mb-1">
-                    <a target="_blank" href="${credential.website}">${credential.website}</a>
+                    ${renderExternalUrlHtml(credential.website)}
                   </div>
                 </div>
               </div>
@@ -1015,7 +1023,7 @@ async function loadCredentials(clientKey) {
                 </div>
                 <div class="col-8">
                   <div class="mb-1">
-                    <b>${credential.user}</b>
+                    <b>${escapeHtml(credential.user)}</b>
                   </div>
                 </div> 
               </div>
@@ -1063,7 +1071,7 @@ async function loadCredentials(clientKey) {
       }
       if (e.target.id === "delete_" + uuid) {
         bsConfirm(
-          chrome.i18n.getMessage("titleDeleteCredential", credential.name),
+          escapeHtml(chrome.i18n.getMessage("titleDeleteCredential", credential.name)),
           chrome.i18n.getMessage("messageDeleteCredential")
         )
           .then(async (decision) => {
