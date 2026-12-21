@@ -38,19 +38,19 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
     case "create_context_menu": {
       createContextMenu();
 
-      return true;
+      return false;
     }
 
     case "remove_context_menu": {
       removeContextMenu();
 
-      return true;
+      return false;
     }
 
     case "get_tab_id": {
       sendResponse({tabId: sender.tab ? sender.tab.id : undefined});
 
-      return true;
+      return false;
     }
 
     case "get_caller_tab": {
@@ -59,14 +59,14 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
         url: sender.tab ? sender.tab.url : undefined,
       });
 
-      return true;
+      return false;
     }
    
     case "get_session_value": {
       if (!fromExtensionPage && !CONTENT_SCRIPT_READABLE_SESSION_KEYS.has(message.key)) {
         console.warn("Rejected unauthorized session key read:", message.key, sender && sender.url);
         sendResponse({result: null});
-        return true;
+        return false;
       }
 
       getSessionValue(message.key).then(async value => {
@@ -76,6 +76,8 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
           return;
         }
         sendResponse({result: value});
+      }).catch(() => {
+        sendResponse({result: null});
       });
 
       return true;  
@@ -85,6 +87,8 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
 
       setSessionValue(message.key, message.value).then(value => {
         sendResponse({result: value});
+      }).catch(() => {
+        sendResponse({result: null});
       });
 
       return true;  
@@ -93,6 +97,8 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
     case "delete_session_value": {
       deleteSessionValue(message.key).then(value => {
         sendResponse({result: value});
+      }).catch(() => {
+        sendResponse({result: null});
       });
 
       return true;  
@@ -100,6 +106,8 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
 
     case "setup_vault_password": {
       setupVaultPassword(message.password).then(() => {
+        sendResponse();
+      }).catch(() => {
         sendResponse();
       });
 
@@ -109,6 +117,8 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
     case "unlock_with_password": {
       loadClientKeyFromStorage(message.password).then((result) => {
         sendResponse({result: result});
+      }).catch(() => {
+        sendResponse({result: false});
       });
 
       return true;  
@@ -118,6 +128,8 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
       isLocalVaultUnlocked(true).then(isUnlocked => {
         console.log("update_extension_icon", isUnlocked);
         updateExtensionIcon(isUnlocked);
+      }).finally(() => {
+        sendResponse();
       });
 
       return true;  
@@ -128,7 +140,7 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
       const targetUrl = sender.tab ? sender.tab.url : message.url;
       openPasswordRequestDialog("fetch_credential_for_url", targetTabId, targetUrl, undefined, message.user);
 
-      return true;  
+      return false;  
     }
 
     case "start_password_creation_flow": {
@@ -136,50 +148,50 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
       const targetUrl = sender.tab ? sender.tab.url : message.url;
       openPasswordRequestDialog("create_credential_for_url", targetTabId, targetUrl, undefined, message.user);
 
-      return true;  
+      return false;  
     }
     
     case "start_single_password_request_flow": {
       openPasswordRequestDialog("fetch_single_credential");
 
-      return true;  
+      return false;  
     }
     
     case "start_multiple_passwords_request_flow": {
       openPasswordRequestDialog("fetch_multiple_credentials");
 
-      return true;  
+      return false;  
     }    
 
     case "start_all_passwords_request_flow": {
       openPasswordRequestDialog("fetch_all_credentials");
 
-      return true;  
+      return false;  
     }
     
     case "start_download_vault_backup_flow": {
       openPasswordRequestDialog("download_vault_backup");
 
-      return true;  
+      return false;  
     }
 
     case "start_sync_password_request_flow": {
       openPasswordRequestDialog("fetch_credential_for_uid", undefined, undefined, message.uid);
 
-      return true;  
+      return false;  
     }
         
     case "start_sync_passwords_request_flow": {
       openPasswordRequestDialog("fetch_credentials_for_uids");
 
-      return true;  
+      return false;  
     }
     
     case "start_client_key_request_flow": {
       const targetTabId = sender.tab ? sender.tab.id : message.tabId;
       openPasswordRequestDialog("get_client_key", targetTabId);
 
-      return true;  
+      return false;  
     }
     
     case "request_credential": {
@@ -199,7 +211,7 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
       const targetTabId = sender.tab ? sender.tab.id : message.tabId;
       forwardCredential(targetTabId, message.uid);
 
-      return true;  
+      return false;  
     }
     
     case "paste_credential": {
@@ -219,46 +231,57 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
         }
       });
 
-      return true;  
+      return false;  
     }
     
     case "get_username_from_field": {
       const targetTabId = sender.tab ? sender.tab.id : message.tabId;
+      if (targetTabId === undefined) {
+        sendResponse({});
+        return false;
+      }
       chrome.tabs.sendMessage(targetTabId, { action: "get_username_from_field" })
-        .then(sendResponse);
+        .then(sendResponse)
+        .catch(() => sendResponse({}));
 
       return true;  
     }
         
     case "close_credential_dialog": {
       const targetTabId = sender.tab ? sender.tab.id : message.tabId;
-      chrome.tabs.sendMessage(targetTabId, { action: "close_credential_dialog" });
+      if (targetTabId !== undefined) {
+        chrome.tabs.sendMessage(targetTabId, { action: "close_credential_dialog" }).catch(() => {});
+      }
 
-      return true;  
+      return false;  
     }
 
             
     case "close_all_credential_dialogs": {
       closeAllCredentialDialogs(message);
 
-      return true;  
+      return false;  
     }
     
     case "refresh_credential_dialog": {
       const targetTabId = sender.tab ? sender.tab.id : message.tabId;
-      chrome.tabs.sendMessage(targetTabId, { action: "refresh_credential_dialog" });
+      if (targetTabId !== undefined) {
+        chrome.tabs.sendMessage(targetTabId, { action: "refresh_credential_dialog" }).catch(() => {});
+      }
 
-      return true;  
+      return false;  
     }
     
     case "start_link_flow": {
       openLinkWithQrCodeDialog(message.relink);
 
-      return true;  
+      return false;  
     }
     
     case "start_unlink_flow": {
       unlinkApp().then(async _ => {
+        sendResponse();
+      }).catch(() => {
         sendResponse();
       });
 
@@ -306,7 +329,7 @@ function closeAllCredentialDialogs() {
   chrome.tabs.query({ }, function (tabs) {
 
     for (var i = 0; i < tabs.length; i++) {
-      chrome.tabs.sendMessage(tabs[i].id, { action: "close_credential_dialog" });
+      chrome.tabs.sendMessage(tabs[i].id, { action: "close_credential_dialog" }).catch(() => {});
     }
   });
 }
@@ -363,7 +386,7 @@ function onContextMenuClicked(info, tab) {
     openPasswordRequestDialog("create_credential_for_url", tab.id, tab.url);
   }
   else if (info.menuItemId === "anotherpass-open-dialog") {
-    chrome.tabs.sendMessage(tab.id, { action: "open_credential_dialog" });
+    chrome.tabs.sendMessage(tab.id, { action: "open_credential_dialog" }).catch(() => {});
   }
 }
 
@@ -399,7 +422,8 @@ async function forwardCredential(tabId, uid) {
         const otp = await parseAndCalcOtp(credential);
         await cacheLastUsedCredential(credential.user, credential.password, credential.name, otp);
         chrome.tabs.sendMessage(tabId,
-          { action: "paste_credential", password: credential.password, user: credential.user, name: credential.name, otp: otp });
+          { action: "paste_credential", password: credential.password, user: credential.user, name: credential.name, otp: otp })
+          .catch(() => {});
       } catch(e) {
         console.error("cannot decrypt credential with uid " + uid + ". Ignored.", e);
       }
@@ -469,15 +493,11 @@ async function listLocalCredentials(url, sendResponse) {
     const allCredentialNames = [];
     const suggestedCredentialNames = [];
 
-    let preferedUid, preferedHostname;
+    let preferedUid;
     if (url) {
       const index = await createIndex(url);
       preferedUid = await getLocalValue(PREFIX_UID + index);
-      const splitted = new URL(url).hostname.toLowerCase().split(".");
-      if (splitted.length >= 2) {
-        preferedHostname = splitted[splitted.length - 2] + "." + splitted[splitted.length - 1];
-      }
-      console.debug("found prefered for " + url + " (hostname=" + preferedHostname + "): " + preferedUid);
+      console.debug("found prefered for " + url + ": " + preferedUid);
     }
 
     console.debug("read local credentials", url);
@@ -490,11 +510,7 @@ async function listLocalCredentials(url, sendResponse) {
           //console.debug("credential", credential);
           allCredentialNames.push({name: credential.name, uid: credential.uid});
 
-          if (credential.website && preferedHostname && credential.website.toLowerCase().includes(preferedHostname)) {
-            suggestedCredentialNames.push({name: credential.name, uid: credential.uid});
-          }
-          else if (preferedHostname
-            && (credential.name.toLowerCase().includes(preferedHostname) || preferedHostname.includes(credential.name.toLowerCase()))) {
+          if (url && isCredentialMatchingUrl(url, credential.website, credential.name)) {
             suggestedCredentialNames.push({name: credential.name, uid: credential.uid});
           }
           else if (preferedUid && credential.uid === preferedUid) {
@@ -517,6 +533,7 @@ async function listLocalCredentials(url, sendResponse) {
   }
   else {
     console.log("Local vault locked for this operation!");
+    sendResponse({matches: [], credentials: []});
   }
 }
 

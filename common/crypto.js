@@ -756,17 +756,124 @@ async function isLocalVaultUnlocked(isFromBg) {
 }
 
 
-async function createIndex(targetUrl) {
-  let hostname = new URL(targetUrl).hostname.toLowerCase();
-  const splitted = hostname.split(".");
+const MULTI_PART_PUBLIC_SUFFIXES = new Set([
+  "co.uk", "org.uk", "gov.uk", "ac.uk", "me.uk", "net.uk",
+  "com.au", "net.au", "org.au", "edu.au", "gov.au",
+  "co.jp", "ne.jp", "or.jp", "ac.jp", "go.jp",
+  "com.br", "net.br", "org.br",
+  "com.cn", "net.cn", "org.cn", "gov.cn",
+  "co.in", "net.in", "org.in",
+  "com.mx", "com.tw", "com.hk", "com.sg", "com.tr",
+  "co.nz", "co.za", "co.kr", "co.il", "co.id",
+  "github.io", "gitlab.io", "pages.dev", "vercel.app", "netlify.app",
+  "herokuapp.com", "appspot.com", "blogspot.com", "wordpress.com",
+  "firebaseapp.com", "web.app", "s3.amazonaws.com",
+]);
 
-  if (splitted.length >= 2) {
-    hostname = splitted[splitted.length - 2] + "." + splitted[splitted.length - 1];
+function isIpHostname(hostname) {
+  if (!hostname) {
+    return false;
   }
+  return /^\d{1,3}(\.\d{1,3}){3}$/.test(hostname) || hostname.includes(":");
+}
+
+function extractHostname(value) {
+  if (!value || typeof value !== "string") {
+    return null;
+  }
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return null;
+  }
+  try {
+    const normalized = trimmed.includes("://") ? trimmed : "https://" + trimmed;
+    const hostname = new URL(normalized).hostname.toLowerCase().replace(/\.$/, "");
+    if (!hostname || hostname.includes(" ")) {
+      return null;
+    }
+    return hostname;
+  } catch (e) {
+    return null;
+  }
+}
+
+function getEffectiveSiteDomain(hostname) {
+  if (!hostname) {
+    return null;
+  }
+  const cleanHost = hostname.toLowerCase().replace(/\.$/, "");
+  if (isIpHostname(cleanHost)) {
+    return cleanHost;
+  }
+  const parts = cleanHost.split(".").filter(Boolean);
+  if (parts.length <= 2) {
+    return cleanHost;
+  }
+  if (parts.length >= 4) {
+    const lastThree = parts.slice(-3).join(".");
+    if (MULTI_PART_PUBLIC_SUFFIXES.has(lastThree)) {
+      return parts.slice(-4).join(".");
+    }
+  }
+  const lastTwo = parts.slice(-2).join(".");
+  if (MULTI_PART_PUBLIC_SUFFIXES.has(lastTwo)) {
+    return parts.slice(-3).join(".");
+  }
+  return lastTwo;
+}
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function isCredentialMatchingUrl(tabUrl, credentialWebsite, credentialName) {
+  const tabHost = extractHostname(tabUrl);
+  if (!tabHost) {
+    return false;
+  }
+  const tabSiteDomain = getEffectiveSiteDomain(tabHost);
+
+  if (credentialWebsite && typeof credentialWebsite === "string" && credentialWebsite.trim().length > 0) {
+    const tokens = credentialWebsite.trim().split(/[\s,;]+/);
+    for (const token of tokens) {
+      const credHost = extractHostname(token);
+      if (!credHost) {
+        continue;
+      }
+      if (isIpHostname(tabHost) || isIpHostname(credHost)) {
+        if (tabHost === credHost) {
+          return true;
+        }
+        continue;
+      }
+      if (tabHost === credHost
+        || (credHost.includes(".") && !MULTI_PART_PUBLIC_SUFFIXES.has(credHost) && tabHost.endsWith("." + credHost))) {
+        return true;
+      }
+      if (tabSiteDomain && getEffectiveSiteDomain(credHost) === tabSiteDomain) {
+        return true;
+      }
+    }
+  }
+
+  if (credentialName && typeof credentialName === "string" && tabSiteDomain && !isIpHostname(tabHost)) {
+    const lowerName = credentialName.trim().toLowerCase();
+    const boundaryPattern = new RegExp("(?:^|[^a-z0-9-])" + escapeRegExp(tabSiteDomain) + "(?:$|[^a-z0-9-])");
+    if (boundaryPattern.test(lowerName)) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+async function createIndex(targetUrl) {
+  const hostname = extractHostname(targetUrl);
+  const siteDomain = getEffectiveSiteDomain(hostname) || (hostname || "");
   const utf8Encoded = new TextEncoder();
-  const hash = await sha256(utf8Encoded.encode(hostname));
+  const hash = await sha256(utf8Encoded.encode(siteDomain));
   const index = bytesToBase64(hash);
-  console.debug("index for " + hostname, index);
+  console.debug("index for " + siteDomain, index);
   return index;
 }
 

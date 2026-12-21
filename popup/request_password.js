@@ -475,7 +475,18 @@ getLocalValue("linked").then(async (linked) => {
               
               const url = "http://" + await getAddress() + "/" + downloadKey;
               console.debug("file download url", url);
-              chrome.downloads.download({ filename: filename, url: url, saveAs: true});
+              try {
+                await chrome.downloads.download({ filename: filename, url: url, saveAs: true });
+              } catch (downloadError) {
+                const errorMessage = downloadError && downloadError.message ? downloadError.message : String(downloadError);
+                if (!/cancel/i.test(errorMessage)) {
+                  console.error("Failed to download vault backup:", downloadError);
+                  await bsAlert(
+                    chrome.i18n.getMessage("titleError"),
+                    chrome.i18n.getMessage("errorMessageCommunicationFailure") + "<br><code>Error: " + errorMessage + "</code>"
+                  );
+                }
+              }
               window.close();
               
             }
