@@ -52,6 +52,15 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
 
       return true;
     }
+
+    case "get_caller_tab": {
+      sendResponse({
+        tabId: sender.tab ? sender.tab.id : undefined,
+        url: sender.tab ? sender.tab.url : undefined,
+      });
+
+      return true;
+    }
    
     case "get_session_value": {
       if (!fromExtensionPage && !CONTENT_SCRIPT_READABLE_SESSION_KEYS.has(message.key)) {
@@ -115,13 +124,17 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
     }
 
     case "start_password_request_flow": {
-      openPasswordRequestDialog("fetch_credential_for_url", message.tabId, message.url, undefined, message.user);
+      const targetTabId = sender.tab ? sender.tab.id : message.tabId;
+      const targetUrl = sender.tab ? sender.tab.url : message.url;
+      openPasswordRequestDialog("fetch_credential_for_url", targetTabId, targetUrl, undefined, message.user);
 
       return true;  
     }
 
     case "start_password_creation_flow": {
-      openPasswordRequestDialog("create_credential_for_url", message.tabId, message.url, undefined, message.user);
+      const targetTabId = sender.tab ? sender.tab.id : message.tabId;
+      const targetUrl = sender.tab ? sender.tab.url : message.url;
+      openPasswordRequestDialog("create_credential_for_url", targetTabId, targetUrl, undefined, message.user);
 
       return true;  
     }
@@ -163,7 +176,8 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
     }
     
     case "start_client_key_request_flow": {
-      openPasswordRequestDialog("get_client_key", message.tabId); 
+      const targetTabId = sender.tab ? sender.tab.id : message.tabId;
+      openPasswordRequestDialog("get_client_key", targetTabId);
 
       return true;  
     }
@@ -175,19 +189,22 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
     }
     
     case "list_local_credentials": {
-      listLocalCredentials(message.url, sendResponse);
+      const targetUrl = sender.tab ? sender.tab.url : message.url;
+      listLocalCredentials(targetUrl, sendResponse);
 
       return true;  
     }
     
     case "forward_credential": {
-      forwardCredential(message.tabId, message.uid);
+      const targetTabId = sender.tab ? sender.tab.id : message.tabId;
+      forwardCredential(targetTabId, message.uid);
 
       return true;  
     }
     
     case "paste_credential": {
-      pasteCredential(message.tabId, message.user, message.password, message.name, message.otp, sendResponse);
+      const targetTabId = sender.tab ? sender.tab.id : message.tabId;
+      pasteCredential(targetTabId, message.user, message.password, message.name, message.otp, sendResponse);
 
       return true;  
     }
@@ -206,14 +223,16 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
     }
     
     case "get_username_from_field": {
-      chrome.tabs.sendMessage(message.tabId, { action: "get_username_from_field" })
+      const targetTabId = sender.tab ? sender.tab.id : message.tabId;
+      chrome.tabs.sendMessage(targetTabId, { action: "get_username_from_field" })
         .then(sendResponse);
 
       return true;  
     }
         
     case "close_credential_dialog": {
-      chrome.tabs.sendMessage(message.tabId, { action: "close_credential_dialog" });
+      const targetTabId = sender.tab ? sender.tab.id : message.tabId;
+      chrome.tabs.sendMessage(targetTabId, { action: "close_credential_dialog" });
 
       return true;  
     }
@@ -226,7 +245,8 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
     }
     
     case "refresh_credential_dialog": {
-      chrome.tabs.sendMessage(message.tabId, { action: "refresh_credential_dialog" });
+      const targetTabId = sender.tab ? sender.tab.id : message.tabId;
+      chrome.tabs.sendMessage(targetTabId, { action: "refresh_credential_dialog" });
 
       return true;  
     }

@@ -7,9 +7,6 @@ document.getElementById("recent_credential").title = chrome.i18n.getMessage("too
 document.getElementById("create_credential").title = chrome.i18n.getMessage("tooltipCreateNewCredential");
 
 
-const requestData = JSON.parse(new URLSearchParams(location.search).get('data'));
-
-
 (async () => {
   const linked = await getLocalValue("linked");
 
@@ -21,6 +18,14 @@ const requestData = JSON.parse(new URLSearchParams(location.search).get('data'))
     return;
   }
 
+  const callerTab = await chrome.runtime.sendMessage({ action: "get_caller_tab" });
+  const targetTabId = callerTab && callerTab.tabId;
+  const rawTabUrl = callerTab && callerTab.url;
+  if (!targetTabId || !rawTabUrl || (!rawTabUrl.startsWith("http://") && !rawTabUrl.startsWith("https://"))) {
+    console.warn("Untrusted or non-web caller tab, cannot continue.");
+    return;
+  }
+
   searchInput.addEventListener("input", (e) => updateCredentialList(e.target.value));
 
 
@@ -28,23 +33,23 @@ const requestData = JSON.parse(new URLSearchParams(location.search).get('data'))
     console.debug("key", evt);
     evt = evt || window.event;
     if (evt.key === "Escape") {
-      chrome.runtime.sendMessage({ action: "close_credential_dialog", tabId: requestData.tabId });
+      chrome.runtime.sendMessage({ action: "close_credential_dialog", tabId: targetTabId });
     }
   };
 
-  const url = requestData.url.toLowerCase();
+  const url = rawTabUrl.toLowerCase();
 
   document.addEventListener("click", async (e) => {
 
     if (e.target.id === "fetch_credential") {
       chrome.runtime.sendMessage({
         action: "start_password_request_flow",
-        tabId: requestData.tabId,
+        tabId: targetTabId,
         url: url
       });
 
       // force popup close
-      chrome.runtime.sendMessage({ action: "close_credential_dialog", tabId: requestData.tabId });
+      chrome.runtime.sendMessage({ action: "close_credential_dialog", tabId: targetTabId });
 
     }
 
@@ -58,10 +63,10 @@ const requestData = JSON.parse(new URLSearchParams(location.search).get('data'))
           user: credential.user,
           name: credential.name,
           otp: credential.otp,
-          tabId: requestData.tabId });
+          tabId: targetTabId });
 
         // force popup close
-        chrome.runtime.sendMessage({ action: "close_credential_dialog", tabId: requestData.tabId });
+        chrome.runtime.sendMessage({ action: "close_credential_dialog", tabId: targetTabId });
       });
       
 
@@ -71,7 +76,7 @@ const requestData = JSON.parse(new URLSearchParams(location.search).get('data'))
     if (e.target.id === "create_credential") {
       const response = await chrome.runtime.sendMessage({
         action: "get_username_from_field",
-        tabId: requestData.tabId 
+        tabId: targetTabId
       });
     
       console.debug("create credential prep response", response);
@@ -80,13 +85,13 @@ const requestData = JSON.parse(new URLSearchParams(location.search).get('data'))
 
       chrome.runtime.sendMessage({
         action: "start_password_creation_flow",
-        tabId: requestData.tabId,
+        tabId: targetTabId,
         url: url,
         user: user
       });
 
       // force popup close
-      chrome.runtime.sendMessage({ action: "close_credential_dialog", tabId: requestData.tabId });
+      chrome.runtime.sendMessage({ action: "close_credential_dialog", tabId: targetTabId });
 
     }
 
@@ -142,7 +147,7 @@ const requestData = JSON.parse(new URLSearchParams(location.search).get('data'))
                   //request clientKey from app
                   await chrome.runtime.sendMessage({
                     action: "start_client_key_request_flow",
-                    tabId: requestData.tabId
+                    tabId: targetTabId
                   });
                   const isUnlocked = await isLocalVaultUnlocked();
                   updateVaultUi(isUnlocked);
@@ -155,7 +160,7 @@ const requestData = JSON.parse(new URLSearchParams(location.search).get('data'))
             //request clientKey from app
             await chrome.runtime.sendMessage({
               action: "start_client_key_request_flow",
-              tabId: requestData.tabId
+              tabId: targetTabId
             });
             const isUnlocked = await isLocalVaultUnlocked();
             updateVaultUi(isUnlocked);
@@ -282,7 +287,7 @@ function renderCredential(credential, list) {
   document.addEventListener("click", async (e) => {
 
     if (e.target.id === "credential_button_" + uuid) {
-      sendPasteCredentialMessage(requestData.tabId, credential.uid);
+      sendPasteCredentialMessage(credential.uid);
     }
 
 
@@ -332,8 +337,8 @@ function updateCredentialList(searchFor) {
 
 
 
-function sendPasteCredentialMessage(tabId, uid) {
+function sendPasteCredentialMessage(uid) {
 
-  chrome.runtime.sendMessage({ action: "forward_credential", uid: uid, tabId: tabId });
+  chrome.runtime.sendMessage({ action: "forward_credential", uid: uid });
     
 }

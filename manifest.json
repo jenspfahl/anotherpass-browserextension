@@ -37,10 +37,10 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "icons/*.png",
-        "*.css",
-        "*.html",
-        "*.js"
+        "icons/anotherpass-24.png",
+        "icons/anotherpass-32.png",
+        "icons/anotherpass-48.png",
+        "popup/choose_credential.html"
       ],
       "matches": [
         "http://*/*",

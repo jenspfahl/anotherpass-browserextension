@@ -252,13 +252,13 @@ function addButton(input, renderIcons, opacityOfContentIcon, positionOfContentIc
     const inputHeight = input.clientHeight + 2;
     let iconUrl;
     if (inputHeight <= 24) {
-      iconUrl = chrome.runtime.getURL("../icons/anotherpass-24.png");
+      iconUrl = chrome.runtime.getURL("icons/anotherpass-24.png");
     }
     else if (inputHeight <= 32) {
-      iconUrl = chrome.runtime.getURL("../icons/anotherpass-32.png");
+      iconUrl = chrome.runtime.getURL("icons/anotherpass-32.png");
     }
     else {
-      iconUrl = chrome.runtime.getURL("../icons/anotherpass-48.png");
+      iconUrl = chrome.runtime.getURL("icons/anotherpass-48.png");
     }
     button.style.width = inputHeight + "px";
     button.style.minWidth = inputHeight + "px";
@@ -347,10 +347,7 @@ const showCredentialModal = (x, y, url) => {
       });
     
     
-      chrome.runtime.sendMessage({ action: "get_tab_id" }, response => {
-        console.debug("tabId", response.tabId);
-        iframe.src = chrome.runtime.getURL("../popup/choose_credential.html?data=" + encodeURIComponent(JSON.stringify({ tabId: response.tabId, url: url })));
-      });
+      iframe.src = chrome.runtime.getURL("popup/choose_credential.html");
     
     }
     else {
