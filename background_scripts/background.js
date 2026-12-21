@@ -1,8 +1,38 @@
 console.log("Start extension");
 
+const CONTENT_SCRIPT_ALLOWED_ACTIONS = new Set([
+  "get_tab_id",
+  "get_session_value",
+]);
+
+const CONTENT_SCRIPT_READABLE_SESSION_KEYS = new Set([
+  "linked",
+  "render_content_icon",
+  "opacity_content_icon",
+  "position_content_icon",
+]);
+
+const LAST_USED_CREDENTIAL_TTL_MS = 5 * 60 * 1000;
+let lastUsedCredentialTimeout = null;
+
+function isExtensionPageSender(sender) {
+  if (!sender || sender.id !== chrome.runtime.id || !sender.url) {
+    return false;
+  }
+  return sender.url.startsWith(chrome.runtime.getURL(""));
+}
+
 // global background listener, controlled with an "action"-property
 chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
-  console.log("background action: " + message.action + ", sender: " + sender.url);
+  console.log("background action: " + message.action + ", sender: " + (sender && sender.url));
+
+  const fromExtensionPage = isExtensionPageSender(sender);
+  if (!fromExtensionPage) {
+    if (!sender || sender.id !== chrome.runtime.id || !CONTENT_SCRIPT_ALLOWED_ACTIONS.has(message && message.action)) {
+      console.warn("Rejected unauthorized background action from non-extension sender:", message && message.action, sender && sender.url);
+      return false;
+    }
+  }
 
   switch (message.action) {
     case "create_context_menu": {
@@ -18,13 +48,24 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
     }
 
     case "get_tab_id": {
-      sendResponse({tabId: sender.tab.id});
+      sendResponse({tabId: sender.tab ? sender.tab.id : undefined});
 
       return true;
     }
    
     case "get_session_value": {
-      getSessionValue(message.key).then(value => {
+      if (!fromExtensionPage && !CONTENT_SCRIPT_READABLE_SESSION_KEYS.has(message.key)) {
+        console.warn("Rejected unauthorized session key read:", message.key, sender && sender.url);
+        sendResponse({result: null});
+        return true;
+      }
+
+      getSessionValue(message.key).then(async value => {
+        if (message.key === "last_used_credential" && value && value.expiresAt && Date.now() > value.expiresAt) {
+          await deleteSessionValue("last_used_credential");
+          sendResponse({result: null});
+          return;
+        }
         sendResponse({result: value});
       });
 
@@ -146,7 +187,7 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
     }
     
     case "paste_credential": {
-      pasteCredential(message.tabId, message.user, message.password, message.name, message.otp);
+      pasteCredential(message.tabId, message.user, message.password, message.name, message.otp, sendResponse);
 
       return true;  
     }
@@ -307,6 +348,23 @@ function onContextMenuClicked(info, tab) {
 }
 
 
+async function cacheLastUsedCredential(user, password, name, otp) {
+  await setSessionValue("last_used_credential", {
+    user: user,
+    password: password,
+    name: name,
+    otp: otp,
+    expiresAt: Date.now() + LAST_USED_CREDENTIAL_TTL_MS,
+  });
+  if (lastUsedCredentialTimeout !== null) {
+    clearTimeout(lastUsedCredentialTimeout);
+  }
+  lastUsedCredentialTimeout = setTimeout(() => {
+    lastUsedCredentialTimeout = null;
+    deleteSessionValue("last_used_credential");
+  }, LAST_USED_CREDENTIAL_TTL_MS);
+}
+
 async function forwardCredential(tabId, uid) {
 
   const clientKey = await getClientKey(true);
@@ -318,8 +376,10 @@ async function forwardCredential(tabId, uid) {
     if (encCredential) {
       try {
         const credential = JSON.parse(await decryptMessage(clientKey, encCredential));
-        chrome.tabs.sendMessage(tabId, 
-          { action: "paste_credential", password: credential.password, user: credential.user, name: credential.name, otp: await parseAndCalcOtp(credential) });
+        const otp = await parseAndCalcOtp(credential);
+        await cacheLastUsedCredential(credential.user, credential.password, credential.name, otp);
+        chrome.tabs.sendMessage(tabId,
+          { action: "paste_credential", password: credential.password, user: credential.user, name: credential.name, otp: otp });
       } catch(e) {
         console.error("cannot decrypt credential with uid " + uid + ". Ignored.", e);
       }
@@ -328,8 +388,15 @@ async function forwardCredential(tabId, uid) {
   }
 }
 
-async function pasteCredential(tabId, user, password, name, otp) {
-  chrome.tabs.sendMessage(tabId, { action: "paste_credential", password: password, user: user, name: name, otp: otp });
+async function pasteCredential(tabId, user, password, name, otp, sendResponse) {
+  await cacheLastUsedCredential(user, password, name, otp);
+  chrome.tabs.sendMessage(tabId, { action: "paste_credential", password: password, user: user, name: name, otp: otp })
+    .catch(() => {})
+    .finally(() => {
+      if (sendResponse) {
+        sendResponse();
+      }
+    });
 }
 
 async function findLocalByUid(prefix, uid) {

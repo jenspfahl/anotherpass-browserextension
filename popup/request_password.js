@@ -499,15 +499,16 @@ getLocalValue("linked").then(async (linked) => {
         function sendPasteCredentialMessage(tabId, password, user, name, otp) {
 
           console.debug("send to tabId", tabId);
-          chrome.tabs.sendMessage(tabId, { 
-            action: "paste_credential", 
+          chrome.runtime.sendMessage({
+            action: "paste_credential",
+            tabId: tabId,
             password: password,
             user: user,
             name: name,
             otp: otp
           }, function () {
             window.close();
-          });    
+          });
         }
 
         async function unlockVault(clientKeyBase64) {
