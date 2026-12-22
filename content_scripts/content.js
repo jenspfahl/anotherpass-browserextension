@@ -102,11 +102,7 @@ getTemporaryKey("linked").then(async (linked) => {
       if (msg.action === "paste_credential") {
         pasteCredential(msg.password, msg.user, msg.otp);
         _activeInput = null;
-
-        if (_dialog) {
-          popupOpen = false;
-          _dialog.close();
-        }
+        closeCredentialDialog();
       }
       if (msg.action === "get_username_from_field") {
 
@@ -127,15 +123,11 @@ getTemporaryKey("linked").then(async (linked) => {
       }
       if (msg.action === "close_credential_dialog") {
         _activeInput = null;
-        if (_dialog) {
-          popupOpen = false;
-          _dialog.close();
-        }
+        closeCredentialDialog();
       }
       if (msg.action === "refresh_credential_dialog") {
         if (_dialog) {
-          popupOpen = false;
-          _dialog.close();
+          closeCredentialDialog();
           console.debug("Reopen dialog at x:" + _x + ", y:" + _y + " with url:" + _url);
           showCredentialModal(_x, _y, _url);
         }
@@ -143,7 +135,8 @@ getTemporaryKey("linked").then(async (linked) => {
       if (msg.action === "open_credential_dialog") {
         const input = document.activeElement;
         if (input && input.nodeName && input.nodeName.toLowerCase() === "input") {
-          openPopup(input.offsetLeft, input.offsetHeight, input);
+          const rect = input.getBoundingClientRect();
+          openPopup(rect.left, rect.bottom, input);
         }
       }
     }
@@ -283,10 +276,15 @@ function addButton(input, renderIcons, opacityOfContentIcon, positionOfContentIc
   }
   
   const target = input.parentNode;
-  if (target.id !== injectedButtonId) {
+  if (target && target.id !== injectedButtonId) {
     const div = document.createElement('div');
     div.id = injectedButtonId;
     div.style.position = "relative";
+    const parentStyle = window.getComputedStyle(target);
+    if (parentStyle.display.includes("flex") && parentStyle.flexDirection.startsWith("row")) {
+      div.style.flex = "1 1 auto";
+      div.style.minWidth = "0";
+    }
 
     const button = document.createElement('button');
     button.type = "button";
@@ -311,9 +309,12 @@ function addButton(input, renderIcons, opacityOfContentIcon, positionOfContentIc
     button.style.border = input.border;
     button.style.opacity = opacityOfContentIcon + "%";
     button.style.backgroundImage = "url(" + iconUrl + ")";
- 
+    button.style.top = "0px";
+
     if (positionOfContentIcon === 'right') {
       button.style.right = "0px";
+    } else {
+      button.style.left = "0px";
     }
    
 
@@ -322,7 +323,7 @@ function addButton(input, renderIcons, opacityOfContentIcon, positionOfContentIc
     div.append(button, input);
 
 
-    button.addEventListener("click", (e) => openPopup(e.pageX, e.pageY, input), false);
+    button.addEventListener("click", (e) => openPopup(e.clientX, e.clientY, input), false);
   }
   
 }
@@ -365,18 +366,31 @@ function checkOtpField(field) {
 
 
 
+function closeCredentialDialog() {
+  popupOpen = false;
+  if (_dialog) {
+    if (_dialog.open) {
+      _dialog.close();
+    }
+    _dialog.remove();
+    _dialog = null;
+  }
+}
+
+
 const showCredentialModal = (x, y, url) => {
 
   getTemporaryKey("linked").then((linked) => {
     if (linked) {
       console.log("modal");
 
+      closeCredentialDialog();
       _x = x;
       _y = y;
       _url = url;
       const modal = document.createElement("dialog");
     
-      modal.setAttribute("style", `overflow: hidden; padding: 0px; height: 450px; width: 300px; border: 0.5px solid black; top: ${y}px; left: ${x}px; border-radius: 10px; background-color: white; position: fixed; box-shadow: 0px 12px 48px rgba(29, 5, 64, 0.32);`);
+      modal.setAttribute("style", `overflow: hidden; padding: 0px; margin: 0px; height: 450px; width: 330px; max-width: none; max-height: none; border: 0.5px solid black; top: ${y}px; left: ${x}px; right: auto; bottom: auto; border-radius: 10px; background-color: white; position: fixed; box-shadow: 0px 12px 48px rgba(29, 5, 64, 0.32);`);
       modal.innerHTML = `
       <iframe id="popup-content" class="credential_popup"></iframe>
       <div class="close_button_position">
@@ -385,19 +399,21 @@ const showCredentialModal = (x, y, url) => {
         </button>
       </div>`;
       document.body.appendChild(modal);
-      const dialog = document.querySelector("dialog");
-      _dialog = dialog;
+      _dialog = modal;
     
     
-      dialog.showModal();
-      const iframe = document.getElementById("popup-content");
+      modal.showModal();
+      const iframe = modal.querySelector("#popup-content");
       console.log("iframe", iframe);
     
       iframe.frameBorder = 0;
-      dialog.querySelector("button").addEventListener("click", () => {
-        popupOpen = false;
+      modal.querySelector(".close_button_style").addEventListener("click", () => {
         _activeInput = null;
-        dialog.close();
+        closeCredentialDialog();
+      });
+      modal.addEventListener("cancel", () => {
+        _activeInput = null;
+        closeCredentialDialog();
       });
     
     
@@ -425,6 +441,9 @@ async function openPopup(posX, posY, input) {
   let y = posY;
 
 
+  if (x > w - 330) {
+    x = Math.max(0, w - 330);
+  }
   if (y > h - 450) {
     console.log("adjust y:", y);
 
