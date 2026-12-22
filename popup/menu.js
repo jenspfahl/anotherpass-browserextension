@@ -325,6 +325,7 @@ getLocalValue("linked").then(async (linked) => {
           
             await removeLocalValue("local_v_salt");
             await removeLocalValue("local_v_key");
+            await removeLocalValue("local_v_iterations");
   
             
             updateLocalVaultPasswordMenuItem();

@@ -637,9 +637,11 @@ async function setupVaultPassword(password) {
 
 
       const salt = createRandomValues(16);
+      const iterations = DEFAULT_PBKDF2_ITERATIONS;
       await setLocalValue("local_v_salt", bytesToBase64(salt)); 
+      await setLocalValue("local_v_iterations", iterations);
   
-      const aesKey = await deriveKeyFromPassword(password, salt);
+      const aesKey = await deriveKeyFromPassword(password, salt, iterations);
 
       const aesEncryptedClientKey = await encryptMessage(aesKey, bytesToBase64(exportedClientKey));
   
@@ -659,17 +661,22 @@ async function setupVaultPassword(password) {
 }
 
 async function loadClientKeyFromStorage(password) {
-  const salt = base64ToBytes(await getLocalValue("local_v_salt"));
+  const saltValue = await getLocalValue("local_v_salt");
   const encryptedClientKey = await getLocalValue("local_v_key");
+  const storedIterations = await getLocalValue("local_v_iterations");
+  const iterations = (typeof storedIterations === "number" && storedIterations > 0)
+    ? storedIterations
+    : LEGACY_PBKDF2_ITERATIONS;
   
-  if (salt && encryptedClientKey) {
+  if (saltValue && encryptedClientKey) {
 
     try {
 
+      const salt = base64ToBytes(saltValue);
       const keyPair = await getKey("client_keypair");
       const aesEncryptedClientKey = await decryptWithPrivateKey(keyPair.privateKey, base64ToBytes(encryptedClientKey));
     
-      const aesKey = await deriveKeyFromPassword(password, salt);
+      const aesKey = await deriveKeyFromPassword(password, salt, iterations);
       const decryptedClientKey = await decryptMessage(aesKey, new TextDecoder().decode(aesEncryptedClientKey));
 
 

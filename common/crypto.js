@@ -728,6 +728,7 @@ async function getClientKey(isFromBg) {
   if (age > threshold) { 
     console.log("Client key too old, logging out");
     deleteTemporaryKey("clientKey", isFromBg); 
+    deleteTemporaryKey("last_used_credential", isFromBg);
     return;
   }
 
@@ -877,7 +878,10 @@ async function createIndex(targetUrl) {
   return index;
 }
 
-async function deriveKeyFromPassword(password, salt) {
+const LEGACY_PBKDF2_ITERATIONS = 200361;
+const DEFAULT_PBKDF2_ITERATIONS = 1010565;
+
+async function deriveKeyFromPassword(password, salt, iterations = DEFAULT_PBKDF2_ITERATIONS) {
   const enc = new TextEncoder();
   const passwordKey = await crypto.subtle.importKey(
     "raw",
@@ -890,7 +894,7 @@ async function deriveKeyFromPassword(password, salt) {
     {
       name: "PBKDF2",
       salt: salt,
-      iterations: 200361,
+      iterations: iterations,
       hash: "SHA-256",
     },
     passwordKey,
