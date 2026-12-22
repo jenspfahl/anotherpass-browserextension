@@ -316,7 +316,8 @@ getLocalValue("linked").then(async (linked) => {
               website: targetUrl,
               user: user,
               uid: targetUid,
-              uids: targetUids
+              uids: targetUids,
+              ...(requestData.command === "download_vault_backup" ? { supportsEncryptedDownload: true } : {}),
             };
           }
           
@@ -470,13 +471,18 @@ getLocalValue("linked").then(async (linked) => {
             else if (requestData.command === "download_vault_backup") {
               const downloadKey = response.downloadKey;
               const filename = response.filename;
+              const downloadSecret = response.downloadSecret;
 
               await unlockVault(clientKeyBase64);
               
               const url = "http://" + await getAddress() + "/" + downloadKey;
               console.debug("file download url", url);
               try {
-                await chrome.downloads.download({ filename: filename, url: url, saveAs: true });
+                if (downloadSecret) {
+                  await downloadEncryptedVaultBackup(url, filename, downloadSecret);
+                } else {
+                  await chrome.downloads.download({ filename: filename, url: url, saveAs: true });
+                }
               } catch (downloadError) {
                 const errorMessage = downloadError && downloadError.message ? downloadError.message : String(downloadError);
                 if (!/cancel/i.test(errorMessage)) {
@@ -506,6 +512,49 @@ getLocalValue("linked").then(async (linked) => {
           });
         });
 
+
+        async function downloadEncryptedVaultBackup(url, filename, downloadSecretBase64) {
+          const encryptedResponse = await fetch(url);
+          if (!encryptedResponse.ok) {
+            throw new Error("HTTP " + encryptedResponse.status);
+          }
+          const encryptedPayload = await encryptedResponse.text();
+          const downloadAesKey = await arrayToAesKey(base64ToBytes(downloadSecretBase64));
+          const decryptedJson = await decryptMessage(downloadAesKey, encryptedPayload);
+
+          const blob = new Blob([decryptedJson], { type: "application/json" });
+          const blobUrl = URL.createObjectURL(blob);
+          let cleanupTimer;
+          let listener;
+          try {
+            const downloadId = await chrome.downloads.download({ filename: filename, url: blobUrl, saveAs: true });
+            await new Promise((resolve) => {
+              const finish = () => {
+                if (cleanupTimer) {
+                  clearTimeout(cleanupTimer);
+                }
+                if (listener && chrome.downloads.onChanged.hasListener(listener)) {
+                  chrome.downloads.onChanged.removeListener(listener);
+                }
+                resolve();
+              };
+              listener = (delta) => {
+                if (delta.id === downloadId && delta.state && delta.state.current !== "in_progress") {
+                  finish();
+                }
+              };
+              chrome.downloads.onChanged.addListener(listener);
+              cleanupTimer = setTimeout(finish, 30000);
+              chrome.downloads.search({ id: downloadId }).then((items) => {
+                if (items && items[0] && items[0].state && items[0].state !== "in_progress") {
+                  finish();
+                }
+              }).catch(() => {});
+            });
+          } finally {
+            URL.revokeObjectURL(blobUrl);
+          }
+        }
 
         function sendPasteCredentialMessage(tabId, password, user, name, otp) {
 

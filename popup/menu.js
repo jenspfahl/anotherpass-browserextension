@@ -289,17 +289,9 @@ getLocalValue("linked").then(async (linked) => {
       });
     }
     else if (e.target.id === "download_vault_backup") {
-
-      bsConfirm(chrome.i18n.getMessage("titleWarning"), 
-      chrome.i18n.getMessage("messageAppVaultFileDownload"))
-      .then(async (decision) => {
-        if (decision === true) {
-          chrome.runtime.sendMessage({
-            action: "start_download_vault_backup_flow"
-          });
-        }
+      chrome.runtime.sendMessage({
+        action: "start_download_vault_backup_flow"
       });
-
     }
     else if (e.target.id === "reverse_sort") {
       let order = await getLocalValue("vault_credential_order");
@@ -884,6 +876,7 @@ async function loadCredentials(clientKey) {
             <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
             </button>
             <ul class="dropdown-menu">
+              <button id="copy_menu_${safeUuid}" class="btn dropdown-item" title="${chrome.i18n.getMessage("tooltipCopyPassword")}">${chrome.i18n.getMessage("tooltipCopyPassword")}</button>
               <button id="apply_${safeUuid}" class="btn dropdown-item" title="${chrome.i18n.getMessage("tooltipApplyCredentialToWebsite")}">${chrome.i18n.getMessage("lblApplyCredentialToWebsite")}</button>
               <button id="syncWithApp_${safeUuid}" class="btn dropdown-item" title="${chrome.i18n.getMessage("tooltipSyncCredentialWithApp")}">${chrome.i18n.getMessage("lblSyncCredentialWithApp")}</button>
               <li><hr class="dropdown-divider"></li>
@@ -894,7 +887,18 @@ async function loadCredentials(clientKey) {
       `;
     list.appendChild(li);
 
+    li.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      const toggleBtn = li.querySelector(".dropdown-toggle");
+      if (toggleBtn && typeof bootstrap !== "undefined" && bootstrap.Dropdown) {
+        bootstrap.Dropdown.getOrCreateInstance(toggleBtn).show();
+      }
+    });
+
     document.addEventListener("click", async (e) => {
+      if (e.target.id === "copy_menu_" + uuid) {
+        navigator.clipboard.writeText(credential.password);
+      }
       if (e.target.id === "copy_" + uuid) {
         navigator.clipboard.writeText(credential.password);
         e.target.title = chrome.i18n.getMessage("successMessagePasswordCopied");
@@ -970,7 +974,7 @@ async function loadCredentials(clientKey) {
           `;
         }
 
-        bsAlert(
+        bsConfirm(
           escapeHtml(chrome.i18n.getMessage("lblCredential") + " '" + (credential.name || "") + "'"),
 
           `
@@ -1055,8 +1059,18 @@ async function loadCredentials(clientKey) {
 
             </div>
   
-            `
-        );
+            `,
+          chrome.i18n.getMessage("lblApplyCredentialToWebsite"),
+          chrome.i18n.getMessage("lblClose"),
+          true
+        ).then((decision) => {
+          if (decision === true) {
+            chrome.runtime.sendMessage({
+              action: "apply_credential",
+              uid: uuid
+            });
+          }
+        });
       }
       if (e.target.id === "apply_" + uuid) {
         chrome.runtime.sendMessage({

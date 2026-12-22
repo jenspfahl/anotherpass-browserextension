@@ -1,0 +1,676 @@
+{
+    "extName": {
+        "message": "ANOTHERpass 浏览器扩展",
+        "description": "Name of the extension"
+    },
+    "extDescription": {
+        "message": "在浏览器中使用 ANOTHERpass",
+        "description": "Description of the extension"
+    },
+    "extensionCap": {
+        "message": "扩展",
+        "description": "Single wording of extension, Capitalised"
+    },
+    "extensionInfo": {
+        "message": "ANOTHERpass 扩展基于 GPLv3 协议授权。许可证和源代码可在<a href=\"https://github.com/jenspfahl/anotherpass-webext\" target=\"_blank\">此处</a>找到。",
+        "description": "Info text"
+    },
+    "extensionHelp1": {
+        "message": "这是一个用于访问已链接的 <a href=\"https://anotherpass.jepfa.de\" target=\"_blank\">ANOTHERpass</a> 保险库的浏览器扩展。",
+        "description": "1. Help chapter"
+    },
+    "extensionHelp2": {
+        "message": "要使用此扩展，您需要在移动设备上安装 <a href=\"https://anotherpass.jepfa.de/download\" target=\"_blank\">ANOTHERpass Android 应用</a>。有关此扩展的更多详细信息可在<a href=\"https://anotherpass.jepfa.de/extension\" target=\"_blank\">此处</a>找到。",
+        "description": "2. Help chapter"
+    },
+    "extensionHelp3": {
+        "message": "要使其正常工作，您必须通过点击上方显示的链接图标 &#128279; 将扩展与您的 ANOTHERpass 应用链接 :-)",
+        "description": "3. Help chapter"
+    },
+    "lblOk": {
+        "message": "确定",
+        "description": "Button label for confirming something"
+    },
+    "lblCancel": {
+        "message": "取消",
+        "description": "Button label for cancelling something"
+    },
+    "lblClose": {
+        "message": "关闭",
+        "description": "Button label for closing something"
+    },
+    "lblNext": {
+        "message": "下一步",
+        "description": "Button label for moving to the next step"
+    },
+    "lblImportAndClose": {
+        "message": "导入并关闭",
+        "description": "Button label for importing a credential and closing something"
+    },
+    "lblDontShowAgain": {
+        "message": "不再显示此消息。"
+    },
+    "vaultUnlocked": {
+        "message": "保险库已解锁",
+        "description": "Lock status about the local vault"
+    },
+    "vaultLocked": {
+        "message": "保险库已锁定",
+        "description": "Lock status about the local vault"
+    },
+    "localVaultLocked": {
+        "message": "本地保险库已锁定",
+        "description": "states that the local vault is explicitly locked"
+    },
+    "messageLocalVaultUnlocked": {
+        "message": "本地保险库已解锁。",
+        "description": "states that the local vault is explicitly unlocked"
+    },
+    "wordCredentials": {
+        "message": "凭据",
+        "description": "Plural for credential"
+    },
+    "lblNoLocalCredentials": {
+        "message": "无已存储的凭据",
+        "description": "Indicates no stored local credentials in the local vault"
+    },
+    "lblPassword": {
+        "message": "密码",
+        "description": "A label for a password field"
+    },
+    "lblRepeatPassword": {
+        "message": "重复密码",
+        "description": "A label for a repeat-password field"
+    },
+    "hintInputPassword": {
+        "message": "请记住选择一个难以猜测的密码",
+        "description": "A hint as tooltip on password input fields"
+    },
+    "errorPasswordTooShort": {
+        "message": "密码太短！",
+        "description": "Error shown if a password entered in a password field is too short"
+    },
+    "errorPasswordDiffers": {
+        "message": "两次输入的密码不一致！",
+        "description": "Error shown if a password entered in a password field differs to the repeat-password field"
+    },
+    "titleSuccess": {
+        "message": "成功",
+        "description": "Success-Title of alert dialogs"
+    },
+    "titleWarning": {
+        "message": "警告",
+        "description": "Warning-Title of alert dialogs"
+    },
+    "titleError": {
+        "message": "错误",
+        "description": "Error-Title of alert dialogs"
+    },
+    "titleConfigureLocalVaultPassword": {
+        "message": "配置本地保险库密码",
+        "description": "Title of a dialog to configure a local vault password"
+    },
+    "messageConfigureLocalVaultPassword": {
+        "message": "为了更方便，您可以配置一个本地保险库密码，这样无需使用 ANOTHERpass 应用即可解锁本地保险库。您仍可随时使用应用来解锁。",
+        "description": "Message of a dialog to configure a local vault password"
+    },
+    "successMessageConfigureLocalVaultPassword": {
+        "message": "本地保险库密码已配置。",
+        "description": "Success-Message of a dialog after configuring a local vault password"
+    },
+    "titleRemoveLocalVaultPassword": {
+        "message": "移除本地保险库密码",
+        "description": "Title of a dialog to remove the configured local vault password"
+    },
+    "messageRemoveLocalVaultPassword": {
+        "message": "您即将删除本地保险库密码。这意味着您将只能使用 ANOTHERpass 应用来解锁本地保险库。继续吗？",
+        "description": "Message of a dialog to remove the configured local vault password"
+    },
+    "successMessageRemoveLocalVaultPassword": {
+        "message": "本地保险库密码已移除。",
+        "description": "Success-Message of a dialog after removing the local vault password"
+    },
+    "titleLockLocalVault": {
+        "message": "锁定本地保险库",
+        "description": "Title of a dialog to lock the local vault"
+    },
+    "titleUnlockLocalVault": {
+        "message": "解锁本地保险库",
+        "description": "Title of a dialog to unlock the local vault with a password or the app"
+    },
+    "messageUnlockLocalVault": {
+        "message": "输入密码以解锁本地保险库，或使用 ANOTHERpass 应用。",
+        "description": "Message of a dialog to unlock the local vault with a password or the app"
+    },
+    "successMessageUnlockLocalVault": {
+        "message": "扩展已成功取消与应用的链接！您现在可以从应用中移除已链接的设备 $linkId$。",
+        "description": "Success message of a dialog if unlocking the local vault with a password was successful",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "errorMessageUnlockLocalVault": {
+        "message": "无法使用提供的密码解锁本地保险库。密码错误？",
+        "description": "Error message of a dialog if unlocking the local vault with a password has failed"
+    },
+    "messageLocalVaultIsLocked": {
+        "message": "本地保险库已锁定，请先解锁或从应用获取凭据。",
+        "description": "More comprehensive message displayed if the local vault is locked"
+    },
+    "lblUseTheApp": {
+        "message": "使用应用",
+        "description": "Button label to initiate the app flow to unlock the local vault"
+    },
+    "lblLinkedState": {
+        "message": "已链接（作为 $linkId$）",
+        "description": "Label to indicate a linked extension (with the app) and the link id",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "lblNotLinkedState": {
+        "message": "未链接",
+        "description": "Label to indicate an unlinked extension (with the app)"
+    },
+    "titleLinkTheApp": {
+        "message": "与 ANOTHERpass 应用链接"
+    },
+    "titleUnlinkFromApp": {
+        "message": "取消与应用的链接"
+    },
+    "messageUnlinkFromApp": {
+        "message": "确定要取消 $linkId$ 与应用的链接吗？这也将清除本地保险库及其所有本地凭据。",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "lblUnlink": {
+        "message": "取消链接",
+        "description": "Label on a button to unlink the extension"
+    },
+    "linkedVaultId": {
+        "message": "关联的应用保险库 ID",
+        "description": "To what ANOTHERpass vault ID the extension is linked"
+    },
+    "titleLinkDetails": {
+        "message": "$linkId$ 的链接详情",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "lblLocalVault": {
+        "message": "本地保险库"
+    },
+    "lblSettings": {
+        "message": "设置"
+    },
+    "lblHelp": {
+        "message": "帮助"
+    },
+    "lblAbout": {
+        "message": "关于此扩展"
+    },
+    "tooltipFetchSingleCredential": {
+        "message": "从应用获取单个凭据"
+    },
+    "tooltipPasteRecentCredential": {
+        "message": "粘贴上次使用的凭据"
+    },
+    "tooltipCreateNewCredential": {
+        "message": "在应用中创建新凭据"
+    },
+    "lblFetchMultipleCredentials": {
+        "message": "获取多个凭据"
+    },
+    "tooltipFetchMultipleCredentials": {
+        "message": "从应用获取选定的多个凭据"
+    },
+    "lblFetchAllCredentials": {
+        "message": "获取所有凭据"
+    },
+    "tooltipFetchAllCredentials": {
+        "message": "从应用获取所有凭据（模糊化的除外）"
+    },
+    "lblDownloadBackupFile": {
+        "message": "下载保险库备份文件"
+    },
+    "tooltipDownloadBackupFile": {
+        "message": "从应用下载加密的保险库备份文件"
+    },
+    "tooltipSynchronizeAll": {
+        "message": "将所有本地凭据与应用同步"
+    },
+    "lblSearchCredentials": {
+        "message": "搜索凭据"
+    },
+    "tooltipSearchCredentials": {
+        "message": "在本地保险库中搜索凭据"
+    },
+    "lblSortOrderDesc": {
+        "message": "降序排列"
+    },
+    "lblSortOrderAsc": {
+        "message": "升序排列"
+    },
+    "tooltipSortOrder": {
+        "message": "更改本地凭据的排序方式"
+    },
+    "titleDeleteAllLocalCredentials": {
+        "message": "删除所有本地凭据"
+    },
+    "messageDeleteAllLocalCredentials": {
+        "message": "确定要从本地保险库中删除所有凭据吗？这不会删除已链接设备上的任何凭据。"
+    },
+    "successMessageDeleteAllLocalCredentials": {
+        "message": "本地保险库已清空。"
+    },
+    "tooltipDeleteAllLocalCredentials": {
+        "message": "从本地保险库中删除所有本地凭据"
+    },
+    "lblCredential": {
+        "message": "凭据",
+        "description": "A label used to combine with a credential name"
+    },
+    "tooltipCopyPassword": {
+        "message": "将密码复制到剪贴板"
+    },
+    "successMessagePasswordCopied": {
+        "message": "密码已复制到剪贴板。"
+    },
+    "tooltipCopyOTP": {
+        "message": "将一次性密码复制到剪贴板"
+    },
+    "successMessageOTPCopied": {
+        "message": "一次性密码已复制到剪贴板。"
+    },
+    "tooltipHotpCounter": {
+        "message": "当前计数器：$counter$",
+        "placeholders": {
+            "counter": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "lblImportedAt": {
+        "message": "导入时间"
+    },
+    "lblWebsite": {
+        "message": "网站"
+    },
+    "lblUser": {
+        "message": "用户"
+    },
+    "lblOTP": {
+        "message": "一次性密码"
+    },
+    "lblApplyCredentialToWebsite": {
+        "message": "应用到网站"
+    },
+    "tooltipApplyCredentialToWebsite": {
+        "message": "在当前网站应用此凭据"
+    },
+    "lblSyncCredentialWithApp": {
+        "message": "与应用同步"
+    },
+    "tooltipSyncCredentialWithApp": {
+        "message": "将此凭据与应用同步"
+    },
+    "lblDeleteCredential": {
+        "message": "删除"
+    },
+    "tooltipDeleteCredential": {
+        "message": "从本地保险库中删除此凭据"
+    },
+    "titleDeleteCredential": {
+        "message": "删除 '$credentialName$'",
+        "placeholders": {
+            "credentialName": {
+                "content": "$1",
+                "example": "Wikipedia"
+            }
+        }
+    },
+    "messageDeleteCredential": {
+        "message": "确定要从本地保险库中删除此凭据吗？"
+    },
+    "lblSettingsColorTheme": {
+        "message": "颜色主题",
+        "description": "Means dark or light theme"
+    },
+    "lblSettingsColorThemeDark": {
+        "message": "深色",
+        "description": "Means dark theme"
+    },
+    "lblSettingsColorThemeLight": {
+        "message": "浅色",
+        "description": "Means light theme"
+    },
+    "lblSettingsColorThemeAuto": {
+        "message": "自动",
+        "description": "Means automatically light or dark theme, controlled by the OS"
+    },
+    "lblIconPosition": {
+        "message": "文本框中图标的位置"
+    },
+    "lblIconPositionLeft": {
+        "message": "在左侧"
+    },
+    "lblIconPositionRight": {
+        "message": "在右侧"
+    },
+    "lblSettingsAutoLock": {
+        "message": "无操作多少分钟后自动锁定已解锁的本地保险库"
+    },
+    "lblSettingsRenderIcon": {
+        "message": "在每个用户名和密码输入框中显示凭据图标。注意：更改此设置后需要重新加载所有网页！"
+    },
+    "lblSettingsIconOpacity": {
+        "message": "此图标的不透明度"
+    },
+    "lblSettingsHostWithAppName": {
+        "message": "ANOTHERpass 应用主机名、句柄或 IP 地址"
+    },
+    "lblSettingsHost": {
+        "message": "主机名、句柄或 IP 地址"
+    },
+    "lblSettingsPort": {
+        "message": "应用服务器端口",
+        "description": "hostname and port kind of belongs together"
+    },
+    "lblSettingsPollingTimeout": {
+        "message": "扩展轮询凭据的超时时间（秒）",
+        "description": "How long shall the extension poll the app host to retrieve data"
+    },
+    "lblSettingsPollingIntervall": {
+        "message": "以及轮询间隔（秒）",
+        "description": "In which interval shall the extension poll the app host to retrieve data"
+    },
+    "lblChooseHostAlternative": {
+        "message": "选择备用地址",
+        "description": "Means app host or handle or ip alternatives"
+    },
+    "lblSave": {
+        "message": "保存"
+    },
+    "lblReset": {
+        "message": "重置"
+    },
+    "lblRelink": {
+        "message": "重新链接应用"
+    },
+    "lblUpdate": {
+        "message": "更新"
+    },
+    "errorMessageMissingAppServer": {
+        "message": "需要句柄、主机名或 IP 地址。"
+    },
+    "errorMessageInvalidAppServer": {
+        "message": "句柄、主机名或 IP 地址无效。"
+    },
+    "errorMessageInvalidAppPort": {
+        "message": "需要数字端口号，应在 1024 到 49151 之间。"
+    },
+    "errorMessageInvalidPollingTimeout": {
+        "message": "轮询超时时间无效，应为 1 到 300 之间的数字。"
+    },
+    "errorMessageInvalidPollingInterval": {
+        "message": "轮询间隔无效，应为 1 到 60 之间的数字。"
+    },
+    "errorMessageInvalidLockTimeout": {
+        "message": "锁定超时时间无效，应为 1 到 10080 之间的数字。"
+    },
+    "errorMessageInvalidOpacityValue": {
+        "message": "图标不透明度无效，应为 1 到 100 之间的数字。"
+    },
+    "titleManageServers": {
+        "message": "管理应用地址"
+    },
+    "messageManageServers": {
+        "message": "此列表中的所有应用地址均可用于连接到 ANOTHERpass 应用。例如，如果您在不同网络中使用笔记本电脑，移动设备用于连接的主机地址可能会有所不同。"
+    },
+    "tooltipResolvedHandle": {
+        "message": "此句柄将被解析为 $ip$",
+        "description": "Explains which IP address is encoded in this handle",
+        "placeholders": {
+            "ip": {
+                "content": "$1",
+                "example": "172.29.0.1"
+            }
+        }
+    },
+    "lblAppHost": {
+        "message": "IP、句柄或主机名",
+        "description": "Indicates the app host as hostname, IP address or handle"
+    },
+    "lblNotes": {
+        "message": "备注",
+        "description": "Indicates general notes"
+    },
+    "lblNewHostAddress": {
+        "message": "新的备用应用地址"
+    },
+    "lblCurrentHostAddress": {
+        "message": "当前应用地址"
+    },
+    "lblAlternativeHostAddress": {
+        "message": "备用应用地址"
+    },
+    "errorMessageInvalidAppHost": {
+        "message": "IP、句柄或主机名无效"
+    },
+    "lblAddressMarkedForDeletion": {
+        "message": "$address$ 已标记为删除",
+        "description": "Explains that the given app host address is going to be removed once saved.",
+        "placeholders": {
+            "address": {
+                "content": "$1",
+                "example": "172.29.0.1"
+            }
+        }
+    },
+    "lblOpenCredentialChooser": {
+        "message": "打开选择对话框"
+    },
+    "lblRequestCredential": {
+        "message": "请求凭据"
+    },
+    "lblCreateCredential": {
+        "message": "创建新凭据"
+    },
+    "lblSuggestedCredentialSection": {
+        "message": "建议"
+    },
+    "lblAllCredentialSection": {
+        "message": "全部"
+    },
+    "titleRequestApproval": {
+        "message": "通过 ANOTHERpass 应用请求批准",
+        "description": "Title of any app-interactive dialog"
+    },
+    "lblAppRequestAs": {
+        "message": "请求身份"
+    },
+    "lblAppRequestFingerprint": {
+        "message": "指纹"
+    },
+    "lblAppRequestTo": {
+        "message": "目标应用地址"
+    },
+    "lblAppRequestForWebsite": {
+        "message": "用于网站"
+    },
+    "lblAppRequestRememberSelection": {
+        "message": "记住我对当前网站的选择"
+    },
+    "lblAppRequestSaveSelection": {
+        "message": "将我的选择保存在本地保险库中"
+    },
+    "errorMessageExtensionNotLinked": {
+        "message": "扩展尚未与 ANOTHERpass 应用链接！请先进行链接。"
+    },
+    "errorMessageRequestRejected": {
+        "message": "请求在应用中被拒绝，或应用保险库已锁定。"
+    },
+    "errorMessageCommunicationFailure": {
+        "message": "与应用通信失败。更新应用可能会解决此问题。"
+    },
+    "errorMessageSomethingWentWrong": {
+        "message": "出错了。请确保您已安装最新版本。如果此错误持续存在，请报告该问题。"
+    },
+    "errorMessageRequestTimedOut": {
+        "message": "您未在合理时间内打开应用，或应用地址/端口不正确。"
+    },
+    "successMessageCredentialsImported": {
+        "message": "已导入 $count$ 个凭据。",
+        "description": "Success message of fetching many credentials",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "successMessageCredentialsSynchronised": {
+        "message": "已同步 $count$ 个凭据。",
+        "description": "Success message of synchronizing many credentials",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "successMessageCredentialSynchronised": {
+        "message": "凭据 '$name$' 已同步。",
+        "description": "Success message of synchronizing one particular credential",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "Github"
+            }
+        }
+    },
+    "textAppRequestHint": {
+        "message": "拿起您的移动设备，打开 ANOTHERpass 应用，启动服务器并按照指示操作。"
+    },
+    "lblAppRequestMessageUnlockLocalVault": {
+        "message": "请求解锁本地保险库"
+    },
+    "lblAppRequestMessageFetchCredentials": {
+        "message": "请求获取多个凭据"
+    },
+    "lblAppRequestMessageFetchAllCredentials": {
+        "message": "请求获取所有凭据"
+    },
+    "lblAppRequestMessageSyncLocalVault": {
+        "message": "请求同步本地保险库"
+    },
+    "lblAppRequestMessageCreateNewCredential": {
+        "message": "请求在应用中创建新凭据"
+    },
+    "lblAppRequestMessageDownloadVaultFile": {
+        "message": "请求从应用下载保险库备份文件"
+    },
+    "lblAppRequestMessageFetchAnyCredential": {
+        "message": "请求获取凭据"
+    },
+    "messageSettingsSaved": {
+        "message": "设置已成功更新。"
+    },
+    "titleAppLinking": {
+        "message": "与 ANOTHERpass 应用链接"
+    },
+    "titleAppReLinking": {
+        "message": "重新链接 ANOTHERpass 应用"
+    },
+    "messageAppLinking": {
+        "message": "使用 ANOTHERpass 应用扫描此二维码，输入提供的应用地址，然后点击“下一步”。链接过程可能需要几分钟。"
+    },
+    "messageAppReLinking": {
+        "message": "打开保险库 ID 为 $vaultId$ 的 ANOTHERpass 应用，扫描下方二维码，输入提供的应用地址，然后点击“下一步”。重新链接过程可能需要几分钟。",
+        "placeholders": {
+            "vaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            }
+        }
+    },
+    "errorMessageAlreadyLinked": {
+        "message": "此扩展已与该应用链接！"
+    },
+    "titleConfirmAppLink": {
+        "message": "确认应用链接 $linkId$",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "messageConfirmAppLink": {
+        "message": "请确保指纹 $fingerprint$ 与应用中显示的指纹一致，并且不要忘记在应用中也点击接受。",
+        "placeholders": {
+            "fingerprint": {
+                "content": "$1",
+                "example": "AB-CDE-FG"
+            }
+        }
+    },
+    "lblConfirmAppLinkYesSame": {
+        "message": "是的，一致"
+    },
+    "lblConfirmAppLinkNoDifferent": {
+        "message": "不，不一致！"
+    },
+    "successMessageAppLink": {
+        "message": "扩展已成功链接到保险库 $vaultId$，链接标识符为 $linkId$。",
+        "placeholders": {
+            "vaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            },
+            "linkId": {
+                "content": "$2",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "errorMessageAppLinkDenied": {
+        "message": "在应用中已拒绝链接扩展。"
+    },
+    "errorMessageAppUnknownError": {
+        "message": "由于未知问题无法与应用链接。请打开应用并重试。"
+    },
+    "errorMessageAppHostUnreachable": {
+        "message": "无法连接到应用。请检查句柄、IP 或主机名是否正确，并确认您已使用 ANOTHERpass 应用扫描二维码。"
+    },
+    "errorMessageAppVaultDiffers": {
+        "message": "无法重新链接到不同的保险库 ID ($remoteVaultId$)。当前为：$localVaultId$",
+        "placeholders": {
+            "remoteVaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            },
+            "localVaultId": {
+                "content": "$2",
+                "example": "fh2389fhdd34"
+            }
+        }
+    },
+    "errorMessageAppLinkInProgress": {
+        "message": "似乎已有另一个链接过程正在进行中。请先完成或关闭该过程。"
+    }
+}

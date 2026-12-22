@@ -1,0 +1,616 @@
+{
+    "extName": {
+        "message": "Extension de navigateur ANOTHERpass"
+    },
+    "extDescription": {
+        "message": "Utiliser ANOTHERpass dans le navigateur"
+    },
+    "extensionCap": {
+        "message": "Extension"
+    },
+    "extensionInfo": {
+        "message": "L'extension ANOTHERpass est sous licence GPLv3. La licence et le code source sont disponibles <a href=\"https://github.com/jenspfahl/anotherpass-webext\" target=\"_blank\">ici</a>."
+    },
+    "extensionHelp1": {
+        "message": "Il s'agit d'une extension de navigateur permettant d'accéder à un coffre-fort <a href=\"https://anotherpass.jepfa.de\" target=\"_blank\">ANOTHERpass</a> associé."
+    },
+    "extensionHelp2": {
+        "message": "Pour utiliser cette extension, vous avez besoin de l'<a href=\"https://anotherpass.jepfa.de/download\" target=\"_blank\">application Android ANOTHERpass</a> sur votre appareil mobile. Plus de détails sur cette extension sont disponibles <a href=\"https://anotherpass.jepfa.de/extension\" target=\"_blank\">ici</a>."
+    },
+    "extensionHelp3": {
+        "message": "Pour la faire fonctionner, vous devez associer l'extension à votre application ANOTHERpass en cliquant sur l'icône de lien &#128279; affichée ci-dessus :-)"
+    },
+    "lblOk": {
+        "message": "OK"
+    },
+    "lblCancel": {
+        "message": "Annuler"
+    },
+    "lblClose": {
+        "message": "Fermer"
+    },
+    "lblNext": {
+        "message": "Suivant"
+    },
+    "lblImportAndClose": {
+        "message": "Importer et fermer"
+    },
+    "lblDontShowAgain": {
+        "message": "Ne plus afficher ce message."
+    },
+    "vaultUnlocked": {
+        "message": "Coffre-fort déverrouillé"
+    },
+    "vaultLocked": {
+        "message": "Coffre-fort verrouillé"
+    },
+    "localVaultLocked": {
+        "message": "coffre-fort local verrouillé"
+    },
+    "messageLocalVaultUnlocked": {
+        "message": "Le coffre-fort local a été déverrouillé."
+    },
+    "wordCredentials": {
+        "message": "identifiants"
+    },
+    "lblNoLocalCredentials": {
+        "message": "aucun identifiant enregistré"
+    },
+    "lblPassword": {
+        "message": "Mot de passe"
+    },
+    "lblRepeatPassword": {
+        "message": "Répéter le mot de passe"
+    },
+    "hintInputPassword": {
+        "message": "Pensez à choisir un mot de passe difficile à deviner"
+    },
+    "errorPasswordTooShort": {
+        "message": "Mot de passe trop court !"
+    },
+    "errorPasswordDiffers": {
+        "message": "Les mots de passe saisis ne correspondent pas !"
+    },
+    "titleSuccess": {
+        "message": "Succès"
+    },
+    "titleWarning": {
+        "message": "Avertissement"
+    },
+    "titleError": {
+        "message": "Erreur"
+    },
+    "titleConfigureLocalVaultPassword": {
+        "message": "Configurer le mot de passe du coffre-fort local"
+    },
+    "messageConfigureLocalVaultPassword": {
+        "message": "Pour plus de commodité, vous pouvez configurer un mot de passe pour le coffre-fort local afin de le déverrouiller sans avoir à utiliser l'application ANOTHERpass. Vous pourrez toujours utiliser l'application pour le déverrouiller à tout moment."
+    },
+    "successMessageConfigureLocalVaultPassword": {
+        "message": "Mot de passe du coffre-fort local configuré."
+    },
+    "titleRemoveLocalVaultPassword": {
+        "message": "Supprimer le mot de passe du coffre-fort local"
+    },
+    "messageRemoveLocalVaultPassword": {
+        "message": "Vous allez supprimer le mot de passe du coffre-fort local. Cela signifie que vous ne pourrez déverrouiller le coffre-fort local qu'avec l'application ANOTHERpass. Continuer ?"
+    },
+    "successMessageRemoveLocalVaultPassword": {
+        "message": "Mot de passe du coffre-fort local supprimé."
+    },
+    "titleLockLocalVault": {
+        "message": "Verrouiller le coffre-fort local"
+    },
+    "titleUnlockLocalVault": {
+        "message": "Déverrouiller le coffre-fort local"
+    },
+    "messageUnlockLocalVault": {
+        "message": "Saisissez le mot de passe pour déverrouiller le coffre-fort local ou utilisez l'application ANOTHERpass."
+    },
+    "successMessageUnlockLocalVault": {
+        "message": "Extension dissociée de l'application avec succès ! Vous pouvez maintenant supprimer l'appareil associé $linkId$ de votre application.",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "errorMessageUnlockLocalVault": {
+        "message": "Impossible de déverrouiller le coffre-fort local avec le mot de passe fourni. Mot de passe incorrect ?"
+    },
+    "messageLocalVaultIsLocked": {
+        "message": "Le coffre-fort local est verrouillé, déverrouillez-le d'abord ou récupérez l'identifiant depuis l'application."
+    },
+    "lblUseTheApp": {
+        "message": "Utiliser l'application"
+    },
+    "lblLinkedState": {
+        "message": "Associée (en tant que $linkId$)",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "lblNotLinkedState": {
+        "message": "Non associée"
+    },
+    "titleLinkTheApp": {
+        "message": "Associer à l'application ANOTHERpass"
+    },
+    "titleUnlinkFromApp": {
+        "message": "Dissocier de l'application"
+    },
+    "messageUnlinkFromApp": {
+        "message": "Voulez-vous vraiment dissocier $linkId$ de l'application ? Cela effacera également le coffre-fort local et tous les identifiants locaux.",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "lblUnlink": {
+        "message": "Dissocier"
+    },
+    "linkedVaultId": {
+        "message": "avec l'ID de coffre-fort de l'application"
+    },
+    "titleLinkDetails": {
+        "message": "Détails du lien $linkId$",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "lblLocalVault": {
+        "message": "Coffre-fort local"
+    },
+    "lblSettings": {
+        "message": "Paramètres"
+    },
+    "lblHelp": {
+        "message": "Aide"
+    },
+    "lblAbout": {
+        "message": "À propos de cette extension"
+    },
+    "tooltipFetchSingleCredential": {
+        "message": "Récupérer un seul identifiant depuis l'application"
+    },
+    "tooltipPasteRecentCredential": {
+        "message": "Coller le dernier identifiant utilisé"
+    },
+    "tooltipCreateNewCredential": {
+        "message": "Créer un nouvel identifiant dans l'application"
+    },
+    "lblFetchMultipleCredentials": {
+        "message": "Récupérer plusieurs identifiants"
+    },
+    "tooltipFetchMultipleCredentials": {
+        "message": "Récupérer une sélection d'identifiants depuis l'application"
+    },
+    "lblFetchAllCredentials": {
+        "message": "Récupérer tous les identifiants"
+    },
+    "tooltipFetchAllCredentials": {
+        "message": "Récupérer tous les identifiants depuis l'application, sauf ceux obfusqués"
+    },
+    "lblDownloadBackupFile": {
+        "message": "Télécharger le fichier de sauvegarde du coffre-fort"
+    },
+    "tooltipDownloadBackupFile": {
+        "message": "Télécharger le fichier de sauvegarde chiffré du coffre-fort depuis l'application"
+    },
+    "tooltipSynchronizeAll": {
+        "message": "Synchroniser tous les identifiants locaux avec l'application"
+    },
+    "lblSearchCredentials": {
+        "message": "Rechercher des identifiants"
+    },
+    "tooltipSearchCredentials": {
+        "message": "Rechercher des identifiants dans le coffre-fort local"
+    },
+    "lblSortOrderDesc": {
+        "message": "Tri décroissant"
+    },
+    "lblSortOrderAsc": {
+        "message": "Tri croissant"
+    },
+    "tooltipSortOrder": {
+        "message": "Modifier l'ordre de tri des identifiants locaux"
+    },
+    "titleDeleteAllLocalCredentials": {
+        "message": "Supprimer tous les identifiants locaux"
+    },
+    "messageDeleteAllLocalCredentials": {
+        "message": "Voulez-vous vraiment supprimer tous les identifiants du coffre-fort local ? Cela ne supprimera aucun identifiant sur l'appareil associé."
+    },
+    "successMessageDeleteAllLocalCredentials": {
+        "message": "Coffre-fort local vidé."
+    },
+    "tooltipDeleteAllLocalCredentials": {
+        "message": "Supprimer tous les identifiants locaux du coffre-fort local"
+    },
+    "lblCredential": {
+        "message": "Identifiant"
+    },
+    "tooltipCopyPassword": {
+        "message": "Copier le mot de passe dans le presse-papiers"
+    },
+    "successMessagePasswordCopied": {
+        "message": "Mot de passe copié dans le presse-papiers."
+    },
+    "tooltipCopyOTP": {
+        "message": "Copier le mot de passe à usage unique dans le presse-papiers"
+    },
+    "successMessageOTPCopied": {
+        "message": "Mot de passe à usage unique copié dans le presse-papiers."
+    },
+    "tooltipHotpCounter": {
+        "message": "compteur actuel : $counter$",
+        "placeholders": {
+            "counter": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "lblImportedAt": {
+        "message": "Importé le"
+    },
+    "lblWebsite": {
+        "message": "Site web"
+    },
+    "lblUser": {
+        "message": "Utilisateur"
+    },
+    "lblOTP": {
+        "message": "Mot de passe à usage unique"
+    },
+    "lblApplyCredentialToWebsite": {
+        "message": "Appliquer sur le site web"
+    },
+    "tooltipApplyCredentialToWebsite": {
+        "message": "Appliquer cet identifiant sur le site web actuel"
+    },
+    "lblSyncCredentialWithApp": {
+        "message": "Synchroniser avec l'application"
+    },
+    "tooltipSyncCredentialWithApp": {
+        "message": "Synchroniser cet identifiant avec l'application"
+    },
+    "lblDeleteCredential": {
+        "message": "Supprimer"
+    },
+    "tooltipDeleteCredential": {
+        "message": "Supprimer cet identifiant du coffre-fort local"
+    },
+    "titleDeleteCredential": {
+        "message": "Supprimer « $credentialName$ »",
+        "placeholders": {
+            "credentialName": {
+                "content": "$1",
+                "example": "Wikipedia"
+            }
+        }
+    },
+    "messageDeleteCredential": {
+        "message": "Voulez-vous vraiment supprimer cet identifiant du coffre-fort local ?"
+    },
+    "lblSettingsColorTheme": {
+        "message": "Thème de couleur"
+    },
+    "lblSettingsColorThemeDark": {
+        "message": "Sombre"
+    },
+    "lblSettingsColorThemeLight": {
+        "message": "Clair"
+    },
+    "lblSettingsColorThemeAuto": {
+        "message": "Automatique"
+    },
+    "lblIconPosition": {
+        "message": "Position de l'icône dans le champ de texte"
+    },
+    "lblIconPositionLeft": {
+        "message": "À gauche"
+    },
+    "lblIconPositionRight": {
+        "message": "À droite"
+    },
+    "lblSettingsAutoLock": {
+        "message": "Minutes d'inactivité avant le verrouillage du coffre-fort local déverrouillé"
+    },
+    "lblSettingsRenderIcon": {
+        "message": "Afficher une icône d'identifiant dans chaque champ de nom d'utilisateur et de mot de passe. Remarque : tous les sites web doivent être rechargés après modification de ce paramètre !"
+    },
+    "lblSettingsIconOpacity": {
+        "message": "Opacité de cette icône"
+    },
+    "lblSettingsHostWithAppName": {
+        "message": "Nom d'hôte, identifiant ou adresse IP de l'application ANOTHERpass"
+    },
+    "lblSettingsHost": {
+        "message": "Nom d'hôte, identifiant ou adresse IP"
+    },
+    "lblSettingsPort": {
+        "message": "Port du serveur de l'application"
+    },
+    "lblSettingsPollingTimeout": {
+        "message": "L'extension interroge les identifiants avec ce délai d'attente en secondes"
+    },
+    "lblSettingsPollingIntervall": {
+        "message": "et interroge toutes les X secondes"
+    },
+    "lblChooseHostAlternative": {
+        "message": "choisir une autre adresse"
+    },
+    "lblSave": {
+        "message": "Enregistrer"
+    },
+    "lblReset": {
+        "message": "Réinitialiser"
+    },
+    "lblRelink": {
+        "message": "Réassocier l'application"
+    },
+    "lblUpdate": {
+        "message": "Mettre à jour"
+    },
+    "errorMessageMissingAppServer": {
+        "message": "Un identifiant, un nom d'hôte ou une adresse IP est requis."
+    },
+    "errorMessageInvalidAppServer": {
+        "message": "Identifiant, nom d'hôte ou adresse IP invalide."
+    },
+    "errorMessageInvalidAppPort": {
+        "message": "Un numéro de port numérique compris entre 1024 et 49151 est requis."
+    },
+    "errorMessageInvalidPollingTimeout": {
+        "message": "Délai d'interrogation invalide, doit être un nombre entre 1 et 300."
+    },
+    "errorMessageInvalidPollingInterval": {
+        "message": "Intervalle d'interrogation invalide, doit être un nombre entre 1 et 60."
+    },
+    "errorMessageInvalidLockTimeout": {
+        "message": "Délai de verrouillage invalide, doit être un nombre entre 1 et 10080."
+    },
+    "errorMessageInvalidOpacityValue": {
+        "message": "Opacité de l'icône invalide, doit être un nombre entre 1 et 100."
+    },
+    "titleManageServers": {
+        "message": "Gérer les adresses de l'application"
+    },
+    "messageManageServers": {
+        "message": "Toutes les adresses de l'application dans cette liste peuvent être utilisées pour se connecter à l'application ANOTHERpass. Par exemple, si vous utilisez un ordinateur portable sur un autre réseau, l'adresse hôte de votre mobile pour vous connecter peut être différente."
+    },
+    "tooltipResolvedHandle": {
+        "message": "Cet identifiant sera traduit en $ip$",
+        "placeholders": {
+            "ip": {
+                "content": "$1",
+                "example": "172.29.0.1"
+            }
+        }
+    },
+    "lblAppHost": {
+        "message": "IP, identifiant ou nom d'hôte"
+    },
+    "lblNotes": {
+        "message": "Notes"
+    },
+    "lblNewHostAddress": {
+        "message": "Nouvelle adresse alternative de l'application"
+    },
+    "lblCurrentHostAddress": {
+        "message": "Adresse actuelle de l'application"
+    },
+    "lblAlternativeHostAddress": {
+        "message": "Adresse alternative de l'application"
+    },
+    "errorMessageInvalidAppHost": {
+        "message": "L'adresse IP, l'identifiant ou le nom d'hôte est invalide"
+    },
+    "lblAddressMarkedForDeletion": {
+        "message": "$address$ marqué pour suppression",
+        "placeholders": {
+            "address": {
+                "content": "$1",
+                "example": "172.29.0.1"
+            }
+        }
+    },
+    "lblOpenCredentialChooser": {
+        "message": "Ouvrir le sélecteur"
+    },
+    "lblRequestCredential": {
+        "message": "Demander un identifiant"
+    },
+    "lblCreateCredential": {
+        "message": "Créer un nouvel identifiant"
+    },
+    "lblSuggestedCredentialSection": {
+        "message": "Suggérés"
+    },
+    "lblAllCredentialSection": {
+        "message": "Tous"
+    },
+    "titleRequestApproval": {
+        "message": "Demander l'approbation via l'application ANOTHERpass"
+    },
+    "lblAppRequestAs": {
+        "message": "Demande en tant que"
+    },
+    "lblAppRequestFingerprint": {
+        "message": "Avec l'empreinte"
+    },
+    "lblAppRequestTo": {
+        "message": "Vers l'adresse de l'application"
+    },
+    "lblAppRequestForWebsite": {
+        "message": "Pour le site web"
+    },
+    "lblAppRequestRememberSelection": {
+        "message": "Mémoriser ma sélection pour ce site web"
+    },
+    "lblAppRequestSaveSelection": {
+        "message": "Enregistrer ma sélection dans le coffre-fort local"
+    },
+    "errorMessageExtensionNotLinked": {
+        "message": "L'extension n'est associée à aucune application ANOTHERpass ! Veuillez d'abord l'associer."
+    },
+    "errorMessageRequestRejected": {
+        "message": "La requête a été refusée dans l'application ou le coffre-fort de l'application était verrouillé."
+    },
+    "errorMessageCommunicationFailure": {
+        "message": "Échec de la communication avec l'application. La mise à jour de l'application pourrait résoudre ce problème."
+    },
+    "errorMessageSomethingWentWrong": {
+        "message": "Une erreur s'est produite. Assurez-vous d'avoir installé la dernière version. Si cette erreur persiste, veuillez la signaler."
+    },
+    "errorMessageRequestTimedOut": {
+        "message": "Vous n'avez pas ouvert l'application dans un délai raisonnable, ou l'adresse ou le port de l'application est incorrect."
+    },
+    "successMessageCredentialsImported": {
+        "message": "$count$ identifiants importés.",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "successMessageCredentialsSynchronised": {
+        "message": "$count$ identifiants synchronisés.",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "successMessageCredentialSynchronised": {
+        "message": "Identifiant « $name$ » synchronisé.",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "Github"
+            }
+        }
+    },
+    "textAppRequestHint": {
+        "message": "Prenez votre appareil mobile, ouvrez l'application ANOTHERpass, démarrez le serveur et suivez les instructions."
+    },
+    "lblAppRequestMessageUnlockLocalVault": {
+        "message": "Requête de déverrouillage du coffre-fort local"
+    },
+    "lblAppRequestMessageFetchCredentials": {
+        "message": "Requête de récupération de plusieurs identifiants"
+    },
+    "lblAppRequestMessageFetchAllCredentials": {
+        "message": "Requête de récupération de TOUS les identifiants"
+    },
+    "lblAppRequestMessageSyncLocalVault": {
+        "message": "Requête de synchronisation du coffre-fort local"
+    },
+    "lblAppRequestMessageCreateNewCredential": {
+        "message": "Requête de création d'un nouvel identifiant dans l'application"
+    },
+    "lblAppRequestMessageDownloadVaultFile": {
+        "message": "Requête de téléchargement du fichier de sauvegarde du coffre-fort depuis l'application"
+    },
+    "lblAppRequestMessageFetchAnyCredential": {
+        "message": "Requête de récupération d'un identifiant"
+    },
+    "messageSettingsSaved": {
+        "message": "Paramètres mis à jour avec succès."
+    },
+    "titleAppLinking": {
+        "message": "Associer à l'application ANOTHERpass"
+    },
+    "titleAppReLinking": {
+        "message": "Réassocier à l'application ANOTHERpass"
+    },
+    "messageAppLinking": {
+        "message": "Scannez ce code QR avec l'application ANOTHERpass, saisissez l'adresse de l'application fournie et cliquez sur Suivant. Le processus d'association peut prendre quelques minutes."
+    },
+    "messageAppReLinking": {
+        "message": "Ouvrez l'application ANOTHERpass avec l'ID de coffre-fort $vaultId$, scannez le code QR ci-dessous, saisissez l'adresse de l'application fournie et cliquez sur Suivant. Le processus de réassociation peut prendre quelques minutes.",
+        "placeholders": {
+            "vaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            }
+        }
+    },
+    "errorMessageAlreadyLinked": {
+        "message": "Cette extension est déjà associée à l'application !"
+    },
+    "titleConfirmAppLink": {
+        "message": "Confirmer le lien de l'application $linkId$",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "messageConfirmAppLink": {
+        "message": "Assurez-vous que l'empreinte $fingerprint$ correspond à celle affichée dans l'application et n'oubliez pas de l'accepter là-bas aussi.",
+        "placeholders": {
+            "fingerprint": {
+                "content": "$1",
+                "example": "AB-CDE-FG"
+            }
+        }
+    },
+    "lblConfirmAppLinkYesSame": {
+        "message": "Oui, identique"
+    },
+    "lblConfirmAppLinkNoDifferent": {
+        "message": "Non, différente !"
+    },
+    "successMessageAppLink": {
+        "message": "L'extension a été associée avec succès au coffre-fort $vaultId$ avec l'identifiant de lien $linkId$.",
+        "placeholders": {
+            "vaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            },
+            "linkId": {
+                "content": "$2",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "errorMessageAppLinkDenied": {
+        "message": "L'association de l'extension a été refusée dans l'application."
+    },
+    "errorMessageAppUnknownError": {
+        "message": "Impossible d'associer l'application en raison d'un problème inconnu. Ouvrez l'application et réessayez."
+    },
+    "errorMessageAppHostUnreachable": {
+        "message": "Impossible de se connecter à l'application. Vérifiez que l'identifiant, l'adresse IP ou le nom d'hôte est correct et que vous avez scanné le code QR avec l'application ANOTHERpass."
+    },
+    "errorMessageAppVaultDiffers": {
+        "message": "Impossible de réassocier à un autre ID de coffre-fort ($remoteVaultId$). Actuel : $localVaultId$",
+        "placeholders": {
+            "remoteVaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            },
+            "localVaultId": {
+                "content": "$2",
+                "example": "fh2389fhdd34"
+            }
+        }
+    },
+    "errorMessageAppLinkInProgress": {
+        "message": "Un autre processus d'association semble déjà en cours. Veuillez d'abord le terminer ou le fermer."
+    }
+}

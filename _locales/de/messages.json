@@ -590,9 +590,6 @@
     "lblAppRequestMessageFetchAnyCredential": {
         "message": "Anfrage zum Abrufen von Zugangsdaten"
     },
-    "messageAppVaultFileDownload": {
-        "message": "Obwohl die Tresor-Sicherungsdatei verschlüsselt ist, enthält sie Metadaten über den Tresor. Du solltest die Tresor-Sicherungsdatei nur in einem vertrauenswürdigen lokalen Netzwerk herunterladen. Fortfahren?"
-    },
     "messageSettingsSaved": {
         "message": "Einstellungen wurden gespeichert."
     },

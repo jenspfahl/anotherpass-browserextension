@@ -1,0 +1,676 @@
+{
+    "extName": {
+        "message": "ANOTHERpass Browser-extensie",
+        "description": "Name of the extension"
+    },
+    "extDescription": {
+        "message": "Gebruik ANOTHERpass in de browser",
+        "description": "Description of the extension"
+    },
+    "extensionCap": {
+        "message": "Extensie",
+        "description": "Single wording of extension, Capitalised"
+    },
+    "extensionInfo": {
+        "message": "ANOTHERpass Extension valt onder de GPLv3-licentie. De licentie en broncode zijn <a href=\"https://github.com/jenspfahl/anotherpass-webext\" target=\"_blank\">hier</a> te vinden.",
+        "description": "Info text"
+    },
+    "extensionHelp1": {
+        "message": "Dit is een browserextensie om toegang te krijgen tot een gekoppelde <a href=\"https://anotherpass.jepfa.de\" target=\"_blank\">ANOTHERpass</a>-kluis.",
+        "description": "1. Help chapter"
+    },
+    "extensionHelp2": {
+        "message": "Om deze extensie te gebruiken heb je de <a href=\"https://anotherpass.jepfa.de/download\" target=\"_blank\">ANOTHERpass Android-app</a> op je mobiele apparaat nodig. Meer informatie over deze extensie vind je <a href=\"https://anotherpass.jepfa.de/extension\" target=\"_blank\">hier</a>.",
+        "description": "2. Help chapter"
+    },
+    "extensionHelp3": {
+        "message": "Om het te laten werken moet je de extensie koppelen aan je ANOTHERpass-app door op het bovenstaande koppelingspictogram &#128279; te klikken :-)",
+        "description": "3. Help chapter"
+    },
+    "lblOk": {
+        "message": "OK",
+        "description": "Button label for confirming something"
+    },
+    "lblCancel": {
+        "message": "Annuleren",
+        "description": "Button label for cancelling something"
+    },
+    "lblClose": {
+        "message": "Sluiten",
+        "description": "Button label for closing something"
+    },
+    "lblNext": {
+        "message": "Volgende",
+        "description": "Button label for moving to the next step"
+    },
+    "lblImportAndClose": {
+        "message": "Importeren en sluiten",
+        "description": "Button label for importing a credential and closing something"
+    },
+    "lblDontShowAgain": {
+        "message": "Dit bericht niet meer tonen."
+    },
+    "vaultUnlocked": {
+        "message": "Kluis ontgrendeld",
+        "description": "Lock status about the local vault"
+    },
+    "vaultLocked": {
+        "message": "Kluis vergrendeld",
+        "description": "Lock status about the local vault"
+    },
+    "localVaultLocked": {
+        "message": "lokale kluis vergrendeld",
+        "description": "states that the local vault is explicitly locked"
+    },
+    "messageLocalVaultUnlocked": {
+        "message": "Lokale kluis is ontgrendeld.",
+        "description": "states that the local vault is explicitly unlocked"
+    },
+    "wordCredentials": {
+        "message": "inloggegevens",
+        "description": "Plural for credential"
+    },
+    "lblNoLocalCredentials": {
+        "message": "geen opgeslagen inloggegevens",
+        "description": "Indicates no stored local credentials in the local vault"
+    },
+    "lblPassword": {
+        "message": "Wachtwoord",
+        "description": "A label for a password field"
+    },
+    "lblRepeatPassword": {
+        "message": "Herhaal wachtwoord",
+        "description": "A label for a repeat-password field"
+    },
+    "hintInputPassword": {
+        "message": "Kies een moeilijk te raden wachtwoord",
+        "description": "A hint as tooltip on password input fields"
+    },
+    "errorPasswordTooShort": {
+        "message": "Wachtwoord te kort!",
+        "description": "Error shown if a password entered in a password field is too short"
+    },
+    "errorPasswordDiffers": {
+        "message": "Herhaald wachtwoord komt niet overeen!",
+        "description": "Error shown if a password entered in a password field differs to the repeat-password field"
+    },
+    "titleSuccess": {
+        "message": "Gelukt",
+        "description": "Success-Title of alert dialogs"
+    },
+    "titleWarning": {
+        "message": "Waarschuwing",
+        "description": "Warning-Title of alert dialogs"
+    },
+    "titleError": {
+        "message": "Fout",
+        "description": "Error-Title of alert dialogs"
+    },
+    "titleConfigureLocalVaultPassword": {
+        "message": "Wachtwoord voor lokale kluis instellen",
+        "description": "Title of a dialog to configure a local vault password"
+    },
+    "messageConfigureLocalVaultPassword": {
+        "message": "Voor extra gemak kun je een wachtwoord voor de lokale kluis instellen om de lokale kluis te ontgrendelen zonder de ANOTHERpass-app te hoeven gebruiken. Je kunt op elk moment nog steeds de app gebruiken om te ontgrendelen.",
+        "description": "Message of a dialog to configure a local vault password"
+    },
+    "successMessageConfigureLocalVaultPassword": {
+        "message": "Wachtwoord voor lokale kluis ingesteld.",
+        "description": "Success-Message of a dialog after configuring a local vault password"
+    },
+    "titleRemoveLocalVaultPassword": {
+        "message": "Wachtwoord voor lokale kluis verwijderen",
+        "description": "Title of a dialog to remove the configured local vault password"
+    },
+    "messageRemoveLocalVaultPassword": {
+        "message": "Je staat op het punt het wachtwoord voor de lokale kluis te verwijderen. Dat betekent dat je de lokale kluis alleen nog met de ANOTHERpass-app kunt ontgrendelen. Doorgaan?",
+        "description": "Message of a dialog to remove the configured local vault password"
+    },
+    "successMessageRemoveLocalVaultPassword": {
+        "message": "Wachtwoord voor lokale kluis verwijderd.",
+        "description": "Success-Message of a dialog after removing the local vault password"
+    },
+    "titleLockLocalVault": {
+        "message": "Lokale kluis vergrendelen",
+        "description": "Title of a dialog to lock the local vault"
+    },
+    "titleUnlockLocalVault": {
+        "message": "Lokale kluis ontgrendelen",
+        "description": "Title of a dialog to unlock the local vault with a password or the app"
+    },
+    "messageUnlockLocalVault": {
+        "message": "Voer het wachtwoord in om de lokale kluis te ontgrendelen of gebruik de ANOTHERpass-app.",
+        "description": "Message of a dialog to unlock the local vault with a password or the app"
+    },
+    "successMessageUnlockLocalVault": {
+        "message": "Extensie succesvol ontkoppeld van de app! Je kunt het gekoppelde apparaat $linkId$ nu uit je app verwijderen.",
+        "description": "Success message of a dialog if unlocking the local vault with a password was successful",
+        "placeholders": {
+            "linkId": {
+              "content": "$1",
+              "example": "ABC-DEF"
+            }
+          }
+    },
+    "errorMessageUnlockLocalVault": {
+        "message": "Kan de lokale kluis niet ontgrendelen met het opgegeven wachtwoord. Verkeerd wachtwoord?",
+        "description": "Error message of a dialog if unlocking the local vault with a password has failed"
+    },
+    "messageLocalVaultIsLocked": {
+        "message": "Lokale kluis is vergrendeld; ontgrendel eerst of haal inloggegevens op uit de app.",
+        "description": "More comprehensive message displayed if the local vault is locked"
+    },
+    "lblUseTheApp": {
+        "message": "Gebruik de app",
+        "description": "Button label to initiate the app flow to unlock the local vault"
+    },
+    "lblLinkedState": {
+        "message": "Gekoppeld (als $linkId$)",
+        "description": "Label to indicate a linked extension (with the app) and the link id",
+        "placeholders": {
+            "linkId": {
+              "content": "$1",
+              "example": "ABC-DEF"
+            }
+          }
+    },
+    "lblNotLinkedState": {
+        "message": "Niet gekoppeld",
+        "description": "Label to indicate an unlinked extension (with the app)"
+    },
+    "titleLinkTheApp": {
+        "message": "Koppelen met ANOTHERpass-app"
+    },
+    "titleUnlinkFromApp": {
+        "message": "Ontkoppelen van de app"
+    },
+    "messageUnlinkFromApp": {
+        "message": "Weet je zeker dat je $linkId$ wilt ontkoppelen van de app? Hiermee wordt ook de lokale kluis met alle lokale inloggegevens gewist.",
+        "placeholders": {
+            "linkId": {
+              "content": "$1",
+              "example": "ABC-DEF"
+            }
+          }
+    },
+    "lblUnlink": {
+        "message": "Ontkoppelen",
+        "description": "Label on a button to unlink the extension"
+    },
+    "linkedVaultId": {
+        "message": "met app-kluis-ID",
+        "description": "To what ANOTHERpass vault ID the extension is linked"
+    },
+    "titleLinkDetails": {
+        "message": "Koppelingsgegevens van $linkId$",
+        "placeholders": {
+            "linkId": {
+              "content": "$1",
+              "example": "ABC-DEF"
+            }
+          }
+    },
+    "lblLocalVault": {
+        "message": "Lokale kluis"
+    },
+    "lblSettings": {
+        "message": "Instellingen"
+    },
+    "lblHelp": {
+        "message": "Hulp"
+    },
+    "lblAbout": {
+        "message": "Over deze extensie"
+    },
+    "tooltipFetchSingleCredential": {
+        "message": "Eén inloggegeven ophalen uit de app"
+    },
+    "tooltipPasteRecentCredential": {
+        "message": "Laatst gebruikte inloggegevens plakken"
+    },
+    "tooltipCreateNewCredential": {
+        "message": "Nieuwe inloggegevens aanmaken in de app"
+    },
+    "lblFetchMultipleCredentials": {
+        "message": "Meerdere inloggegevens ophalen"
+    },
+    "tooltipFetchMultipleCredentials": {
+        "message": "Een selectie van inloggegevens ophalen uit de app"
+    },
+    "lblFetchAllCredentials": {
+        "message": "Alle inloggegevens ophalen"
+    },
+    "tooltipFetchAllCredentials": {
+        "message": "Alle inloggegevens ophalen uit de app, behalve verborgen"
+    },
+    "lblDownloadBackupFile": {
+        "message": "Kluisback-upbestand downloaden"
+    },
+    "tooltipDownloadBackupFile": {
+        "message": "Het versleutelde kluisback-upbestand downloaden uit de app"
+    },
+    "tooltipSynchronizeAll": {
+        "message": "Alle lokale inloggegevens synchroniseren met de app"
+    },
+    "lblSearchCredentials": {
+        "message": "Inloggegevens zoeken"
+    },
+    "tooltipSearchCredentials": {
+        "message": "Zoek inloggegevens in de lokale kluis"
+    },
+    "lblSortOrderDesc": {
+        "message": "Aflopend sorteren"
+    },
+    "lblSortOrderAsc": {
+        "message": "Oplopend sorteren"
+    },
+    "tooltipSortOrder": {
+        "message": "Sorteervolgorde van de lokale inloggegevens wijzigen"
+    },
+    "titleDeleteAllLocalCredentials": {
+        "message": "Alle lokale inloggegevens verwijderen"
+    },
+    "messageDeleteAllLocalCredentials": {
+        "message": "Weet je zeker dat je alle inloggegevens uit de lokale kluis wilt verwijderen? Hiermee worden geen inloggegevens van het gekoppelde apparaat verwijderd."
+    },
+    "successMessageDeleteAllLocalCredentials": {
+        "message": "Lokale kluis gewist."
+    },
+    "tooltipDeleteAllLocalCredentials": {
+        "message": "Alle lokale inloggegevens uit de lokale kluis verwijderen"
+    },
+    "lblCredential": {
+        "message": "Inloggegevens",
+        "description": "A label used to combine with a credential name"
+    },
+    "tooltipCopyPassword": {
+        "message": "Wachtwoord naar klembord kopiëren"
+    },
+    "successMessagePasswordCopied": {
+        "message": "Wachtwoord gekopieerd naar het klembord."
+    },
+    "tooltipCopyOTP": {
+        "message": "Eenmalig wachtwoord naar klembord kopiëren"
+    },
+    "successMessageOTPCopied": {
+        "message": "Eenmalig wachtwoord gekopieerd naar het klembord."
+    },
+    "tooltipHotpCounter": {
+        "message": "huidige teller: $counter$",
+        "placeholders": {
+            "counter": {
+              "content": "$1",
+              "example": "3"
+            }
+          }
+    },
+    "lblImportedAt": {
+        "message": "Geïmporteerd op"
+    },
+    "lblWebsite": {
+        "message": "Website"
+    },
+    "lblUser": {
+        "message": "Gebruiker"
+    },
+    "lblOTP": {
+        "message": "Eenmalig wachtwoord"
+    },
+    "lblApplyCredentialToWebsite": {
+        "message": "Toepassen op website"
+    },
+    "tooltipApplyCredentialToWebsite": {
+        "message": "Deze inloggegevens toepassen op de huidige website"
+    },
+    "lblSyncCredentialWithApp": {
+        "message": "Synchroniseren met app"
+    },
+    "tooltipSyncCredentialWithApp": {
+        "message": "Deze inloggegevens synchroniseren met de app"
+    },
+    "lblDeleteCredential": {
+        "message": "Verwijderen"
+    },
+    "tooltipDeleteCredential": {
+        "message": "Deze inloggegevens verwijderen uit de lokale kluis"
+    },
+    "titleDeleteCredential": {
+        "message": "'$credentialName$' verwijderen",
+        "placeholders": {
+            "credentialName": {
+              "content": "$1",
+              "example": "Wikipedia"
+            }
+          }
+    },
+    "messageDeleteCredential": {
+        "message": "Weet je zeker dat je deze inloggegevens uit de lokale kluis wilt verwijderen?"
+    },
+    "lblSettingsColorTheme": {
+        "message": "Kleurthema",
+        "description": "Means dark or light theme"
+    },
+    "lblSettingsColorThemeDark": {
+        "message": "Donker",
+        "description": "Means dark theme"
+    },
+    "lblSettingsColorThemeLight": {
+        "message": "Licht",
+        "description": "Means light theme"
+    },
+    "lblSettingsColorThemeAuto": {
+        "message": "Automatisch",
+        "description": "Means automatically light or dark theme, controlled by the OS"
+    },
+    "lblIconPosition": {
+        "message": "Positie van het pictogram in het tekstveld"
+    },
+    "lblIconPositionLeft": {
+        "message": "Aan de linkerkant"
+    },
+    "lblIconPositionRight": {
+        "message": "Aan de rechterkant"
+    },
+    "lblSettingsAutoLock": {
+        "message": "Aantal minuten inactiviteit waarna de ontgrendelde lokale kluis wordt vergrendeld"
+    },
+    "lblSettingsRenderIcon": {
+        "message": "Toon een pictogram voor inloggegevens in elk invoerveld voor gebruikersnaam en wachtwoord. Let op: alle websites moeten opnieuw worden geladen nadat deze instelling is gewijzigd!"
+    },
+    "lblSettingsIconOpacity": {
+        "message": "Dekking van dit pictogram"
+    },
+    "lblSettingsHostWithAppName": {
+        "message": "Hostnaam, handle of IP-adres van de ANOTHERpass-app"
+    },
+    "lblSettingsHost": {
+        "message": "Hostnaam, handle of IP-adres"
+    },
+    "lblSettingsPort": {
+        "message": "App-serverpoort",
+        "description": "hostname and port kind of belongs together"
+    },
+    "lblSettingsPollingTimeout": {
+        "message": "De extensie vraagt inloggegevens op met deze time-out in seconden",
+        "description": "How long shall the extension poll the app host to retrieve data"
+    },
+    "lblSettingsPollingIntervall": {
+        "message": "en controleert elke X seconden",
+        "description": "In which interval shall the extension poll the app host to retrieve data"
+    },
+    "lblChooseHostAlternative": {
+        "message": "kies een alternatief adres",
+        "description": "Means app host or handle or ip alternatives"
+    },
+    "lblSave": {
+        "message": "Opslaan"
+    },
+    "lblReset": {
+        "message": "Resetten"
+    },
+    "lblRelink": {
+        "message": "App opnieuw koppelen"
+    },
+    "lblUpdate": {
+        "message": "Bijwerken"
+    },
+    "errorMessageMissingAppServer": {
+        "message": "Een handle, hostnaam of IP-adres is vereist."
+    },
+    "errorMessageInvalidAppServer": {
+        "message": "Ongeldige handle, hostnaam of IP-adres."
+    },
+    "errorMessageInvalidAppPort": {
+        "message": "Een numeriek poortnummer tussen 1024 en 49151 is vereist."
+    },
+    "errorMessageInvalidPollingTimeout": {
+        "message": "Ongeldige polling-time-out, moet een getal tussen 1 en 300 zijn."
+    },
+    "errorMessageInvalidPollingInterval": {
+        "message": "Ongeldig polling-interval, moet een getal tussen 1 en 60 zijn."
+    },
+    "errorMessageInvalidLockTimeout": {
+        "message": "Ongeldige vergrendelings-time-out, moet een getal tussen 1 en 10080 zijn."
+    },
+    "errorMessageInvalidOpacityValue": {
+        "message": "Ongeldige pictogramdekking, moet een getal tussen 1 en 100 zijn."
+    },
+    "titleManageServers": {
+        "message": "App-adressen beheren"
+    },
+    "messageManageServers": {
+        "message": "Alle app-adressen in deze lijst kunnen worden gebruikt om verbinding te maken met de ANOTHERpass-app. Als je bijvoorbeeld een laptop in een ander netwerk gebruikt, kan het hostadres van je mobiele apparaat verschillen."
+    },
+    "tooltipResolvedHandle": {
+        "message": "Deze handle wordt vertaald naar $ip$",
+        "description": "Explains which IP address is encoded in this handle",
+        "placeholders": {
+            "ip": {
+              "content": "$1",
+              "example": "172.29.0.1"
+            }
+          }
+    },
+    "lblAppHost": {
+        "message": "IP, handle of hostnaam",
+        "description": "Indicates the app host as hostname, IP address or handle"
+    },
+    "lblNotes": {
+        "message": "Notities",
+        "description": "Indicates general notes"
+    },
+    "lblNewHostAddress": {
+        "message": "Nieuw alternatief app-adres"
+    },
+    "lblCurrentHostAddress": {
+        "message": "Huidig app-adres"
+    },
+    "lblAlternativeHostAddress": {
+        "message": "Alternatief app-adres"
+    },
+    "errorMessageInvalidAppHost": {
+        "message": "IP, handle of hostnaam is ongeldig"
+    },
+    "lblAddressMarkedForDeletion": {
+        "message": "$address$ gemarkeerd voor verwijdering",
+        "description": "Explains that the given app host address is going to be removed once saved.",
+        "placeholders": {
+            "address": {
+              "content": "$1",
+              "example": "172.29.0.1"
+            }
+          }
+    },
+    "lblOpenCredentialChooser": {
+        "message": "Keuzevenster openen"
+    },
+    "lblRequestCredential": {
+        "message": "Inloggegevens aanvragen"
+    },
+    "lblCreateCredential": {
+        "message": "Nieuwe inloggegevens aanmaken"
+    },
+    "lblSuggestedCredentialSection": {
+        "message": "Voorgesteld"
+    },
+    "lblAllCredentialSection": {
+        "message": "Alle"
+    },
+    "titleRequestApproval": {
+        "message": "Goedkeuring aanvragen via de ANOTHERpass-app",
+        "description": "Title of any app-interactive dialog"
+    },
+    "lblAppRequestAs": {
+        "message": "Aanvragen als"
+    },
+    "lblAppRequestFingerprint": {
+        "message": "Met vingerafdruk"
+    },
+    "lblAppRequestTo": {
+        "message": "Naar app-adres"
+    },
+    "lblAppRequestForWebsite": {
+        "message": "Voor website"
+    },
+    "lblAppRequestRememberSelection": {
+        "message": "Mijn selectie onthouden voor deze website"
+    },
+    "lblAppRequestSaveSelection": {
+        "message": "Mijn selectie opslaan in de lokale kluis"
+    },
+    "errorMessageExtensionNotLinked": {
+        "message": "De extensie is niet gekoppeld aan een ANOTHERpass-app! Koppel deze eerst."
+    },
+    "errorMessageRequestRejected": {
+        "message": "De aanvraag is geweigerd in de app of de app-kluis was vergrendeld."
+    },
+    "errorMessageCommunicationFailure": {
+        "message": "Communicatie met de app is mislukt. Het bijwerken van de app kan dit probleem oplossen."
+    },
+    "errorMessageSomethingWentWrong": {
+        "message": "Er is iets misgegaan. Zorg ervoor dat je de nieuwste versie hebt geïnstalleerd. Als deze fout blijft optreden, meld dit dan."
+    },
+    "errorMessageRequestTimedOut": {
+        "message": "Je hebt de app niet op tijd geopend, of het app-adres of de poort is onjuist."
+    },
+    "successMessageCredentialsImported": {
+        "message": "$count$ inloggegevens geïmporteerd.",
+        "description": "Success message of fetching many credentials",
+        "placeholders": {
+            "count": {
+              "content": "$1",
+              "example": "3"
+            }
+          }
+    },
+    "successMessageCredentialsSynchronised": {
+        "message": "$count$ inloggegevens gesynchroniseerd.",
+        "description": "Success message of synchronizing many credentials",
+        "placeholders": {
+            "count": {
+              "content": "$1",
+              "example": "3"
+            }
+          }
+    },
+    "successMessageCredentialSynchronised": {
+        "message": "Inloggegevens '$name$' gesynchroniseerd.",
+        "description": "Success message of synchronizing one particular credential",
+        "placeholders": {
+            "name": {
+              "content": "$1",
+              "example": "Github"
+            }
+          }
+    },
+    "textAppRequestHint": {
+        "message": "Pak je mobiele apparaat, open de ANOTHERpass-app, start de server en volg de instructies."
+    },
+    "lblAppRequestMessageUnlockLocalVault": {
+        "message": "Verzoek om de lokale kluis te ontgrendelen"
+    },
+    "lblAppRequestMessageFetchCredentials": {
+        "message": "Verzoek om meerdere inloggegevens op te halen"
+    },
+    "lblAppRequestMessageFetchAllCredentials": {
+        "message": "Verzoek om ALLE inloggegevens op te halen"
+    },
+    "lblAppRequestMessageSyncLocalVault": {
+        "message": "Verzoek om de lokale kluis te synchroniseren"
+    },
+    "lblAppRequestMessageCreateNewCredential": {
+        "message": "Verzoek om nieuwe inloggegevens aan te maken in de app"
+    },
+    "lblAppRequestMessageDownloadVaultFile": {
+        "message": "Verzoek om het kluisback-upbestand te downloaden uit de app"
+    },
+    "lblAppRequestMessageFetchAnyCredential": {
+        "message": "Verzoek om inloggegevens op te halen"
+    },
+    "messageSettingsSaved": {
+        "message": "Instellingen succesvol bijgewerkt."
+    },
+    "titleAppLinking": {
+        "message": "Koppelen met de ANOTHERpass-app"
+    },
+    "titleAppReLinking": {
+        "message": "Opnieuw koppelen met de ANOTHERpass-app"
+    },
+    "messageAppLinking": {
+        "message": "Scan deze QR-code met de ANOTHERpass-app, voer het opgegeven app-adres in en klik op Volgende. Het koppelingsproces kan enkele minuten duren."
+    },
+    "messageAppReLinking": {
+        "message": "Open de ANOTHERpass-app met kluis-ID $vaultId$, scan de onderstaande QR-code, voer het opgegeven app-adres in en klik op Volgende. Het proces om opnieuw te koppelen kan enkele minuten duren.",
+        "placeholders": {
+            "vaultId": {
+              "content": "$1",
+              "example": "fh2389fhdd34"
+            }
+          }
+    },
+    "errorMessageAlreadyLinked": {
+        "message": "Deze extensie is al gekoppeld aan de app!"
+    },
+    "titleConfirmAppLink": {
+        "message": "App-koppeling $linkId$ bevestigen",
+        "placeholders": {
+            "linkId": {
+              "content": "$1",
+              "example": "ABC-DEF"
+            }
+          }
+    },
+    "messageConfirmAppLink": {
+        "message": "Controleer of de vingerafdruk $fingerprint$ overeenkomt met die in de app en vergeet niet deze daar ook te accepteren.",
+        "placeholders": {
+            "fingerprint": {
+              "content": "$1",
+              "example": "AB-CDE-FG"
+            }
+          }
+    },
+    "lblConfirmAppLinkYesSame": {
+        "message": "Ja, komt overeen"
+    },
+    "lblConfirmAppLinkNoDifferent": {
+        "message": "Nee, verschilt!"
+    },
+    "successMessageAppLink": {
+        "message": "De extensie is succesvol gekoppeld aan kluis $vaultId$ met koppelings-ID $linkId$.",
+        "placeholders": {
+            "vaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            },
+            "linkId": {
+                "content": "$2",
+                "example": "ABC-DEF"
+            }
+          }
+    },
+    "errorMessageAppLinkDenied": {
+        "message": "Het koppelen van de extensie is geweigerd in de app."
+    },
+    "errorMessageAppUnknownError": {
+        "message": "Kan niet koppelen met de app vanwege een onbekend probleem. Open de app en probeer het opnieuw."
+    },
+    "errorMessageAppHostUnreachable": {
+        "message": "Kan geen verbinding maken met de app. Controleer of de handle, het IP-adres of de hostnaam klopt en of je de QR-code hebt gescand met de ANOTHERpass-app."
+    },
+    "errorMessageAppVaultDiffers": {
+        "message": "Kan niet opnieuw koppelen aan een andere kluis-ID ($remoteVaultId$). Huidige: $localVaultId$",
+        "placeholders": {
+            "remoteVaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            },
+            "localVaultId": {
+                "content": "$2",
+                "example": "fh2389fhdd34"
+            }
+          }
+    },
+    "errorMessageAppLinkInProgress": {
+        "message": "Er lijkt al een ander koppelingsproces bezig te zijn. Rond dat proces eerst af of sluit het."
+    }
+}

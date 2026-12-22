@@ -1,0 +1,676 @@
+{
+    "extName": {
+        "message": "Розширення для браузера ANOTHERpass",
+        "description": "Name of the extension"
+    },
+    "extDescription": {
+        "message": "Використовуйте ANOTHERpass у браузері",
+        "description": "Description of the extension"
+    },
+    "extensionCap": {
+        "message": "Розширення",
+        "description": "Single wording of extension, Capitalised"
+    },
+    "extensionInfo": {
+        "message": "Розширення ANOTHERpass розповсюджується за ліцензією GPLv3. Ліцензію та вихідний код можна знайти <a href=\"https://github.com/jenspfahl/anotherpass-webext\" target=\"_blank\">тут</a>.",
+        "description": "Info text"
+    },
+    "extensionHelp1": {
+        "message": "Це розширення для браузера призначене для доступу до пов'язаного сховища <a href=\"https://anotherpass.jepfa.de\" target=\"_blank\">ANOTHERpass</a>.",
+        "description": "1. Help chapter"
+    },
+    "extensionHelp2": {
+        "message": "Щоб користуватися цим розширенням, на вашому мобільному пристрої має бути встановлено <a href=\"https://anotherpass.jepfa.de/download\" target=\"_blank\">застосунок ANOTHERpass для Android</a>. Більше інформації про це розширення можна знайти <a href=\"https://anotherpass.jepfa.de/extension\" target=\"_blank\">тут</a>.",
+        "description": "2. Help chapter"
+    },
+    "extensionHelp3": {
+        "message": "Щоб усе запрацювало, потрібно зв'язати розширення з вашим застосунком ANOTHERpass, натиснувши на іконку посилання &#128279; угорі :-)",
+        "description": "3. Help chapter"
+    },
+    "lblOk": {
+        "message": "ОК",
+        "description": "Button label for confirming something"
+    },
+    "lblCancel": {
+        "message": "Скасувати",
+        "description": "Button label for cancelling something"
+    },
+    "lblClose": {
+        "message": "Закрити",
+        "description": "Button label for closing something"
+    },
+    "lblNext": {
+        "message": "Далі",
+        "description": "Button label for moving to the next step"
+    },
+    "lblImportAndClose": {
+        "message": "Імпортувати та закрити",
+        "description": "Button label for importing a credential and closing something"
+    },
+    "lblDontShowAgain": {
+        "message": "Більше не показувати це повідомлення."
+    },
+    "vaultUnlocked": {
+        "message": "Сховище розблоковано",
+        "description": "Lock status about the local vault"
+    },
+    "vaultLocked": {
+        "message": "Сховище заблоковано",
+        "description": "Lock status about the local vault"
+    },
+    "localVaultLocked": {
+        "message": "локальне сховище заблоковано",
+        "description": "states that the local vault is explicitly locked"
+    },
+    "messageLocalVaultUnlocked": {
+        "message": "Локальне сховище розблоковано.",
+        "description": "states that the local vault is explicitly unlocked"
+    },
+    "wordCredentials": {
+        "message": "облікові записи",
+        "description": "Plural for credential"
+    },
+    "lblNoLocalCredentials": {
+        "message": "немає збережених облікових записів",
+        "description": "Indicates no stored local credentials in the local vault"
+    },
+    "lblPassword": {
+        "message": "Пароль",
+        "description": "A label for a password field"
+    },
+    "lblRepeatPassword": {
+        "message": "Повторіть пароль",
+        "description": "A label for a repeat-password field"
+    },
+    "hintInputPassword": {
+        "message": "Не забудьте вибрати пароль, який важко вгадати",
+        "description": "A hint as tooltip on password input fields"
+    },
+    "errorPasswordTooShort": {
+        "message": "Пароль занадто короткий!",
+        "description": "Error shown if a password entered in a password field is too short"
+    },
+    "errorPasswordDiffers": {
+        "message": "Повторений пароль відрізняється!",
+        "description": "Error shown if a password entered in a password field differs to the repeat-password field"
+    },
+    "titleSuccess": {
+        "message": "Успіх",
+        "description": "Success-Title of alert dialogs"
+    },
+    "titleWarning": {
+        "message": "Попередження",
+        "description": "Warning-Title of alert dialogs"
+    },
+    "titleError": {
+        "message": "Помилка",
+        "description": "Error-Title of alert dialogs"
+    },
+    "titleConfigureLocalVaultPassword": {
+        "message": "Налаштувати пароль локального сховища",
+        "description": "Title of a dialog to configure a local vault password"
+    },
+    "messageConfigureLocalVaultPassword": {
+        "message": "Для більшої зручності ви можете налаштувати пароль локального сховища, щоб розблоковувати його без використання застосунку ANOTHERpass. Ви все одно зможете будь-коли розблокувати його через застосунок.",
+        "description": "Message of a dialog to configure a local vault password"
+    },
+    "successMessageConfigureLocalVaultPassword": {
+        "message": "Пароль локального сховища налаштовано.",
+        "description": "Success-Message of a dialog after configuring a local vault password"
+    },
+    "titleRemoveLocalVaultPassword": {
+        "message": "Видалити пароль локального сховища",
+        "description": "Title of a dialog to remove the configured local vault password"
+    },
+    "messageRemoveLocalVaultPassword": {
+        "message": "Ви збираєтеся видалити пароль локального сховища. Це означає, що ви зможете розблоковувати локальне сховище лише за допомогою застосунку ANOTHERpass. Продовжити?",
+        "description": "Message of a dialog to remove the configured local vault password"
+    },
+    "successMessageRemoveLocalVaultPassword": {
+        "message": "Пароль локального сховища видалено.",
+        "description": "Success-Message of a dialog after removing the local vault password"
+    },
+    "titleLockLocalVault": {
+        "message": "Заблокувати локальне сховище",
+        "description": "Title of a dialog to lock the local vault"
+    },
+    "titleUnlockLocalVault": {
+        "message": "Розблокувати локальне сховище",
+        "description": "Title of a dialog to unlock the local vault with a password or the app"
+    },
+    "messageUnlockLocalVault": {
+        "message": "Введіть пароль для розблокування локального сховища або скористайтеся застосунком ANOTHERpass.",
+        "description": "Message of a dialog to unlock the local vault with a password or the app"
+    },
+    "successMessageUnlockLocalVault": {
+        "message": "Розширення успішно від'єднано від застосунку! Тепер ви можете видалити пов'язаний пристрій $linkId$ зі свого застосунку.",
+        "description": "Success message of a dialog if unlocking the local vault with a password was successful",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "errorMessageUnlockLocalVault": {
+        "message": "Не вдається розблокувати локальне сховище вказаним паролем. Неправильний пароль?",
+        "description": "Error message of a dialog if unlocking the local vault with a password has failed"
+    },
+    "messageLocalVaultIsLocked": {
+        "message": "Локальне сховище заблоковане: спершу розблокуйте його або отримайте обліковий запис із застосунку.",
+        "description": "More comprehensive message displayed if the local vault is locked"
+    },
+    "lblUseTheApp": {
+        "message": "Використати застосунок",
+        "description": "Button label to initiate the app flow to unlock the local vault"
+    },
+    "lblLinkedState": {
+        "message": "Зв'язано (як $linkId$)",
+        "description": "Label to indicate a linked extension (with the app) and the link id",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "lblNotLinkedState": {
+        "message": "Не зв'язано",
+        "description": "Label to indicate an unlinked extension (with the app)"
+    },
+    "titleLinkTheApp": {
+        "message": "Зв'язати із застосунком ANOTHERpass"
+    },
+    "titleUnlinkFromApp": {
+        "message": "Від'єднати від застосунку"
+    },
+    "messageUnlinkFromApp": {
+        "message": "Ви впевнені, що хочете від'єднати $linkId$ від застосунку? Це також очистить локальне сховище з усіма локальними обліковими записами.",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "lblUnlink": {
+        "message": "Від'єднати",
+        "description": "Label on a button to unlink the extension"
+    },
+    "linkedVaultId": {
+        "message": "з ID сховища застосунку",
+        "description": "To what ANOTHERpass vault ID the extension is linked"
+    },
+    "titleLinkDetails": {
+        "message": "Деталі зв'язку для $linkId$",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "lblLocalVault": {
+        "message": "Локальне сховище"
+    },
+    "lblSettings": {
+        "message": "Налаштування"
+    },
+    "lblHelp": {
+        "message": "Довідка"
+    },
+    "lblAbout": {
+        "message": "Про це розширення"
+    },
+    "tooltipFetchSingleCredential": {
+        "message": "Отримати окремий обліковий запис із застосунку"
+    },
+    "tooltipPasteRecentCredential": {
+        "message": "Вставити останній використаний обліковий запис"
+    },
+    "tooltipCreateNewCredential": {
+        "message": "Створити новий обліковий запис у застосунку"
+    },
+    "lblFetchMultipleCredentials": {
+        "message": "Отримати кілька облікових записів"
+    },
+    "tooltipFetchMultipleCredentials": {
+        "message": "Отримати вибрані облікові записи із застосунку"
+    },
+    "lblFetchAllCredentials": {
+        "message": "Отримати всі облікові записи"
+    },
+    "tooltipFetchAllCredentials": {
+        "message": "Отримати всі облікові записи із застосунку, крім обфускованих"
+    },
+    "lblDownloadBackupFile": {
+        "message": "Завантажити файл резервної копії сховища"
+    },
+    "tooltipDownloadBackupFile": {
+        "message": "Завантажити зашифрований файл резервної копії сховища із застосунку"
+    },
+    "tooltipSynchronizeAll": {
+        "message": "Синхронізувати всі локальні облікові записи із застосунком"
+    },
+    "lblSearchCredentials": {
+        "message": "Пошук облікових записів"
+    },
+    "tooltipSearchCredentials": {
+        "message": "Шукати облікові записи в локальному сховищі"
+    },
+    "lblSortOrderDesc": {
+        "message": "Сортувати за спаданням"
+    },
+    "lblSortOrderAsc": {
+        "message": "Сортувати за зростанням"
+    },
+    "tooltipSortOrder": {
+        "message": "Змінити порядок сортування локальних облікових записів"
+    },
+    "titleDeleteAllLocalCredentials": {
+        "message": "Видалити всі локальні облікові записи"
+    },
+    "messageDeleteAllLocalCredentials": {
+        "message": "Ви впевнені, що хочете видалити всі облікові записи з локального сховища? Це не видалить жодного запису з пов'язаного пристрою."
+    },
+    "successMessageDeleteAllLocalCredentials": {
+        "message": "Локальне сховище очищено."
+    },
+    "tooltipDeleteAllLocalCredentials": {
+        "message": "Видалити всі локальні облікові записи з локального сховища"
+    },
+    "lblCredential": {
+        "message": "Обліковий запис",
+        "description": "A label used to combine with a credential name"
+    },
+    "tooltipCopyPassword": {
+        "message": "Копіювати пароль до буфера обміну"
+    },
+    "successMessagePasswordCopied": {
+        "message": "Пароль скопійовано до буфера обміну."
+    },
+    "tooltipCopyOTP": {
+        "message": "Копіювати одноразовий пароль до буфера обміну"
+    },
+    "successMessageOTPCopied": {
+        "message": "Одноразовий пароль скопійовано до буфера обміну."
+    },
+    "tooltipHotpCounter": {
+        "message": "поточний лічильник: $counter$",
+        "placeholders": {
+            "counter": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "lblImportedAt": {
+        "message": "Імпортовано"
+    },
+    "lblWebsite": {
+        "message": "Вебсайт"
+    },
+    "lblUser": {
+        "message": "Користувач"
+    },
+    "lblOTP": {
+        "message": "Одноразовий пароль"
+    },
+    "lblApplyCredentialToWebsite": {
+        "message": "Застосувати на вебсайті"
+    },
+    "tooltipApplyCredentialToWebsite": {
+        "message": "Застосувати цей обліковий запис на поточному вебсайті"
+    },
+    "lblSyncCredentialWithApp": {
+        "message": "Синхронізувати із застосунком"
+    },
+    "tooltipSyncCredentialWithApp": {
+        "message": "Синхронізувати цей обліковий запис із застосунком"
+    },
+    "lblDeleteCredential": {
+        "message": "Видалити"
+    },
+    "tooltipDeleteCredential": {
+        "message": "Видалити цей обліковий запис із локального сховища"
+    },
+    "titleDeleteCredential": {
+        "message": "Видалити '$credentialName$'",
+        "placeholders": {
+            "credentialName": {
+                "content": "$1",
+                "example": "Wikipedia"
+            }
+        }
+    },
+    "messageDeleteCredential": {
+        "message": "Ви впевнені, що хочете видалити цей обліковий запис із локального сховища?"
+    },
+    "lblSettingsColorTheme": {
+        "message": "Колірна тема",
+        "description": "Means dark or light theme"
+    },
+    "lblSettingsColorThemeDark": {
+        "message": "Темна",
+        "description": "Means dark theme"
+    },
+    "lblSettingsColorThemeLight": {
+        "message": "Світла",
+        "description": "Means light theme"
+    },
+    "lblSettingsColorThemeAuto": {
+        "message": "Авто",
+        "description": "Means automatically light or dark theme, controlled by the OS"
+    },
+    "lblIconPosition": {
+        "message": "Розташування іконки в текстовому полі"
+    },
+    "lblIconPositionLeft": {
+        "message": "Ліворуч"
+    },
+    "lblIconPositionRight": {
+        "message": "Праворуч"
+    },
+    "lblSettingsAutoLock": {
+        "message": "Кількість хвилин бездіяльності, після якої розблоковане локальне сховище буде заблоковано"
+    },
+    "lblSettingsRenderIcon": {
+        "message": "Показувати іконку облікового запису в кожному полі введення імені користувача та пароля. Примітка: після зміни цього параметра потрібно перезавантажити всі вебсайти!"
+    },
+    "lblSettingsIconOpacity": {
+        "message": "Непрозорість цієї іконки"
+    },
+    "lblSettingsHostWithAppName": {
+        "message": "Ім'я хоста, handle або IP-адреса застосунку ANOTHERpass"
+    },
+    "lblSettingsHost": {
+        "message": "Ім'я хоста, handle або IP-адреса"
+    },
+    "lblSettingsPort": {
+        "message": "Порт сервера застосунку",
+        "description": "hostname and port kind of belongs together"
+    },
+    "lblSettingsPollingTimeout": {
+        "message": "Розширення опитує облікові записи з цим тайм-аутом у секундах",
+        "description": "How long shall the extension poll the app host to retrieve data"
+    },
+    "lblSettingsPollingIntervall": {
+        "message": "та опитує кожні X секунд",
+        "description": "In which interval shall the extension poll the app host to retrieve data"
+    },
+    "lblChooseHostAlternative": {
+        "message": "вибрати альтернативну адресу",
+        "description": "Means app host or handle or ip alternatives"
+    },
+    "lblSave": {
+        "message": "Зберегти"
+    },
+    "lblReset": {
+        "message": "Скинути"
+    },
+    "lblRelink": {
+        "message": "Повторно зв'язати застосунок"
+    },
+    "lblUpdate": {
+        "message": "Оновити"
+    },
+    "errorMessageMissingAppServer": {
+        "message": "Потрібно вказати handle, ім'я хоста або IP-адресу."
+    },
+    "errorMessageInvalidAppServer": {
+        "message": "Недійсний handle, ім'я хоста або IP-адреса."
+    },
+    "errorMessageInvalidAppPort": {
+        "message": "Потрібен числовий номер порту в діапазоні від 1024 до 49151."
+    },
+    "errorMessageInvalidPollingTimeout": {
+        "message": "Недійсний тайм-аут опитування — має бути числом від 1 до 300."
+    },
+    "errorMessageInvalidPollingInterval": {
+        "message": "Недійсний інтервал опитування — має бути числом від 1 до 60."
+    },
+    "errorMessageInvalidLockTimeout": {
+        "message": "Недійсний тайм-аут блокування — має бути числом від 1 до 10080."
+    },
+    "errorMessageInvalidOpacityValue": {
+        "message": "Недійсна непрозорість іконки — має бути числом від 1 до 100."
+    },
+    "titleManageServers": {
+        "message": "Керування адресами застосунку"
+    },
+    "messageManageServers": {
+        "message": "Усі адреси застосунку з цього списку можна використовувати для підключення до застосунку ANOTHERpass. Наприклад, якщо ви користуєтеся ноутбуком в іншій мережі, адреса хоста вашого мобільного пристрою для підключення може відрізнятися."
+    },
+    "tooltipResolvedHandle": {
+        "message": "Цей handle буде перетворено на $ip$",
+        "description": "Explains which IP address is encoded in this handle",
+        "placeholders": {
+            "ip": {
+                "content": "$1",
+                "example": "172.29.0.1"
+            }
+        }
+    },
+    "lblAppHost": {
+        "message": "IP, handle або ім'я хоста",
+        "description": "Indicates the app host as hostname, IP address or handle"
+    },
+    "lblNotes": {
+        "message": "Нотатки",
+        "description": "Indicates general notes"
+    },
+    "lblNewHostAddress": {
+        "message": "Нова альтернативна адреса застосунку"
+    },
+    "lblCurrentHostAddress": {
+        "message": "Поточна адреса застосунку"
+    },
+    "lblAlternativeHostAddress": {
+        "message": "Альтернативна адреса застосунку"
+    },
+    "errorMessageInvalidAppHost": {
+        "message": "Недійсний IP, handle або ім'я хоста"
+    },
+    "lblAddressMarkedForDeletion": {
+        "message": "$address$ позначено для видалення",
+        "description": "Explains that the given app host address is going to be removed once saved.",
+        "placeholders": {
+            "address": {
+                "content": "$1",
+                "example": "172.29.0.1"
+            }
+        }
+    },
+    "lblOpenCredentialChooser": {
+        "message": "Відкрити діалог вибору"
+    },
+    "lblRequestCredential": {
+        "message": "Запросити обліковий запис"
+    },
+    "lblCreateCredential": {
+        "message": "Створити новий обліковий запис"
+    },
+    "lblSuggestedCredentialSection": {
+        "message": "Рекомендовані"
+    },
+    "lblAllCredentialSection": {
+        "message": "Усі"
+    },
+    "titleRequestApproval": {
+        "message": "Підтвердьте запит у застосунку ANOTHERpass",
+        "description": "Title of any app-interactive dialog"
+    },
+    "lblAppRequestAs": {
+        "message": "Запит від імені"
+    },
+    "lblAppRequestFingerprint": {
+        "message": "Із цифровим відбитком"
+    },
+    "lblAppRequestTo": {
+        "message": "На адресу застосунку"
+    },
+    "lblAppRequestForWebsite": {
+        "message": "Для вебсайту"
+    },
+    "lblAppRequestRememberSelection": {
+        "message": "Запам'ятати мій вибір для цього вебсайту"
+    },
+    "lblAppRequestSaveSelection": {
+        "message": "Зберегти мій вибір у локальному сховищі"
+    },
+    "errorMessageExtensionNotLinked": {
+        "message": "Розширення не зв'язано із застосунком ANOTHERpass! Спершу зв'яжіть його."
+    },
+    "errorMessageRequestRejected": {
+        "message": "Запит відхилено в застосунку або сховище застосунку було заблоковано."
+    },
+    "errorMessageCommunicationFailure": {
+        "message": "Не вдалося встановити зв'язок із застосунком. Оновлення застосунку може вирішити цю проблему."
+    },
+    "errorMessageSomethingWentWrong": {
+        "message": "Щось пішло не так. Переконайтеся, що встановлено найновішу версію. Якщо помилка повторюється, повідомте про неї."
+    },
+    "errorMessageRequestTimedOut": {
+        "message": "Ви не відкрили застосунок протягом прийнятного часу, або вказано неправильну адресу чи порт застосунку."
+    },
+    "successMessageCredentialsImported": {
+        "message": "Імпортовано облікових записів: $count$.",
+        "description": "Success message of fetching many credentials",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "successMessageCredentialsSynchronised": {
+        "message": "Синхронізовано облікових записів: $count$.",
+        "description": "Success message of synchronizing many credentials",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "successMessageCredentialSynchronised": {
+        "message": "Обліковий запис '$name$' синхронізовано.",
+        "description": "Success message of synchronizing one particular credential",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "Github"
+            }
+        }
+    },
+    "textAppRequestHint": {
+        "message": "Візьміть свій мобільний пристрій, відкрийте застосунок ANOTHERpass, запустіть сервер і дотримуйтесь інструкцій."
+    },
+    "lblAppRequestMessageUnlockLocalVault": {
+        "message": "Запит на розблокування локального сховища"
+    },
+    "lblAppRequestMessageFetchCredentials": {
+        "message": "Запит на отримання кількох облікових записів"
+    },
+    "lblAppRequestMessageFetchAllCredentials": {
+        "message": "Запит на отримання ВСІХ облікових записів"
+    },
+    "lblAppRequestMessageSyncLocalVault": {
+        "message": "Запит на синхронізацію локального сховища"
+    },
+    "lblAppRequestMessageCreateNewCredential": {
+        "message": "Запит на створення нового облікового запису в застосунку"
+    },
+    "lblAppRequestMessageDownloadVaultFile": {
+        "message": "Запит на завантаження файлу резервної копії сховища із застосунку"
+    },
+    "lblAppRequestMessageFetchAnyCredential": {
+        "message": "Запит на отримання облікового запису"
+    },
+    "messageSettingsSaved": {
+        "message": "Налаштування успішно оновлено."
+    },
+    "titleAppLinking": {
+        "message": "Зв'язування із застосунком ANOTHERpass"
+    },
+    "titleAppReLinking": {
+        "message": "Повторне зв'язування із застосунком ANOTHERpass"
+    },
+    "messageAppLinking": {
+        "message": "Відскануйте цей QR-код у застосунку ANOTHERpass, введіть надану адресу застосунку та натисніть «Далі». Процес зв'язування може тривати кілька хвилин."
+    },
+    "messageAppReLinking": {
+        "message": "Відкрийте застосунок ANOTHERpass зі сховищем ID $vaultId$, відскануйте наведений нижче QR-код, введіть надану адресу застосунку та натисніть «Далі». Процес повторного зв'язування може тривати кілька хвилин.",
+        "placeholders": {
+            "vaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            }
+        }
+    },
+    "errorMessageAlreadyLinked": {
+        "message": "Це розширення вже зв'язано із застосунком!"
+    },
+    "titleConfirmAppLink": {
+        "message": "Підтвердити зв'язок із застосунком $linkId$",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "messageConfirmAppLink": {
+        "message": "Переконайтеся, що цифровий відбиток $fingerprint$ збігається з показаним у застосунку, і не забудьте також прийняти його там.",
+        "placeholders": {
+            "fingerprint": {
+                "content": "$1",
+                "example": "AB-CDE-FG"
+            }
+        }
+    },
+    "lblConfirmAppLinkYesSame": {
+        "message": "Так, збігається"
+    },
+    "lblConfirmAppLinkNoDifferent": {
+        "message": "Ні, відрізняється!"
+    },
+    "successMessageAppLink": {
+        "message": "Розширення успішно зв'язано зі сховищем $vaultId$ з ідентифікатором зв'язку $linkId$.",
+        "placeholders": {
+            "vaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            },
+            "linkId": {
+                "content": "$2",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "errorMessageAppLinkDenied": {
+        "message": "Зв'язування розширення було відхилено в застосунку."
+    },
+    "errorMessageAppUnknownError": {
+        "message": "Не вдається зв'язатися із застосунком через невідому помилку. Відкрийте застосунок і спробуйте ще раз."
+    },
+    "errorMessageAppHostUnreachable": {
+        "message": "Не вдається підключитися до застосунку. Перевірте правильність handle, IP-адреси чи імені хоста та переконайтеся, що ви відсканували QR-код у застосунку ANOTHERpass."
+    },
+    "errorMessageAppVaultDiffers": {
+        "message": "Неможливо повторно зв'язати з іншим ID сховища ($remoteVaultId$). Поточний: $localVaultId$",
+        "placeholders": {
+            "remoteVaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            },
+            "localVaultId": {
+                "content": "$2",
+                "example": "fh2389fhdd34"
+            }
+        }
+    },
+    "errorMessageAppLinkInProgress": {
+        "message": "Схоже, уже триває інший процес зв'язування. Спершу завершіть або закрийте його."
+    }
+}

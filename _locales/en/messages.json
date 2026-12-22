@@ -33,7 +33,7 @@
     },
     "lblCancel": {
         "message": "Cancel",
-        "description" : "Button label for canelling something"
+        "description" : "Button label for cancelling something"
     },
     "lblClose": {
         "message": "Close",
@@ -111,7 +111,7 @@
         "description" : "Title of a dialog to configure a local vault password"
     },
     "messageConfigureLocalVaultPassword": {
-        "message": "For more convinience you can configure a local vault password to unlock the local vault without the need of using the ANOTHERpass app. You may still use the app to unlock at any time.",
+        "message": "For more convenience you can configure a local vault password to unlock the local vault without the need to use the ANOTHERpass app. You may still use the app to unlock at any time.",
         "description" : "Message of a dialog to configure a local vault password"
     },
     "successMessageConfigureLocalVaultPassword": {
@@ -143,7 +143,7 @@
         "description" : "Message of a dialog to unlock the local vault with a password or the app"
     },
     "successMessageUnlockLocalVault": {
-        "message": "Extension successfully un-linked from the app! You can now remove the linked device $linkId$ from your app.",
+        "message": "Extension successfully unlinked from the app! You can now remove the linked device $linkId$ from your app.",
         "description" : "Success message of a dialog if unlocking the local vault with a password was successful",
         "placeholders": {
             "linkId": {
@@ -185,7 +185,7 @@
         "message": "Unlink from the app"
     },
     "messageUnlinkFromApp": {
-        "message": "Are you sure to unlink $linkId$ from the app? This will also wipe the local vault with all local credentials.",
+        "message": "Are you sure you want to unlink $linkId$ from the app? This will also wipe the local vault with all local credentials.",
         "placeholders": {
             "linkId": {
               "content": "$1",
@@ -195,11 +195,11 @@
     },
     "lblUnlink": {
         "message": "Unlink",
-        "description" : "Label on a buton to unlink the extension"
+        "description" : "Label on a button to unlink the extension"
     },
     "linkedVaultId": {
-        "message": "with app vault Id",
-        "description" : "To what ANOTHERpass vault id the extension is linked to"
+        "message": "with app vault ID",
+        "description" : "To what ANOTHERpass vault ID the extension is linked"
     },
     "titleLinkDetails": {
         "message": "Link details of $linkId$",
@@ -226,7 +226,7 @@
         "message": "Fetch single credential from the app"
     },
     "tooltipPasteRecentCredential": {
-        "message": "Paste lastly used credential"
+        "message": "Paste last used credential"
     },
     "tooltipCreateNewCredential": {
         "message": "Create new credential in the app"
@@ -241,7 +241,7 @@
         "message": "Fetch all credentials"
     },
     "tooltipFetchAllCredentials": {
-        "message": "Fetch all credential from the app, except veiled"
+        "message": "Fetch all credentials from the app, except veiled"
     },
     "lblDownloadBackupFile": {
         "message": "Download vault backup file"
@@ -271,7 +271,7 @@
         "message": "Delete all local credentials"
     },
     "messageDeleteAllLocalCredentials": {
-        "message": "Are you sure to delete all credentials from the local vault? This wont delete any credenial from the linked device."
+        "message": "Are you sure you want to delete all credentials from the local vault? This won't delete any credential from the linked device."
     },
     "successMessageDeleteAllLocalCredentials": {
         "message": "Local vault cleared."
@@ -320,13 +320,13 @@
         "message": "Apply on website"
     },
     "tooltipApplyCredentialToWebsite": {
-        "message": "Apply this credential on current website"
+        "message": "Apply this credential on the current website"
     },
     "lblSyncCredentialWithApp": {
         "message": "Sync with app"
     },
     "tooltipSyncCredentialWithApp": {
-        "message": "Synchronise this credential with the app"
+        "message": "Synchronize this credential with the app"
     },
     "lblDeleteCredential": {
         "message": "Delete"
@@ -344,7 +344,7 @@
           }
     },
     "messageDeleteCredential": {
-        "message": "Are you sure to delete this credential from the local vault?"
+        "message": "Are you sure you want to delete this credential from the local vault?"
     },
     "lblSettingsColorTheme": {
         "message": "Color theme",
@@ -372,10 +372,10 @@
         "message": "On the right side"
     },
     "lblSettingsAutoLock": {
-        "message": "Minutes of inactivity after the unlocked local vault is locked"
+        "message": "Minutes of inactivity after which the unlocked local vault is locked"
     },
     "lblSettingsRenderIcon": {
-        "message": "Display a credential-icon in each username and password input field. Note: All websites need to be reloaded if these settings have been changed!"
+        "message": "Display a credential icon in each username and password input field. Note: All websites need to be reloaded if this setting has been changed!"
     },
     "lblSettingsIconOpacity": {
         "message": "Opacity of this icon"
@@ -396,7 +396,7 @@
     },
     "lblSettingsPollingIntervall": {
         "message": "and polls every X seconds",
-        "description": "In which intervall shall the extension poll the app host to retrieve data"
+        "description": "In which interval shall the extension poll the app host to retrieve data"
     },
     "lblChooseHostAlternative": {
         "message": "choose an alternative address",
@@ -409,7 +409,7 @@
         "message": "Reset"
     },
     "lblRelink": {
-        "message": "Relink the app again"
+        "message": "Relink the app"
     },
     "lblUpdate": {
         "message": "Update"
@@ -421,7 +421,7 @@
         "message": "Invalid handle, hostname or IP address."
     },
     "errorMessageInvalidAppPort": {
-        "message": "A nummeric port number is required, which should be between 1024 and 49151."
+        "message": "A numeric port number is required, which should be between 1024 and 49151."
     },
     "errorMessageInvalidPollingTimeout": {
         "message": "Invalid polling timeout, should be a number between 1 and 300."
@@ -498,7 +498,7 @@
     },
     "titleRequestApproval" : {
         "message": "Request approval via the ANOTHERpass app",
-        "description": "Title of any app-interative dialog"
+        "description": "Title of any app-interactive dialog"
     },
     "lblAppRequestAs": {
         "message": "Requesting as"
@@ -531,7 +531,7 @@
         "message": "Something went wrong. Make sure you have the latest version installed. If this error persists, please report it."
     },
     "errorMessageRequestTimedOut": {
-        "message": "You didn't open the app in reasonable time or the app address or port is incorrect."
+        "message": "You didn't open the app within a reasonable time, or the app address or port is incorrect."
     },
     "successMessageCredentialsImported": {
         "message": "$count$ credentials imported.",
@@ -544,8 +544,8 @@
           }
     },
     "successMessageCredentialsSynchronised": {
-        "message": "$count$ credentials synchronised.",
-        "description" : "Success message of synchronising many credentials",
+        "message": "$count$ credentials synchronized.",
+        "description" : "Success message of synchronizing many credentials",
         "placeholders": {
             "count": {
               "content": "$1",
@@ -554,8 +554,8 @@
           }
     },
     "successMessageCredentialSynchronised": {
-        "message": "Credential '$name$' synchronised.",
-        "description" : "Success message of synchronising one particular credential",
+        "message": "Credential '$name$' synchronized.",
+        "description" : "Success message of synchronizing one particular credential",
         "placeholders": {
             "name": {
               "content": "$1",
@@ -587,11 +587,8 @@
     "lblAppRequestMessageFetchAnyCredential": {
         "message": "Request to fetch a credential"
     },
-    "messageAppVaultFileDownload": {
-        "message": "Although the vault backup file is encrypted, it contains metadata about your vault. You should only download the vault backup file in a trusted local network. Continue?"
-    },
     "messageSettingsSaved": {
-        "message": "Settings sucessfully updated."
+        "message": "Settings successfully updated."
     },
     "titleAppLinking": {
         "message": "Link with the ANOTHERpass app"
@@ -600,10 +597,10 @@
         "message": "Relink with the ANOTHERpass app"
     },
     "messageAppLinking": {
-        "message": "Scan this QR code with the ANOTHERpass app, enter the provided app address and click Next. The linking-process may take a few minutes."
+        "message": "Scan this QR code with the ANOTHERpass app, enter the provided app address and click Next. The linking process may take a few minutes."
     },
     "messageAppReLinking": {
-        "message": "Open the ANOTHERpass app with vault id $vaultId$, scan the QR code below, enter the provided app address and click Next. The re-linking-process may take a few minutes.",
+        "message": "Open the ANOTHERpass app with vault ID $vaultId$, scan the QR code below, enter the provided app address and click Next. The relinking process may take a few minutes.",
         "placeholders": {
             "vaultId": {
               "content": "$1",
@@ -624,7 +621,7 @@
           }
     },
     "messageConfirmAppLink": {
-        "message": "Ensure that the fingerprint $fingerprint$ matches the one shown in the app and don't forget to accept there too.",
+        "message": "Ensure that the fingerprint $fingerprint$ matches the one shown in the app and don't forget to accept it there too.",
         "placeholders": {
             "fingerprint": {
               "content": "$1",
@@ -658,10 +655,10 @@
         "message": "Cannot link with the app due to an unknown problem. Open the app and try again."
     },
     "errorMessageAppHostUnreachable": {
-        "message": "Unable to connect to the app. Check that the handle, IP or hostname are correct and that you have scanned the QR code with the ANOTHERpass app."
+        "message": "Unable to connect to the app. Check that the handle, IP, or hostname is correct and that you have scanned the QR code with the ANOTHERpass app."
     },
     "errorMessageAppVaultDiffers": {
-        "message": "Cannot relink to a different vault id ($remoteVaultId$). Current: $localVaultId$",
+        "message": "Cannot relink to a different vault ID ($remoteVaultId$). Current: $localVaultId$",
         "placeholders": {
             "remoteVaultId": {
                 "content": "$1",
@@ -674,7 +671,7 @@
           }
     },
     "errorMessageAppLinkInProgress": {
-        "message": "It seems there a different linking phase in progress. Please finish or close this one first."
+        "message": "It seems there is another linking process in progress. Please finish or close that one first."
     }
     
 }

@@ -1,0 +1,676 @@
+{
+    "extName": {
+        "message": "Расширение браузера ANOTHERpass",
+        "description": "Name of the extension"
+    },
+    "extDescription": {
+        "message": "Использование ANOTHERpass в браузере",
+        "description": "Description of the extension"
+    },
+    "extensionCap": {
+        "message": "Расширение",
+        "description": "Single wording of extension, Capitalised"
+    },
+    "extensionInfo": {
+        "message": "Расширение ANOTHERpass распространяется под лицензией GPLv3. Лицензия и исходный код находятся <a href=\"https://github.com/jenspfahl/anotherpass-webext\" target=\"_blank\">здесь</a>.",
+        "description": "Info text"
+    },
+    "extensionHelp1": {
+        "message": "Это расширение браузера для доступа к связанному хранилищу <a href=\"https://anotherpass.jepfa.de\" target=\"_blank\">ANOTHERpass</a>.",
+        "description": "1. Help chapter"
+    },
+    "extensionHelp2": {
+        "message": "Для использования этого расширения требуется <a href=\"https://anotherpass.jepfa.de/download\" target=\"_blank\">Android-приложение ANOTHERpass</a> на вашем мобильном устройстве. Подробнее об этом расширении можно узнать <a href=\"https://anotherpass.jepfa.de/extension\" target=\"_blank\">здесь</a>.",
+        "description": "2. Help chapter"
+    },
+    "extensionHelp3": {
+        "message": "Чтобы всё заработало, свяжите расширение с приложением ANOTHERpass, нажав на значок связи &#128279; вверху :-)",
+        "description": "3. Help chapter"
+    },
+    "lblOk": {
+        "message": "ОК",
+        "description": "Button label for confirming something"
+    },
+    "lblCancel": {
+        "message": "Отмена",
+        "description": "Button label for cancelling something"
+    },
+    "lblClose": {
+        "message": "Закрыть",
+        "description": "Button label for closing something"
+    },
+    "lblNext": {
+        "message": "Далее",
+        "description": "Button label for moving to the next step"
+    },
+    "lblImportAndClose": {
+        "message": "Импортировать и закрыть",
+        "description": "Button label for importing a credential and closing something"
+    },
+    "lblDontShowAgain": {
+        "message": "Больше не показывать это сообщение."
+    },
+    "vaultUnlocked": {
+        "message": "Хранилище разблокировано",
+        "description": "Lock status about the local vault"
+    },
+    "vaultLocked": {
+        "message": "Хранилище заблокировано",
+        "description": "Lock status about the local vault"
+    },
+    "localVaultLocked": {
+        "message": "локальное хранилище заблокировано",
+        "description": "states that the local vault is explicitly locked"
+    },
+    "messageLocalVaultUnlocked": {
+        "message": "Локальное хранилище разблокировано.",
+        "description": "states that the local vault is explicitly unlocked"
+    },
+    "wordCredentials": {
+        "message": "учётных записей",
+        "description": "Plural for credential"
+    },
+    "lblNoLocalCredentials": {
+        "message": "нет сохранённых учётных записей",
+        "description": "Indicates no stored local credentials in the local vault"
+    },
+    "lblPassword": {
+        "message": "Пароль",
+        "description": "A label for a password field"
+    },
+    "lblRepeatPassword": {
+        "message": "Повторите пароль",
+        "description": "A label for a repeat-password field"
+    },
+    "hintInputPassword": {
+        "message": "Старайтесь выбирать пароль, который сложно угадать",
+        "description": "A hint as tooltip on password input fields"
+    },
+    "errorPasswordTooShort": {
+        "message": "Пароль слишком короткий!",
+        "description": "Error shown if a password entered in a password field is too short"
+    },
+    "errorPasswordDiffers": {
+        "message": "Повторно введённый пароль не совпадает!",
+        "description": "Error shown if a password entered in a password field differs to the repeat-password field"
+    },
+    "titleSuccess": {
+        "message": "Успешно",
+        "description": "Success-Title of alert dialogs"
+    },
+    "titleWarning": {
+        "message": "Предупреждение",
+        "description": "Warning-Title of alert dialogs"
+    },
+    "titleError": {
+        "message": "Ошибка",
+        "description": "Error-Title of alert dialogs"
+    },
+    "titleConfigureLocalVaultPassword": {
+        "message": "Настроить пароль локального хранилища",
+        "description": "Title of a dialog to configure a local vault password"
+    },
+    "messageConfigureLocalVaultPassword": {
+        "message": "Для большего удобства можно задать пароль локального хранилища, чтобы разблокировать его без использования приложения ANOTHERpass. Вы по-прежнему сможете разблокировать его через приложение в любое время.",
+        "description": "Message of a dialog to configure a local vault password"
+    },
+    "successMessageConfigureLocalVaultPassword": {
+        "message": "Пароль локального хранилища настроен.",
+        "description": "Success-Message of a dialog after configuring a local vault password"
+    },
+    "titleRemoveLocalVaultPassword": {
+        "message": "Удалить пароль локального хранилища",
+        "description": "Title of a dialog to remove the configured local vault password"
+    },
+    "messageRemoveLocalVaultPassword": {
+        "message": "Вы собираетесь удалить пароль локального хранилища. Это значит, что разблокировать локальное хранилище можно будет только с помощью приложения ANOTHERpass. Продолжить?",
+        "description": "Message of a dialog to remove the configured local vault password"
+    },
+    "successMessageRemoveLocalVaultPassword": {
+        "message": "Пароль локального хранилища удалён.",
+        "description": "Success-Message of a dialog after removing the local vault password"
+    },
+    "titleLockLocalVault": {
+        "message": "Заблокировать локальное хранилище",
+        "description": "Title of a dialog to lock the local vault"
+    },
+    "titleUnlockLocalVault": {
+        "message": "Разблокировать локальное хранилище",
+        "description": "Title of a dialog to unlock the local vault with a password or the app"
+    },
+    "messageUnlockLocalVault": {
+        "message": "Введите пароль для разблокировки локального хранилища или используйте приложение ANOTHERpass.",
+        "description": "Message of a dialog to unlock the local vault with a password or the app"
+    },
+    "successMessageUnlockLocalVault": {
+        "message": "Расширение успешно отвязано от приложения! Теперь вы можете удалить связанное устройство $linkId$ в приложении.",
+        "description": "Success message of a dialog if unlocking the local vault with a password was successful",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "errorMessageUnlockLocalVault": {
+        "message": "Не удаётся разблокировать локальное хранилище с указанным паролем. Неверный пароль?",
+        "description": "Error message of a dialog if unlocking the local vault with a password has failed"
+    },
+    "messageLocalVaultIsLocked": {
+        "message": "Локальное хранилище заблокировано — сначала разблокируйте его или получите учётную запись из приложения.",
+        "description": "More comprehensive message displayed if the local vault is locked"
+    },
+    "lblUseTheApp": {
+        "message": "Использовать приложение",
+        "description": "Button label to initiate the app flow to unlock the local vault"
+    },
+    "lblLinkedState": {
+        "message": "Связано (как $linkId$)",
+        "description": "Label to indicate a linked extension (with the app) and the link id",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "lblNotLinkedState": {
+        "message": "Не связано",
+        "description": "Label to indicate an unlinked extension (with the app)"
+    },
+    "titleLinkTheApp": {
+        "message": "Связать с приложением ANOTHERpass"
+    },
+    "titleUnlinkFromApp": {
+        "message": "Отвязать от приложения"
+    },
+    "messageUnlinkFromApp": {
+        "message": "Вы уверены, что хотите отвязать $linkId$ от приложения? Это также очистит локальное хранилище со всеми локальными учётными записями.",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "lblUnlink": {
+        "message": "Отвязать",
+        "description": "Label on a button to unlink the extension"
+    },
+    "linkedVaultId": {
+        "message": "с ID хранилища приложения",
+        "description": "To what ANOTHERpass vault ID the extension is linked"
+    },
+    "titleLinkDetails": {
+        "message": "Данные подключения $linkId$",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "lblLocalVault": {
+        "message": "Локальное хранилище"
+    },
+    "lblSettings": {
+        "message": "Настройки"
+    },
+    "lblHelp": {
+        "message": "Справка"
+    },
+    "lblAbout": {
+        "message": "О расширении"
+    },
+    "tooltipFetchSingleCredential": {
+        "message": "Получить одну учётную запись из приложения"
+    },
+    "tooltipPasteRecentCredential": {
+        "message": "Вставить последнюю использованную учётную запись"
+    },
+    "tooltipCreateNewCredential": {
+        "message": "Создать новую учётную запись в приложении"
+    },
+    "lblFetchMultipleCredentials": {
+        "message": "Получить несколько учётных записей"
+    },
+    "tooltipFetchMultipleCredentials": {
+        "message": "Получить выбранные учётные записи из приложения"
+    },
+    "lblFetchAllCredentials": {
+        "message": "Получить все учётные записи"
+    },
+    "tooltipFetchAllCredentials": {
+        "message": "Получить все учётные записи из приложения, кроме обфусцированных"
+    },
+    "lblDownloadBackupFile": {
+        "message": "Скачать файл резервной копии хранилища"
+    },
+    "tooltipDownloadBackupFile": {
+        "message": "Скачать зашифрованный файл резервной копии хранилища из приложения"
+    },
+    "tooltipSynchronizeAll": {
+        "message": "Синхронизировать все локальные учётные записи с приложением"
+    },
+    "lblSearchCredentials": {
+        "message": "Поиск учётных записей"
+    },
+    "tooltipSearchCredentials": {
+        "message": "Искать учётные записи в локальном хранилище"
+    },
+    "lblSortOrderDesc": {
+        "message": "Сортировать по убыванию"
+    },
+    "lblSortOrderAsc": {
+        "message": "Сортировать по возрастанию"
+    },
+    "tooltipSortOrder": {
+        "message": "Изменить порядок сортировки локальных учётных записей"
+    },
+    "titleDeleteAllLocalCredentials": {
+        "message": "Удалить все локальные учётные записи"
+    },
+    "messageDeleteAllLocalCredentials": {
+        "message": "Вы уверены, что хотите удалить все учётные записи из локального хранилища? На связанном устройстве учётные записи удалены не будут."
+    },
+    "successMessageDeleteAllLocalCredentials": {
+        "message": "Локальное хранилище очищено."
+    },
+    "tooltipDeleteAllLocalCredentials": {
+        "message": "Удалить все локальные учётные записи из локального хранилища"
+    },
+    "lblCredential": {
+        "message": "Учётная запись",
+        "description": "A label used to combine with a credential name"
+    },
+    "tooltipCopyPassword": {
+        "message": "Скопировать пароль в буфер обмена"
+    },
+    "successMessagePasswordCopied": {
+        "message": "Пароль скопирован в буфер обмена."
+    },
+    "tooltipCopyOTP": {
+        "message": "Скопировать одноразовый пароль в буфер обмена"
+    },
+    "successMessageOTPCopied": {
+        "message": "Одноразовый пароль скопирован в буфер обмена."
+    },
+    "tooltipHotpCounter": {
+        "message": "текущий счётчик: $counter$",
+        "placeholders": {
+            "counter": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "lblImportedAt": {
+        "message": "Импортировано"
+    },
+    "lblWebsite": {
+        "message": "Веб-сайт"
+    },
+    "lblUser": {
+        "message": "Пользователь"
+    },
+    "lblOTP": {
+        "message": "Одноразовый пароль"
+    },
+    "lblApplyCredentialToWebsite": {
+        "message": "Применить на сайте"
+    },
+    "tooltipApplyCredentialToWebsite": {
+        "message": "Применить эту учётную запись на текущем сайте"
+    },
+    "lblSyncCredentialWithApp": {
+        "message": "Синхронизировать с приложением"
+    },
+    "tooltipSyncCredentialWithApp": {
+        "message": "Синхронизировать эту учётную запись с приложением"
+    },
+    "lblDeleteCredential": {
+        "message": "Удалить"
+    },
+    "tooltipDeleteCredential": {
+        "message": "Удалить эту учётную запись из локального хранилища"
+    },
+    "titleDeleteCredential": {
+        "message": "Удалить '$credentialName$'",
+        "placeholders": {
+            "credentialName": {
+                "content": "$1",
+                "example": "Wikipedia"
+            }
+        }
+    },
+    "messageDeleteCredential": {
+        "message": "Вы уверены, что хотите удалить эту учётную запись из локального хранилища?"
+    },
+    "lblSettingsColorTheme": {
+        "message": "Цветовая тема",
+        "description": "Means dark or light theme"
+    },
+    "lblSettingsColorThemeDark": {
+        "message": "Тёмная",
+        "description": "Means dark theme"
+    },
+    "lblSettingsColorThemeLight": {
+        "message": "Светлая",
+        "description": "Means light theme"
+    },
+    "lblSettingsColorThemeAuto": {
+        "message": "Авто",
+        "description": "Means automatically light or dark theme, controlled by the OS"
+    },
+    "lblIconPosition": {
+        "message": "Положение значка в текстовом поле"
+    },
+    "lblIconPositionLeft": {
+        "message": "С левой стороны"
+    },
+    "lblIconPositionRight": {
+        "message": "С правой стороны"
+    },
+    "lblSettingsAutoLock": {
+        "message": "Минут бездействия, после которых разблокированное локальное хранилище блокируется"
+    },
+    "lblSettingsRenderIcon": {
+        "message": "Показывать значок учётных записей в каждом поле ввода имени пользователя и пароля. Примечание: после изменения этого параметра все сайты нужно перезагрузить!"
+    },
+    "lblSettingsIconOpacity": {
+        "message": "Непрозрачность этого значка"
+    },
+    "lblSettingsHostWithAppName": {
+        "message": "Имя хоста, идентификатор (handle) или IP-адрес приложения ANOTHERpass"
+    },
+    "lblSettingsHost": {
+        "message": "Имя хоста, идентификатор (handle) или IP-адрес"
+    },
+    "lblSettingsPort": {
+        "message": "Порт сервера приложения",
+        "description": "hostname and port kind of belongs together"
+    },
+    "lblSettingsPollingTimeout": {
+        "message": "Расширение опрашивает учётные записи с этим временем ожидания в секундах",
+        "description": "How long shall the extension poll the app host to retrieve data"
+    },
+    "lblSettingsPollingIntervall": {
+        "message": "и опрашивает каждые X секунд",
+        "description": "In which interval shall the extension poll the app host to retrieve data"
+    },
+    "lblChooseHostAlternative": {
+        "message": "выберите альтернативный адрес",
+        "description": "Means app host or handle or ip alternatives"
+    },
+    "lblSave": {
+        "message": "Сохранить"
+    },
+    "lblReset": {
+        "message": "Сбросить"
+    },
+    "lblRelink": {
+        "message": "Перепривязать приложение"
+    },
+    "lblUpdate": {
+        "message": "Обновить"
+    },
+    "errorMessageMissingAppServer": {
+        "message": "Необходимо указать идентификатор (handle), имя хоста или IP-адрес."
+    },
+    "errorMessageInvalidAppServer": {
+        "message": "Некорректный идентификатор (handle), имя хоста или IP-адрес."
+    },
+    "errorMessageInvalidAppPort": {
+        "message": "Требуется числовой номер порта в диапазоне от 1024 до 49151."
+    },
+    "errorMessageInvalidPollingTimeout": {
+        "message": "Некорректное время ожидания опроса — должно быть числом от 1 до 300."
+    },
+    "errorMessageInvalidPollingInterval": {
+        "message": "Некорректный интервал опроса — должен быть числом от 1 до 60."
+    },
+    "errorMessageInvalidLockTimeout": {
+        "message": "Некорректное время автоблокировки — должно быть числом от 1 до 10080."
+    },
+    "errorMessageInvalidOpacityValue": {
+        "message": "Некорректная непрозрачность значка — должна быть числом от 1 до 100."
+    },
+    "titleManageServers": {
+        "message": "Управление адресами приложения"
+    },
+    "messageManageServers": {
+        "message": "Все адреса приложения из этого списка можно использовать для подключения к приложению ANOTHERpass. Например, если вы пользуетесь ноутбуком в другой сети, адрес хоста вашего телефона для подключения может отличаться."
+    },
+    "tooltipResolvedHandle": {
+        "message": "Этот идентификатор (handle) соответствует IP-адресу $ip$",
+        "description": "Explains which IP address is encoded in this handle",
+        "placeholders": {
+            "ip": {
+                "content": "$1",
+                "example": "172.29.0.1"
+            }
+        }
+    },
+    "lblAppHost": {
+        "message": "IP, идентификатор (handle) или имя хоста",
+        "description": "Indicates the app host as hostname, IP address or handle"
+    },
+    "lblNotes": {
+        "message": "Примечания",
+        "description": "Indicates general notes"
+    },
+    "lblNewHostAddress": {
+        "message": "Новый альтернативный адрес приложения"
+    },
+    "lblCurrentHostAddress": {
+        "message": "Текущий адрес приложения"
+    },
+    "lblAlternativeHostAddress": {
+        "message": "Альтернативный адрес приложения"
+    },
+    "errorMessageInvalidAppHost": {
+        "message": "Некорректный IP, идентификатор (handle) или имя хоста"
+    },
+    "lblAddressMarkedForDeletion": {
+        "message": "$address$ отмечен для удаления",
+        "description": "Explains that the given app host address is going to be removed once saved.",
+        "placeholders": {
+            "address": {
+                "content": "$1",
+                "example": "172.29.0.1"
+            }
+        }
+    },
+    "lblOpenCredentialChooser": {
+        "message": "Открыть диалог выбора"
+    },
+    "lblRequestCredential": {
+        "message": "Запросить учётную запись"
+    },
+    "lblCreateCredential": {
+        "message": "Создать новую учётную запись"
+    },
+    "lblSuggestedCredentialSection": {
+        "message": "Предложенные"
+    },
+    "lblAllCredentialSection": {
+        "message": "Все"
+    },
+    "titleRequestApproval": {
+        "message": "Запрос подтверждения через приложение ANOTHERpass",
+        "description": "Title of any app-interactive dialog"
+    },
+    "lblAppRequestAs": {
+        "message": "Запрос от имени"
+    },
+    "lblAppRequestFingerprint": {
+        "message": "С отпечатком"
+    },
+    "lblAppRequestTo": {
+        "message": "На адрес приложения"
+    },
+    "lblAppRequestForWebsite": {
+        "message": "Для веб-сайта"
+    },
+    "lblAppRequestRememberSelection": {
+        "message": "Запомнить мой выбор для этого сайта"
+    },
+    "lblAppRequestSaveSelection": {
+        "message": "Сохранить мой выбор в локальном хранилище"
+    },
+    "errorMessageExtensionNotLinked": {
+        "message": "Расширение не связано с приложением ANOTHERpass! Сначала свяжите их."
+    },
+    "errorMessageRequestRejected": {
+        "message": "Запрос был отклонён в приложении, или хранилище приложения заблокировано."
+    },
+    "errorMessageCommunicationFailure": {
+        "message": "Не удалось связаться с приложением. Обновление приложения может решить эту проблему."
+    },
+    "errorMessageSomethingWentWrong": {
+        "message": "Что-то пошло не так. Убедитесь, что у вас установлена последняя версия. Если ошибка сохраняется, пожалуйста, сообщите о ней."
+    },
+    "errorMessageRequestTimedOut": {
+        "message": "Вы не открыли приложение за разумное время, либо указан неверный адрес или порт приложения."
+    },
+    "successMessageCredentialsImported": {
+        "message": "Импортировано учётных записей: $count$.",
+        "description": "Success message of fetching many credentials",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "successMessageCredentialsSynchronised": {
+        "message": "Синхронизировано учётных записей: $count$.",
+        "description": "Success message of synchronizing many credentials",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "successMessageCredentialSynchronised": {
+        "message": "Учётная запись '$name$' синхронизирована.",
+        "description": "Success message of synchronizing one particular credential",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "Github"
+            }
+        }
+    },
+    "textAppRequestHint": {
+        "message": "Возьмите мобильное устройство, откройте приложение ANOTHERpass, запустите сервер и следуйте инструкциям."
+    },
+    "lblAppRequestMessageUnlockLocalVault": {
+        "message": "Запрос на разблокировку локального хранилища"
+    },
+    "lblAppRequestMessageFetchCredentials": {
+        "message": "Запрос на получение нескольких учётных записей"
+    },
+    "lblAppRequestMessageFetchAllCredentials": {
+        "message": "Запрос на получение ВСЕХ учётных записей"
+    },
+    "lblAppRequestMessageSyncLocalVault": {
+        "message": "Запрос на синхронизацию локального хранилища"
+    },
+    "lblAppRequestMessageCreateNewCredential": {
+        "message": "Запрос на создание новой учётной записи в приложении"
+    },
+    "lblAppRequestMessageDownloadVaultFile": {
+        "message": "Запрос на скачивание файла резервной копии хранилища из приложения"
+    },
+    "lblAppRequestMessageFetchAnyCredential": {
+        "message": "Запрос на получение учётной записи"
+    },
+    "messageSettingsSaved": {
+        "message": "Настройки успешно обновлены."
+    },
+    "titleAppLinking": {
+        "message": "Связать с приложением ANOTHERpass"
+    },
+    "titleAppReLinking": {
+        "message": "Перепривязать к приложению ANOTHERpass"
+    },
+    "messageAppLinking": {
+        "message": "Отсканируйте этот QR-код в приложении ANOTHERpass, введите указанный адрес приложения и нажмите «Далее». Процесс привязки может занять несколько минут."
+    },
+    "messageAppReLinking": {
+        "message": "Откройте приложение ANOTHERpass с ID хранилища $vaultId$, отсканируйте QR-код ниже, введите указанный адрес приложения и нажмите «Далее». Процесс повторной привязки может занять несколько минут.",
+        "placeholders": {
+            "vaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            }
+        }
+    },
+    "errorMessageAlreadyLinked": {
+        "message": "Это расширение уже связано с приложением!"
+    },
+    "titleConfirmAppLink": {
+        "message": "Подтвердите привязку приложения $linkId$",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "messageConfirmAppLink": {
+        "message": "Убедитесь, что отпечаток $fingerprint$ совпадает с показанным в приложении, и не забудьте подтвердить его там тоже.",
+        "placeholders": {
+            "fingerprint": {
+                "content": "$1",
+                "example": "AB-CDE-FG"
+            }
+        }
+    },
+    "lblConfirmAppLinkYesSame": {
+        "message": "Да, совпадает"
+    },
+    "lblConfirmAppLinkNoDifferent": {
+        "message": "Нет, отличается!"
+    },
+    "successMessageAppLink": {
+        "message": "Расширение успешно связано с хранилищем $vaultId$ с идентификатором подключения $linkId$.",
+        "placeholders": {
+            "vaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            },
+            "linkId": {
+                "content": "$2",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "errorMessageAppLinkDenied": {
+        "message": "Привязка расширения была отклонена в приложении."
+    },
+    "errorMessageAppUnknownError": {
+        "message": "Не удалось связаться с приложением из-за неизвестной ошибки. Откройте приложение и попробуйте снова."
+    },
+    "errorMessageAppHostUnreachable": {
+        "message": "Не удалось подключиться к приложению. Проверьте, правильно ли указаны идентификатор (handle), IP-адрес или имя хоста и отсканировали ли вы QR-код в приложении ANOTHERpass."
+    },
+    "errorMessageAppVaultDiffers": {
+        "message": "Нельзя перепривязать к другому ID хранилища ($remoteVaultId$). Текущий: $localVaultId$",
+        "placeholders": {
+            "remoteVaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            },
+            "localVaultId": {
+                "content": "$2",
+                "example": "fh2389fhdd34"
+            }
+        }
+    },
+    "errorMessageAppLinkInProgress": {
+        "message": "Похоже, уже выполняется другой процесс привязки. Сначала завершите или закройте его."
+    }
+}

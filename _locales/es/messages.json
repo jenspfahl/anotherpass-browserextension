@@ -1,0 +1,676 @@
+{
+    "extName": {
+        "message": "Extensión de navegador ANOTHERpass",
+        "description": "Name of the extension"
+    },
+    "extDescription": {
+        "message": "Usa ANOTHERpass en el navegador",
+        "description": "Description of the extension"
+    },
+    "extensionCap": {
+        "message": "Extensión",
+        "description": "Single wording of extension, Capitalised"
+    },
+    "extensionInfo": {
+        "message": "La extensión ANOTHERpass tiene licencia GPLv3. La licencia y el código fuente se pueden encontrar <a href=\"https://github.com/jenspfahl/anotherpass-webext\" target=\"_blank\">aquí</a>.",
+        "description": "Info text"
+    },
+    "extensionHelp1": {
+        "message": "Esta es una extensión de navegador para acceder a una bóveda de <a href=\"https://anotherpass.jepfa.de\" target=\"_blank\">ANOTHERpass</a> vinculada.",
+        "description": "1. Help chapter"
+    },
+    "extensionHelp2": {
+        "message": "Para usar esta extensión necesitas la <a href=\"https://anotherpass.jepfa.de/download\" target=\"_blank\">app Android ANOTHERpass</a> en tu dispositivo móvil. Puedes encontrar más detalles sobre esta extensión <a href=\"https://anotherpass.jepfa.de/extension\" target=\"_blank\">aquí</a>.",
+        "description": "2. Help chapter"
+    },
+    "extensionHelp3": {
+        "message": "Para que funcione, debes vincular la extensión con tu app ANOTHERpass haciendo clic en el icono de enlace &#128279; que se muestra arriba :-)",
+        "description": "3. Help chapter"
+    },
+    "lblOk": {
+        "message": "Aceptar",
+        "description": "Button label for confirming something"
+    },
+    "lblCancel": {
+        "message": "Cancelar",
+        "description": "Button label for cancelling something"
+    },
+    "lblClose": {
+        "message": "Cerrar",
+        "description": "Button label for closing something"
+    },
+    "lblNext": {
+        "message": "Siguiente",
+        "description": "Button label for moving to the next step"
+    },
+    "lblImportAndClose": {
+        "message": "Importar y cerrar",
+        "description": "Button label for importing a credential and closing something"
+    },
+    "lblDontShowAgain": {
+        "message": "No volver a mostrar este mensaje."
+    },
+    "vaultUnlocked": {
+        "message": "Bóveda desbloqueada",
+        "description": "Lock status about the local vault"
+    },
+    "vaultLocked": {
+        "message": "Bóveda bloqueada",
+        "description": "Lock status about the local vault"
+    },
+    "localVaultLocked": {
+        "message": "bóveda local bloqueada",
+        "description": "states that the local vault is explicitly locked"
+    },
+    "messageLocalVaultUnlocked": {
+        "message": "La bóveda local se ha desbloqueado.",
+        "description": "states that the local vault is explicitly unlocked"
+    },
+    "wordCredentials": {
+        "message": "credenciales",
+        "description": "Plural for credential"
+    },
+    "lblNoLocalCredentials": {
+        "message": "no hay credenciales guardadas",
+        "description": "Indicates no stored local credentials in the local vault"
+    },
+    "lblPassword": {
+        "message": "Contraseña",
+        "description": "A label for a password field"
+    },
+    "lblRepeatPassword": {
+        "message": "Repetir contraseña",
+        "description": "A label for a repeat-password field"
+    },
+    "hintInputPassword": {
+        "message": "Recuerda elegir una contraseña difícil de adivinar",
+        "description": "A hint as tooltip on password input fields"
+    },
+    "errorPasswordTooShort": {
+        "message": "¡Contraseña demasiado corta!",
+        "description": "Error shown if a password entered in a password field is too short"
+    },
+    "errorPasswordDiffers": {
+        "message": "¡La contraseña repetida no coincide!",
+        "description": "Error shown if a password entered in a password field differs to the repeat-password field"
+    },
+    "titleSuccess": {
+        "message": "Éxito",
+        "description": "Success-Title of alert dialogs"
+    },
+    "titleWarning": {
+        "message": "Advertencia",
+        "description": "Warning-Title of alert dialogs"
+    },
+    "titleError": {
+        "message": "Error",
+        "description": "Error-Title of alert dialogs"
+    },
+    "titleConfigureLocalVaultPassword": {
+        "message": "Configurar contraseña de la bóveda local",
+        "description": "Title of a dialog to configure a local vault password"
+    },
+    "messageConfigureLocalVaultPassword": {
+        "message": "Para mayor comodidad, puedes configurar una contraseña para la bóveda local y desbloquearla sin necesidad de usar la app ANOTHERpass. Podrás seguir usando la app para desbloquearla en cualquier momento.",
+        "description": "Message of a dialog to configure a local vault password"
+    },
+    "successMessageConfigureLocalVaultPassword": {
+        "message": "Contraseña de la bóveda local configurada.",
+        "description": "Success-Message of a dialog after configuring a local vault password"
+    },
+    "titleRemoveLocalVaultPassword": {
+        "message": "Eliminar contraseña de la bóveda local",
+        "description": "Title of a dialog to remove the configured local vault password"
+    },
+    "messageRemoveLocalVaultPassword": {
+        "message": "Estás a punto de eliminar la contraseña de la bóveda local. Esto significa que solo podrás desbloquear la bóveda local con la app ANOTHERpass. ¿Continuar?",
+        "description": "Message of a dialog to remove the configured local vault password"
+    },
+    "successMessageRemoveLocalVaultPassword": {
+        "message": "Contraseña de la bóveda local eliminada.",
+        "description": "Success-Message of a dialog after removing the local vault password"
+    },
+    "titleLockLocalVault": {
+        "message": "Bloquear bóveda local",
+        "description": "Title of a dialog to lock the local vault"
+    },
+    "titleUnlockLocalVault": {
+        "message": "Desbloquear bóveda local",
+        "description": "Title of a dialog to unlock the local vault with a password or the app"
+    },
+    "messageUnlockLocalVault": {
+        "message": "Introduce la contraseña para desbloquear la bóveda local o usa la app ANOTHERpass.",
+        "description": "Message of a dialog to unlock the local vault with a password or the app"
+    },
+    "successMessageUnlockLocalVault": {
+        "message": "¡Extensión desvinculada de la app correctamente! Ahora puedes eliminar el dispositivo vinculado $linkId$ de tu app.",
+        "description": "Success message of a dialog if unlocking the local vault with a password was successful",
+        "placeholders": {
+            "linkId": {
+              "content": "$1",
+              "example": "ABC-DEF"
+            }
+          }
+    },
+    "errorMessageUnlockLocalVault": {
+        "message": "No se puede desbloquear la bóveda local con la contraseña proporcionada. ¿Contraseña incorrecta?",
+        "description": "Error message of a dialog if unlocking the local vault with a password has failed"
+    },
+    "messageLocalVaultIsLocked": {
+        "message": "La bóveda local está bloqueada; desbloquéala primero u obtén una credencial desde la app.",
+        "description": "More comprehensive message displayed if the local vault is locked"
+    },
+    "lblUseTheApp": {
+        "message": "Usar la app",
+        "description": "Button label to initiate the app flow to unlock the local vault"
+    },
+    "lblLinkedState": {
+        "message": "Vinculada (como $linkId$)",
+        "description": "Label to indicate a linked extension (with the app) and the link id",
+        "placeholders": {
+            "linkId": {
+              "content": "$1",
+              "example": "ABC-DEF"
+            }
+          }
+    },
+    "lblNotLinkedState": {
+        "message": "No vinculada",
+        "description": "Label to indicate an unlinked extension (with the app)"
+    },
+    "titleLinkTheApp": {
+        "message": "Vincular con la app ANOTHERpass"
+    },
+    "titleUnlinkFromApp": {
+        "message": "Desvincular de la app"
+    },
+    "messageUnlinkFromApp": {
+        "message": "¿Seguro que quieres desvincular $linkId$ de la app? Esto también borrará la bóveda local con todas las credenciales locales.",
+        "placeholders": {
+            "linkId": {
+              "content": "$1",
+              "example": "ABC-DEF"
+            }
+          }
+    },
+    "lblUnlink": {
+        "message": "Desvincular",
+        "description": "Label on a button to unlink the extension"
+    },
+    "linkedVaultId": {
+        "message": "con ID de bóveda de la app",
+        "description": "To what ANOTHERpass vault ID the extension is linked"
+    },
+    "titleLinkDetails": {
+        "message": "Detalles del vínculo $linkId$",
+        "placeholders": {
+            "linkId": {
+              "content": "$1",
+              "example": "ABC-DEF"
+            }
+          }
+    },
+    "lblLocalVault": {
+        "message": "Bóveda local"
+    },
+    "lblSettings": {
+        "message": "Configuración"
+    },
+    "lblHelp": {
+        "message": "Ayuda"
+    },
+    "lblAbout": {
+        "message": "Acerca de esta extensión"
+    },
+    "tooltipFetchSingleCredential": {
+        "message": "Obtener una sola credencial desde la app"
+    },
+    "tooltipPasteRecentCredential": {
+        "message": "Pegar la última credencial usada"
+    },
+    "tooltipCreateNewCredential": {
+        "message": "Crear una nueva credencial en la app"
+    },
+    "lblFetchMultipleCredentials": {
+        "message": "Obtener varias credenciales"
+    },
+    "tooltipFetchMultipleCredentials": {
+        "message": "Obtener una selección de credenciales desde la app"
+    },
+    "lblFetchAllCredentials": {
+        "message": "Obtener todas las credenciales"
+    },
+    "tooltipFetchAllCredentials": {
+        "message": "Obtener todas las credenciales desde la app, excepto las ofuscadas"
+    },
+    "lblDownloadBackupFile": {
+        "message": "Descargar archivo de copia de seguridad de la bóveda"
+    },
+    "tooltipDownloadBackupFile": {
+        "message": "Descargar el archivo cifrado de copia de seguridad de la bóveda desde la app"
+    },
+    "tooltipSynchronizeAll": {
+        "message": "Sincronizar todas las credenciales locales con la app"
+    },
+    "lblSearchCredentials": {
+        "message": "Buscar credenciales"
+    },
+    "tooltipSearchCredentials": {
+        "message": "Buscar credenciales en la bóveda local"
+    },
+    "lblSortOrderDesc": {
+        "message": "Ordenar descendente"
+    },
+    "lblSortOrderAsc": {
+        "message": "Ordenar ascendente"
+    },
+    "tooltipSortOrder": {
+        "message": "Cambiar el orden de las credenciales locales"
+    },
+    "titleDeleteAllLocalCredentials": {
+        "message": "Eliminar todas las credenciales locales"
+    },
+    "messageDeleteAllLocalCredentials": {
+        "message": "¿Seguro que quieres eliminar todas las credenciales de la bóveda local? Esto no eliminará ninguna credencial del dispositivo vinculado."
+    },
+    "successMessageDeleteAllLocalCredentials": {
+        "message": "Bóveda local vaciada."
+    },
+    "tooltipDeleteAllLocalCredentials": {
+        "message": "Eliminar todas las credenciales locales de la bóveda local"
+    },
+    "lblCredential": {
+        "message": "Credencial",
+        "description": "A label used to combine with a credential name"
+    },
+    "tooltipCopyPassword": {
+        "message": "Copiar contraseña al portapapeles"
+    },
+    "successMessagePasswordCopied": {
+        "message": "Contraseña copiada al portapapeles."
+    },
+    "tooltipCopyOTP": {
+        "message": "Copiar contraseña de un solo uso al portapapeles"
+    },
+    "successMessageOTPCopied": {
+        "message": "Contraseña de un solo uso copiada al portapapeles."
+    },
+    "tooltipHotpCounter": {
+        "message": "contador actual: $counter$",
+        "placeholders": {
+            "counter": {
+              "content": "$1",
+              "example": "3"
+            }
+          }
+    },
+    "lblImportedAt": {
+        "message": "Importada el"
+    },
+    "lblWebsite": {
+        "message": "Sitio web"
+    },
+    "lblUser": {
+        "message": "Usuario"
+    },
+    "lblOTP": {
+        "message": "Contraseña de un solo uso"
+    },
+    "lblApplyCredentialToWebsite": {
+        "message": "Aplicar en el sitio web"
+    },
+    "tooltipApplyCredentialToWebsite": {
+        "message": "Aplicar esta credencial en el sitio web actual"
+    },
+    "lblSyncCredentialWithApp": {
+        "message": "Sincronizar con la app"
+    },
+    "tooltipSyncCredentialWithApp": {
+        "message": "Sincronizar esta credencial con la app"
+    },
+    "lblDeleteCredential": {
+        "message": "Eliminar"
+    },
+    "tooltipDeleteCredential": {
+        "message": "Eliminar esta credencial de la bóveda local"
+    },
+    "titleDeleteCredential": {
+        "message": "Eliminar '$credentialName$'",
+        "placeholders": {
+            "credentialName": {
+              "content": "$1",
+              "example": "Wikipedia"
+            }
+          }
+    },
+    "messageDeleteCredential": {
+        "message": "¿Seguro que quieres eliminar esta credencial de la bóveda local?"
+    },
+    "lblSettingsColorTheme": {
+        "message": "Tema de color",
+        "description": "Means dark or light theme"
+    },
+    "lblSettingsColorThemeDark": {
+        "message": "Oscuro",
+        "description": "Means dark theme"
+    },
+    "lblSettingsColorThemeLight": {
+        "message": "Claro",
+        "description": "Means light theme"
+    },
+    "lblSettingsColorThemeAuto": {
+        "message": "Automático",
+        "description": "Means automatically light or dark theme, controlled by the OS"
+    },
+    "lblIconPosition": {
+        "message": "Posición del icono en el campo de texto"
+    },
+    "lblIconPositionLeft": {
+        "message": "En el lado izquierdo"
+    },
+    "lblIconPositionRight": {
+        "message": "En el lado derecho"
+    },
+    "lblSettingsAutoLock": {
+        "message": "Minutos de inactividad tras los cuales se bloquea la bóveda local desbloqueada"
+    },
+    "lblSettingsRenderIcon": {
+        "message": "Mostrar un icono de credencial en cada campo de entrada de usuario y contraseña. Nota: ¡Todos los sitios web deben recargarse si se ha cambiado este ajuste!"
+    },
+    "lblSettingsIconOpacity": {
+        "message": "Opacidad de este icono"
+    },
+    "lblSettingsHostWithAppName": {
+        "message": "Nombre de host, identificador (handle) o dirección IP de la app ANOTHERpass"
+    },
+    "lblSettingsHost": {
+        "message": "Nombre de host, identificador (handle) o dirección IP"
+    },
+    "lblSettingsPort": {
+        "message": "Puerto del servidor de la app",
+        "description": "hostname and port kind of belongs together"
+    },
+    "lblSettingsPollingTimeout": {
+        "message": "La extensión consulta las credenciales con este tiempo de espera en segundos",
+        "description": "How long shall the extension poll the app host to retrieve data"
+    },
+    "lblSettingsPollingIntervall": {
+        "message": "y consulta cada X segundos",
+        "description": "In which interval shall the extension poll the app host to retrieve data"
+    },
+    "lblChooseHostAlternative": {
+        "message": "elegir una dirección alternativa",
+        "description": "Means app host or handle or ip alternatives"
+    },
+    "lblSave": {
+        "message": "Guardar"
+    },
+    "lblReset": {
+        "message": "Restablecer"
+    },
+    "lblRelink": {
+        "message": "Volver a vincular la app"
+    },
+    "lblUpdate": {
+        "message": "Actualizar"
+    },
+    "errorMessageMissingAppServer": {
+        "message": "Se requiere un identificador (handle), nombre de host o dirección IP."
+    },
+    "errorMessageInvalidAppServer": {
+        "message": "Identificador (handle), nombre de host o dirección IP no válidos."
+    },
+    "errorMessageInvalidAppPort": {
+        "message": "Se requiere un número de puerto numérico entre 1024 y 49151."
+    },
+    "errorMessageInvalidPollingTimeout": {
+        "message": "Tiempo de espera de consulta no válido; debe ser un número entre 1 y 300."
+    },
+    "errorMessageInvalidPollingInterval": {
+        "message": "Intervalo de consulta no válido; debe ser un número entre 1 y 60."
+    },
+    "errorMessageInvalidLockTimeout": {
+        "message": "Tiempo de espera de bloqueo no válido; debe ser un número entre 1 y 10080."
+    },
+    "errorMessageInvalidOpacityValue": {
+        "message": "Opacidad del icono no válida; debe ser un número entre 1 y 100."
+    },
+    "titleManageServers": {
+        "message": "Gestionar direcciones de la app"
+    },
+    "messageManageServers": {
+        "message": "Todas las direcciones de la app en esta lista pueden usarse para conectarse a la app ANOTHERpass. Por ejemplo, si usas un portátil en una red diferente, la dirección de host de tu móvil para conectarte puede ser distinta."
+    },
+    "tooltipResolvedHandle": {
+        "message": "Este identificador (handle) se traducirá a $ip$",
+        "description": "Explains which IP address is encoded in this handle",
+        "placeholders": {
+            "ip": {
+              "content": "$1",
+              "example": "172.29.0.1"
+            }
+          }
+    },
+    "lblAppHost": {
+        "message": "IP, identificador (handle) o nombre de host",
+        "description": "Indicates the app host as hostname, IP address or handle"
+    },
+    "lblNotes": {
+        "message": "Notas",
+        "description": "Indicates general notes"
+    },
+    "lblNewHostAddress": {
+        "message": "Nueva dirección alternativa de la app"
+    },
+    "lblCurrentHostAddress": {
+        "message": "Dirección actual de la app"
+    },
+    "lblAlternativeHostAddress": {
+        "message": "Dirección alternativa de la app"
+    },
+    "errorMessageInvalidAppHost": {
+        "message": "La IP, identificador (handle) o nombre de host no es válido"
+    },
+    "lblAddressMarkedForDeletion": {
+        "message": "$address$ marcado para eliminar",
+        "description": "Explains that the given app host address is going to be removed once saved.",
+        "placeholders": {
+            "address": {
+              "content": "$1",
+              "example": "172.29.0.1"
+            }
+          }
+    },
+    "lblOpenCredentialChooser": {
+        "message": "Abrir selector"
+    },
+    "lblRequestCredential": {
+        "message": "Solicitar credencial"
+    },
+    "lblCreateCredential": {
+        "message": "Crear nueva credencial"
+    },
+    "lblSuggestedCredentialSection": {
+        "message": "Sugeridas"
+    },
+    "lblAllCredentialSection": {
+        "message": "Todas"
+    },
+    "titleRequestApproval": {
+        "message": "Solicitar aprobación a través de la app ANOTHERpass",
+        "description": "Title of any app-interactive dialog"
+    },
+    "lblAppRequestAs": {
+        "message": "Solicitando como"
+    },
+    "lblAppRequestFingerprint": {
+        "message": "Con huella digital"
+    },
+    "lblAppRequestTo": {
+        "message": "A la dirección de la app"
+    },
+    "lblAppRequestForWebsite": {
+        "message": "Para el sitio web"
+    },
+    "lblAppRequestRememberSelection": {
+        "message": "Recordar mi selección para este sitio web"
+    },
+    "lblAppRequestSaveSelection": {
+        "message": "Guardar mi selección en la bóveda local"
+    },
+    "errorMessageExtensionNotLinked": {
+        "message": "¡La extensión no está vinculada con ninguna app ANOTHERpass! Por favor vincúlala primero."
+    },
+    "errorMessageRequestRejected": {
+        "message": "La solicitud ha sido denegada en la app o la bóveda de la app estaba bloqueada."
+    },
+    "errorMessageCommunicationFailure": {
+        "message": "No se pudo comunicar con la app. Actualizar la app podría solucionar este problema."
+    },
+    "errorMessageSomethingWentWrong": {
+        "message": "Algo salió mal. Asegúrate de tener instalada la última versión. Si este error persiste, por favor infórmalo."
+    },
+    "errorMessageRequestTimedOut": {
+        "message": "No abriste la app en un tiempo razonable, o la dirección o el puerto de la app son incorrectos."
+    },
+    "successMessageCredentialsImported": {
+        "message": "$count$ credenciales importadas.",
+        "description": "Success message of fetching many credentials",
+        "placeholders": {
+            "count": {
+              "content": "$1",
+              "example": "3"
+            }
+          }
+    },
+    "successMessageCredentialsSynchronised": {
+        "message": "$count$ credenciales sincronizadas.",
+        "description": "Success message of synchronizing many credentials",
+        "placeholders": {
+            "count": {
+              "content": "$1",
+              "example": "3"
+            }
+          }
+    },
+    "successMessageCredentialSynchronised": {
+        "message": "Credencial '$name$' sincronizada.",
+        "description": "Success message of synchronizing one particular credential",
+        "placeholders": {
+            "name": {
+              "content": "$1",
+              "example": "Github"
+            }
+          }
+    },
+    "textAppRequestHint": {
+        "message": "Toma tu dispositivo móvil, abre la app ANOTHERpass, inicia el servidor y sigue las instrucciones."
+    },
+    "lblAppRequestMessageUnlockLocalVault": {
+        "message": "Solicitud para desbloquear la bóveda local"
+    },
+    "lblAppRequestMessageFetchCredentials": {
+        "message": "Solicitud para obtener varias credenciales"
+    },
+    "lblAppRequestMessageFetchAllCredentials": {
+        "message": "Solicitud para obtener TODAS las credenciales"
+    },
+    "lblAppRequestMessageSyncLocalVault": {
+        "message": "Solicitud para sincronizar la bóveda local"
+    },
+    "lblAppRequestMessageCreateNewCredential": {
+        "message": "Solicitud para crear una nueva credencial en la app"
+    },
+    "lblAppRequestMessageDownloadVaultFile": {
+        "message": "Solicitud para descargar el archivo de copia de seguridad de la bóveda desde la app"
+    },
+    "lblAppRequestMessageFetchAnyCredential": {
+        "message": "Solicitud para obtener una credencial"
+    },
+    "messageSettingsSaved": {
+        "message": "Configuración actualizada correctamente."
+    },
+    "titleAppLinking": {
+        "message": "Vincular con la app ANOTHERpass"
+    },
+    "titleAppReLinking": {
+        "message": "Volver a vincular con la app ANOTHERpass"
+    },
+    "messageAppLinking": {
+        "message": "Escanea este código QR con la app ANOTHERpass, introduce la dirección de la app proporcionada y haz clic en Siguiente. El proceso de vinculación puede tardar unos minutos."
+    },
+    "messageAppReLinking": {
+        "message": "Abre la app ANOTHERpass con el ID de bóveda $vaultId$, escanea el siguiente código QR, introduce la dirección de la app proporcionada y haz clic en Siguiente. El proceso de revinculación puede tardar unos minutos.",
+        "placeholders": {
+            "vaultId": {
+              "content": "$1",
+              "example": "fh2389fhdd34"
+            }
+          }
+    },
+    "errorMessageAlreadyLinked": {
+        "message": "¡Esta extensión ya está vinculada con la app!"
+    },
+    "titleConfirmAppLink": {
+        "message": "Confirmar vínculo de la app $linkId$",
+        "placeholders": {
+            "linkId": {
+              "content": "$1",
+              "example": "ABC-DEF"
+            }
+          }
+    },
+    "messageConfirmAppLink": {
+        "message": "Asegúrate de que la huella digital $fingerprint$ coincida con la que se muestra en la app y no olvides aceptarla allí también.",
+        "placeholders": {
+            "fingerprint": {
+              "content": "$1",
+              "example": "AB-CDE-FG"
+            }
+          }
+    },
+    "lblConfirmAppLinkYesSame": {
+        "message": "Sí, coincide"
+    },
+    "lblConfirmAppLinkNoDifferent": {
+        "message": "¡No, es diferente!"
+    },
+    "successMessageAppLink": {
+        "message": "La extensión se vinculó correctamente con la bóveda $vaultId$ mediante el identificador de vínculo $linkId$.",
+        "placeholders": {
+            "vaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            },
+            "linkId": {
+                "content": "$2",
+                "example": "ABC-DEF"
+            }
+          }
+    },
+    "errorMessageAppLinkDenied": {
+        "message": "La vinculación de la extensión ha sido denegada en la app."
+    },
+    "errorMessageAppUnknownError": {
+        "message": "No se puede vincular con la app debido a un problema desconocido. Abre la app e inténtalo de nuevo."
+    },
+    "errorMessageAppHostUnreachable": {
+        "message": "No se puede conectar con la app. Comprueba que el identificador (handle), la IP o el nombre de host sean correctos y que hayas escaneado el código QR con la app ANOTHERpass."
+    },
+    "errorMessageAppVaultDiffers": {
+        "message": "No se puede volver a vincular a un ID de bóveda diferente ($remoteVaultId$). Actual: $localVaultId$",
+        "placeholders": {
+            "remoteVaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            },
+            "localVaultId": {
+                "content": "$2",
+                "example": "fh2389fhdd34"
+            }
+          }
+    },
+    "errorMessageAppLinkInProgress": {
+        "message": "Parece que hay otro proceso de vinculación en curso. Por favor, termina o cierra ese primero."
+    }
+}

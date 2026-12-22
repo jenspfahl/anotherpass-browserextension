@@ -1,0 +1,676 @@
+{
+    "extName": {
+        "message": "ANOTHERpass ब्राउज़र एक्सटेंशन",
+        "description": "Name of the extension"
+    },
+    "extDescription": {
+        "message": "ब्राउज़र में ANOTHERpass का उपयोग करें",
+        "description": "Description of the extension"
+    },
+    "extensionCap": {
+        "message": "एक्सटेंशन",
+        "description": "Single wording of extension, Capitalised"
+    },
+    "extensionInfo": {
+        "message": "ANOTHERpass एक्सटेंशन GPLv3 के अंतर्गत लाइसेंस प्राप्त है। लाइसेंस और सोर्स कोड <a href=\"https://github.com/jenspfahl/anotherpass-webext\" target=\"_blank\">यहाँ</a> मिल सकते हैं।",
+        "description": "Info text"
+    },
+    "extensionHelp1": {
+        "message": "यह लिंक किए गए <a href=\"https://anotherpass.jepfa.de\" target=\"_blank\">ANOTHERpass</a> वॉल्ट तक पहुँचने के लिए एक ब्राउज़र एक्सटेंशन है।",
+        "description": "1. Help chapter"
+    },
+    "extensionHelp2": {
+        "message": "इस एक्सटेंशन का उपयोग करने के लिए आपको अपने मोबाइल डिवाइस पर <a href=\"https://anotherpass.jepfa.de/download\" target=\"_blank\">ANOTHERpass Android ऐप</a> की आवश्यकता होगी। इस एक्सटेंशन के बारे में अधिक जानकारी <a href=\"https://anotherpass.jepfa.de/extension\" target=\"_blank\">यहाँ</a> मिल सकती है।",
+        "description": "2. Help chapter"
+    },
+    "extensionHelp3": {
+        "message": "इसे काम करने के लिए, ऊपर दिखाए गए लिंक आइकन &#128279; पर क्लिक करके एक्सटेंशन को अपने ANOTHERpass ऐप से लिंक करें :-)",
+        "description": "3. Help chapter"
+    },
+    "lblOk": {
+        "message": "ठीक है",
+        "description": "Button label for confirming something"
+    },
+    "lblCancel": {
+        "message": "रद्द करें",
+        "description": "Button label for cancelling something"
+    },
+    "lblClose": {
+        "message": "बंद करें",
+        "description": "Button label for closing something"
+    },
+    "lblNext": {
+        "message": "आगे",
+        "description": "Button label for moving to the next step"
+    },
+    "lblImportAndClose": {
+        "message": "इम्पोर्ट करें और बंद करें",
+        "description": "Button label for importing a credential and closing something"
+    },
+    "lblDontShowAgain": {
+        "message": "यह संदेश फिर से न दिखाएं।"
+    },
+    "vaultUnlocked": {
+        "message": "वॉल्ट अनलॉक है",
+        "description": "Lock status about the local vault"
+    },
+    "vaultLocked": {
+        "message": "वॉल्ट लॉक है",
+        "description": "Lock status about the local vault"
+    },
+    "localVaultLocked": {
+        "message": "स्थानीय वॉल्ट लॉक है",
+        "description": "states that the local vault is explicitly locked"
+    },
+    "messageLocalVaultUnlocked": {
+        "message": "स्थानीय वॉल्ट अनलॉक हो गया है।",
+        "description": "states that the local vault is explicitly unlocked"
+    },
+    "wordCredentials": {
+        "message": "क्रेडेंशियल्स",
+        "description": "Plural for credential"
+    },
+    "lblNoLocalCredentials": {
+        "message": "कोई सहेजे गए क्रेडेंशियल्स नहीं",
+        "description": "Indicates no stored local credentials in the local vault"
+    },
+    "lblPassword": {
+        "message": "पासवर्ड",
+        "description": "A label for a password field"
+    },
+    "lblRepeatPassword": {
+        "message": "पासवर्ड दोहराएं",
+        "description": "A label for a repeat-password field"
+    },
+    "hintInputPassword": {
+        "message": "ऐसा पासवर्ड चुनना याद रखें जिसका अनुमान लगाना कठिन हो",
+        "description": "A hint as tooltip on password input fields"
+    },
+    "errorPasswordTooShort": {
+        "message": "पासवर्ड बहुत छोटा है!",
+        "description": "Error shown if a password entered in a password field is too short"
+    },
+    "errorPasswordDiffers": {
+        "message": "दोहराया गया पासवर्ड मेल नहीं खाता!",
+        "description": "Error shown if a password entered in a password field differs to the repeat-password field"
+    },
+    "titleSuccess": {
+        "message": "सफल",
+        "description": "Success-Title of alert dialogs"
+    },
+    "titleWarning": {
+        "message": "चेतावनी",
+        "description": "Warning-Title of alert dialogs"
+    },
+    "titleError": {
+        "message": "त्रुटि",
+        "description": "Error-Title of alert dialogs"
+    },
+    "titleConfigureLocalVaultPassword": {
+        "message": "स्थानीय वॉल्ट पासवर्ड कॉन्फ़िगर करें",
+        "description": "Title of a dialog to configure a local vault password"
+    },
+    "messageConfigureLocalVaultPassword": {
+        "message": "अधिक सुविधा के लिए आप ANOTHERpass ऐप का उपयोग किए बिना स्थानीय वॉल्ट को अनलॉक करने हेतु एक स्थानीय वॉल्ट पासवर्ड कॉन्फ़िगर कर सकते हैं। आप चाहें तो किसी भी समय अनलॉक करने के लिए ऐप का उपयोग भी कर सकते हैं।",
+        "description": "Message of a dialog to configure a local vault password"
+    },
+    "successMessageConfigureLocalVaultPassword": {
+        "message": "स्थानीय वॉल्ट पासवर्ड कॉन्फ़िगर हो गया।",
+        "description": "Success-Message of a dialog after configuring a local vault password"
+    },
+    "titleRemoveLocalVaultPassword": {
+        "message": "स्थानीय वॉल्ट पासवर्ड हटाएं",
+        "description": "Title of a dialog to remove the configured local vault password"
+    },
+    "messageRemoveLocalVaultPassword": {
+        "message": "आप स्थानीय वॉल्ट पासवर्ड हटाने वाले हैं। इसका अर्थ है कि आप स्थानीय वॉल्ट को केवल ANOTHERpass ऐप से ही अनलॉक कर पाएंगे। जारी रखें?",
+        "description": "Message of a dialog to remove the configured local vault password"
+    },
+    "successMessageRemoveLocalVaultPassword": {
+        "message": "स्थानीय वॉल्ट पासवर्ड हटा दिया गया।",
+        "description": "Success-Message of a dialog after removing the local vault password"
+    },
+    "titleLockLocalVault": {
+        "message": "स्थानीय वॉल्ट लॉक करें",
+        "description": "Title of a dialog to lock the local vault"
+    },
+    "titleUnlockLocalVault": {
+        "message": "स्थानीय वॉल्ट अनलॉक करें",
+        "description": "Title of a dialog to unlock the local vault with a password or the app"
+    },
+    "messageUnlockLocalVault": {
+        "message": "स्थानीय वॉल्ट को अनलॉक करने के लिए पासवर्ड दर्ज करें या ANOTHERpass ऐप का उपयोग करें।",
+        "description": "Message of a dialog to unlock the local vault with a password or the app"
+    },
+    "successMessageUnlockLocalVault": {
+        "message": "एक्सटेंशन सफलतापूर्वक ऐप से अनलिंक हो गया! अब आप अपने ऐप से लिंक किए गए डिवाइस $linkId$ को हटा सकते हैं।",
+        "description": "Success message of a dialog if unlocking the local vault with a password was successful",
+        "placeholders": {
+            "linkId": {
+              "content": "$1",
+              "example": "ABC-DEF"
+            }
+          }
+    },
+    "errorMessageUnlockLocalVault": {
+        "message": "दिए गए पासवर्ड से स्थानीय वॉल्ट अनलॉक नहीं किया जा सका। क्या पासवर्ड गलत है?",
+        "description": "Error message of a dialog if unlocking the local vault with a password has failed"
+    },
+    "messageLocalVaultIsLocked": {
+        "message": "स्थानीय वॉल्ट लॉक है, पहले अनलॉक करें या ऐप से क्रेडेंशियल प्राप्त करें।",
+        "description": "More comprehensive message displayed if the local vault is locked"
+    },
+    "lblUseTheApp": {
+        "message": "ऐप का उपयोग करें",
+        "description": "Button label to initiate the app flow to unlock the local vault"
+    },
+    "lblLinkedState": {
+        "message": "लिंक किया गया ($linkId$ के रूप में)",
+        "description": "Label to indicate a linked extension (with the app) and the link id",
+        "placeholders": {
+            "linkId": {
+              "content": "$1",
+              "example": "ABC-DEF"
+            }
+          }
+    },
+    "lblNotLinkedState": {
+        "message": "लिंक नहीं है",
+        "description": "Label to indicate an unlinked extension (with the app)"
+    },
+    "titleLinkTheApp": {
+        "message": "ANOTHERpass ऐप से लिंक करें"
+    },
+    "titleUnlinkFromApp": {
+        "message": "ऐप से अनलिंक करें"
+    },
+    "messageUnlinkFromApp": {
+        "message": "क्या आप वाकई $linkId$ को ऐप से अनलिंक करना चाहते हैं? इससे स्थानीय वॉल्ट और उसके सभी स्थानीय क्रेडेंशियल्स भी मिट जाएंगे।",
+        "placeholders": {
+            "linkId": {
+              "content": "$1",
+              "example": "ABC-DEF"
+            }
+          }
+    },
+    "lblUnlink": {
+        "message": "अनलिंक करें",
+        "description": "Label on a button to unlink the extension"
+    },
+    "linkedVaultId": {
+        "message": "ऐप वॉल्ट ID के साथ",
+        "description": "To what ANOTHERpass vault ID the extension is linked"
+    },
+    "titleLinkDetails": {
+        "message": "$linkId$ के लिंक विवरण",
+        "placeholders": {
+            "linkId": {
+              "content": "$1",
+              "example": "ABC-DEF"
+            }
+          }
+    },
+    "lblLocalVault": {
+        "message": "स्थानीय वॉल्ट"
+    },
+    "lblSettings": {
+        "message": "सेटिंग्स"
+    },
+    "lblHelp": {
+        "message": "सहायता"
+    },
+    "lblAbout": {
+        "message": "इस एक्सटेंशन के बारे में"
+    },
+    "tooltipFetchSingleCredential": {
+        "message": "ऐप से एकल क्रेडेंशियल प्राप्त करें"
+    },
+    "tooltipPasteRecentCredential": {
+        "message": "अंतिम उपयोग किया गया क्रेडेंशियल पेस्ट करें"
+    },
+    "tooltipCreateNewCredential": {
+        "message": "ऐप में नया क्रेडेंशियल बनाएं"
+    },
+    "lblFetchMultipleCredentials": {
+        "message": "कई क्रेडेंशियल्स प्राप्त करें"
+    },
+    "tooltipFetchMultipleCredentials": {
+        "message": "ऐप से चयनित क्रेडेंशियल्स प्राप्त करें"
+    },
+    "lblFetchAllCredentials": {
+        "message": "सभी क्रेडेंशियल्स प्राप्त करें"
+    },
+    "tooltipFetchAllCredentials": {
+        "message": "ऑबफ़स्केट किए गए क्रेडेंशियल्स को छोड़कर, ऐप से सभी क्रेडेंशियल्स प्राप्त करें"
+    },
+    "lblDownloadBackupFile": {
+        "message": "वॉल्ट बैकअप फ़ाइल डाउनलोड करें"
+    },
+    "tooltipDownloadBackupFile": {
+        "message": "ऐप से एन्क्रिप्टेड वॉल्ट बैकअप फ़ाइल डाउनलोड करें"
+    },
+    "tooltipSynchronizeAll": {
+        "message": "सभी स्थानीय क्रेडेंशियल्स को ऐप के साथ सिंक करें"
+    },
+    "lblSearchCredentials": {
+        "message": "क्रेडेंशियल्स खोजें"
+    },
+    "tooltipSearchCredentials": {
+        "message": "स्थानीय वॉल्ट में क्रेडेंशियल्स खोजें"
+    },
+    "lblSortOrderDesc": {
+        "message": "अवरोही क्रम में क्रमबद्ध करें"
+    },
+    "lblSortOrderAsc": {
+        "message": "आरोही क्रम में क्रमबद्ध करें"
+    },
+    "tooltipSortOrder": {
+        "message": "स्थानीय क्रेडेंशियल्स का क्रम बदलें"
+    },
+    "titleDeleteAllLocalCredentials": {
+        "message": "सभी स्थानीय क्रेडेंशियल्स हटाएं"
+    },
+    "messageDeleteAllLocalCredentials": {
+        "message": "क्या आप वाकई स्थानीय वॉल्ट से सभी क्रेडेंशियल्स हटाना चाहते हैं? इससे लिंक किए गए डिवाइस से कोई क्रेडेंशियल नहीं हटेगा।"
+    },
+    "successMessageDeleteAllLocalCredentials": {
+        "message": "स्थानीय वॉल्ट साफ़ कर दिया गया।"
+    },
+    "tooltipDeleteAllLocalCredentials": {
+        "message": "स्थानीय वॉल्ट से सभी स्थानीय क्रेडेंशियल्स हटाएं"
+    },
+    "lblCredential": {
+        "message": "क्रेडेंशियल",
+        "description": "A label used to combine with a credential name"
+    },
+    "tooltipCopyPassword": {
+        "message": "पासवर्ड क्लिपबोर्ड पर कॉपी करें"
+    },
+    "successMessagePasswordCopied": {
+        "message": "पासवर्ड क्लिपबोर्ड पर कॉपी किया गया।"
+    },
+    "tooltipCopyOTP": {
+        "message": "वन-टाइम-पासवर्ड क्लिपबोर्ड पर कॉपी करें"
+    },
+    "successMessageOTPCopied": {
+        "message": "वन-टाइम-पासवर्ड क्लिपबोर्ड पर कॉपी किया गया।"
+    },
+    "tooltipHotpCounter": {
+        "message": "वर्तमान काउंटर: $counter$",
+        "placeholders": {
+            "counter": {
+              "content": "$1",
+              "example": "3"
+            }
+          }
+    },
+    "lblImportedAt": {
+        "message": "इम्पोर्ट का समय"
+    },
+    "lblWebsite": {
+        "message": "वेबसाइट"
+    },
+    "lblUser": {
+        "message": "उपयोगकर्ता"
+    },
+    "lblOTP": {
+        "message": "वन-टाइम-पासवर्ड"
+    },
+    "lblApplyCredentialToWebsite": {
+        "message": "वेबसाइट पर लागू करें"
+    },
+    "tooltipApplyCredentialToWebsite": {
+        "message": "इस क्रेडेंशियल को वर्तमान वेबसाइट पर लागू करें"
+    },
+    "lblSyncCredentialWithApp": {
+        "message": "ऐप के साथ सिंक करें"
+    },
+    "tooltipSyncCredentialWithApp": {
+        "message": "इस क्रेडेंशियल को ऐप के साथ सिंक करें"
+    },
+    "lblDeleteCredential": {
+        "message": "हटाएं"
+    },
+    "tooltipDeleteCredential": {
+        "message": "इस क्रेडेंशियल को स्थानीय वॉल्ट से हटाएं"
+    },
+    "titleDeleteCredential": {
+        "message": "'$credentialName$' हटाएं",
+        "placeholders": {
+            "credentialName": {
+              "content": "$1",
+              "example": "Wikipedia"
+            }
+          }
+    },
+    "messageDeleteCredential": {
+        "message": "क्या आप वाकई इस क्रेडेंशियल को स्थानीय वॉल्ट से हटाना चाहते हैं?"
+    },
+    "lblSettingsColorTheme": {
+        "message": "रंग थीम",
+        "description": "Means dark or light theme"
+    },
+    "lblSettingsColorThemeDark": {
+        "message": "डार्क",
+        "description": "Means dark theme"
+    },
+    "lblSettingsColorThemeLight": {
+        "message": "लाइट",
+        "description": "Means light theme"
+    },
+    "lblSettingsColorThemeAuto": {
+        "message": "ऑटो",
+        "description": "Means automatically light or dark theme, controlled by the OS"
+    },
+    "lblIconPosition": {
+        "message": "टेक्स्ट फ़ील्ड में आइकन की स्थिति"
+    },
+    "lblIconPositionLeft": {
+        "message": "बाईं ओर"
+    },
+    "lblIconPositionRight": {
+        "message": "दाईं ओर"
+    },
+    "lblSettingsAutoLock": {
+        "message": "निष्क्रियता के वे मिनट जिनके बाद अनलॉक स्थानीय वॉल्ट लॉक हो जाता है"
+    },
+    "lblSettingsRenderIcon": {
+        "message": "प्रत्येक उपयोगकर्ता नाम और पासवर्ड इनपुट फ़ील्ड में क्रेडेंशियल आइकन दिखाएं। नोट: यदि यह सेटिंग बदली जाती है, तो सभी वेबसाइटों को फिर से लोड करना होगा!"
+    },
+    "lblSettingsIconOpacity": {
+        "message": "इस आइकन की अपारदर्शिता"
+    },
+    "lblSettingsHostWithAppName": {
+        "message": "ANOTHERpass ऐप होस्टनेम, हैंडल या IP पता"
+    },
+    "lblSettingsHost": {
+        "message": "होस्टनेम, हैंडल या IP पता"
+    },
+    "lblSettingsPort": {
+        "message": "ऐप सर्वर पोर्ट",
+        "description": "hostname and port kind of belongs together"
+    },
+    "lblSettingsPollingTimeout": {
+        "message": "एक्सटेंशन क्रेडेंशियल्स के लिए इस समयसीमा (सेकंड में) तक पोल करता है",
+        "description": "How long shall the extension poll the app host to retrieve data"
+    },
+    "lblSettingsPollingIntervall": {
+        "message": "और हर X सेकंड में पोल करता है",
+        "description": "In which interval shall the extension poll the app host to retrieve data"
+    },
+    "lblChooseHostAlternative": {
+        "message": "कोई वैकल्पिक पता चुनें",
+        "description": "Means app host or handle or ip alternatives"
+    },
+    "lblSave": {
+        "message": "सहेजें"
+    },
+    "lblReset": {
+        "message": "रीसेट करें"
+    },
+    "lblRelink": {
+        "message": "ऐप को फिर से लिंक करें"
+    },
+    "lblUpdate": {
+        "message": "अपडेट करें"
+    },
+    "errorMessageMissingAppServer": {
+        "message": "एक हैंडल, होस्टनेम या IP पता आवश्यक है।"
+    },
+    "errorMessageInvalidAppServer": {
+        "message": "अमान्य हैंडल, होस्टनेम या IP पता।"
+    },
+    "errorMessageInvalidAppPort": {
+        "message": "एक संख्यात्मक पोर्ट नंबर आवश्यक है, जो 1024 से 49151 के बीच होना चाहिए।"
+    },
+    "errorMessageInvalidPollingTimeout": {
+        "message": "अमान्य पोलिंग समयसीमा, यह 1 से 300 के बीच की संख्या होनी चाहिए।"
+    },
+    "errorMessageInvalidPollingInterval": {
+        "message": "अमान्य पोलिंग अंतराल, यह 1 से 60 के बीच की संख्या होनी चाहिए।"
+    },
+    "errorMessageInvalidLockTimeout": {
+        "message": "अमान्य लॉक समयसीमा, यह 1 से 10080 के बीच की संख्या होनी चाहिए।"
+    },
+    "errorMessageInvalidOpacityValue": {
+        "message": "अमान्य आइकन अपारदर्शिता, यह 1 से 100 के बीच की संख्या होनी चाहिए।"
+    },
+    "titleManageServers": {
+        "message": "ऐप पते प्रबंधित करें"
+    },
+    "messageManageServers": {
+        "message": "इस सूची के सभी ऐप पतों का उपयोग ANOTHERpass ऐप से कनेक्ट करने के लिए किया जा सकता है। उदाहरण के लिए, यदि आप किसी अलग नेटवर्क में लैपटॉप का उपयोग करते हैं, तो कनेक्ट करने के लिए आपके मोबाइल का होस्ट पता भिन्न हो सकता है।"
+    },
+    "tooltipResolvedHandle": {
+        "message": "यह हैंडल $ip$ में अनुवादित होगा",
+        "description": "Explains which IP address is encoded in this handle",
+        "placeholders": {
+            "ip": {
+              "content": "$1",
+              "example": "172.29.0.1"
+            }
+          }
+    },
+    "lblAppHost": {
+        "message": "IP, हैंडल या होस्टनेम",
+        "description": "Indicates the app host as hostname, IP address or handle"
+    },
+    "lblNotes": {
+        "message": "नोट्स",
+        "description": "Indicates general notes"
+    },
+    "lblNewHostAddress": {
+        "message": "नया वैकल्पिक ऐप पता"
+    },
+    "lblCurrentHostAddress": {
+        "message": "वर्तमान ऐप पता"
+    },
+    "lblAlternativeHostAddress": {
+        "message": "वैकल्पिक ऐप पता"
+    },
+    "errorMessageInvalidAppHost": {
+        "message": "IP, हैंडल या होस्टनेम अमान्य है"
+    },
+    "lblAddressMarkedForDeletion": {
+        "message": "$address$ को हटाने के लिए चिह्नित किया गया",
+        "description": "Explains that the given app host address is going to be removed once saved.",
+        "placeholders": {
+            "address": {
+              "content": "$1",
+              "example": "172.29.0.1"
+            }
+          }
+    },
+    "lblOpenCredentialChooser": {
+        "message": "चयनकर्ता संवाद खोलें"
+    },
+    "lblRequestCredential": {
+        "message": "क्रेडेंशियल का अनुरोध करें"
+    },
+    "lblCreateCredential": {
+        "message": "नया क्रेडेंशियल बनाएं"
+    },
+    "lblSuggestedCredentialSection": {
+        "message": "सुझाए गए"
+    },
+    "lblAllCredentialSection": {
+        "message": "सभी"
+    },
+    "titleRequestApproval": {
+        "message": "ANOTHERpass ऐप के माध्यम से अनुमोदन का अनुरोध करें",
+        "description": "Title of any app-interactive dialog"
+    },
+    "lblAppRequestAs": {
+        "message": "इसके रूप में अनुरोध"
+    },
+    "lblAppRequestFingerprint": {
+        "message": "फ़िंगरप्रिंट के साथ"
+    },
+    "lblAppRequestTo": {
+        "message": "इस ऐप पते पर"
+    },
+    "lblAppRequestForWebsite": {
+        "message": "इस वेबसाइट के लिए"
+    },
+    "lblAppRequestRememberSelection": {
+        "message": "इस वेबसाइट के लिए मेरा चयन याद रखें"
+    },
+    "lblAppRequestSaveSelection": {
+        "message": "मेरा चयन स्थानीय वॉल्ट में सहेजें"
+    },
+    "errorMessageExtensionNotLinked": {
+        "message": "यह एक्सटेंशन किसी ANOTHERpass ऐप से लिंक नहीं है! कृपया इसे पहले लिंक करें।"
+    },
+    "errorMessageRequestRejected": {
+        "message": "ऐप में अनुरोध अस्वीकार कर दिया गया है या ऐप वॉल्ट लॉक था।"
+    },
+    "errorMessageCommunicationFailure": {
+        "message": "ऐप के साथ संचार करने में विफल। ऐप को अपडेट करने से यह समस्या हल हो सकती है।"
+    },
+    "errorMessageSomethingWentWrong": {
+        "message": "कुछ गलत हो गया। सुनिश्चित करें कि आपके पास नवीनतम संस्करण इंस्टॉल है। यदि यह त्रुटि बनी रहती है, तो कृपया इसकी रिपोर्ट करें।"
+    },
+    "errorMessageRequestTimedOut": {
+        "message": "आपने उचित समय के भीतर ऐप नहीं खोला, या ऐप का पता या पोर्ट गलत है।"
+    },
+    "successMessageCredentialsImported": {
+        "message": "$count$ क्रेडेंशियल्स इम्पोर्ट किए गए।",
+        "description": "Success message of fetching many credentials",
+        "placeholders": {
+            "count": {
+              "content": "$1",
+              "example": "3"
+            }
+          }
+    },
+    "successMessageCredentialsSynchronised": {
+        "message": "$count$ क्रेडेंशियल्स सिंक किए गए।",
+        "description": "Success message of synchronizing many credentials",
+        "placeholders": {
+            "count": {
+              "content": "$1",
+              "example": "3"
+            }
+          }
+    },
+    "successMessageCredentialSynchronised": {
+        "message": "क्रेडेंशियल '$name$' सिंक किया गया।",
+        "description": "Success message of synchronizing one particular credential",
+        "placeholders": {
+            "name": {
+              "content": "$1",
+              "example": "Github"
+            }
+          }
+    },
+    "textAppRequestHint": {
+        "message": "अपना मोबाइल डिवाइस लें, ANOTHERpass ऐप खोलें, सर्वर शुरू करें और निर्देशों का पालन करें।"
+    },
+    "lblAppRequestMessageUnlockLocalVault": {
+        "message": "स्थानीय वॉल्ट को अनलॉक करने का अनुरोध"
+    },
+    "lblAppRequestMessageFetchCredentials": {
+        "message": "कई क्रेडेंशियल्स प्राप्त करने का अनुरोध"
+    },
+    "lblAppRequestMessageFetchAllCredentials": {
+        "message": "सभी क्रेडेंशियल्स प्राप्त करने का अनुरोध"
+    },
+    "lblAppRequestMessageSyncLocalVault": {
+        "message": "स्थानीय वॉल्ट को सिंक करने का अनुरोध"
+    },
+    "lblAppRequestMessageCreateNewCredential": {
+        "message": "ऐप में नया क्रेडेंशियल बनाने का अनुरोध"
+    },
+    "lblAppRequestMessageDownloadVaultFile": {
+        "message": "ऐप से वॉल्ट बैकअप फ़ाइल डाउनलोड करने का अनुरोध"
+    },
+    "lblAppRequestMessageFetchAnyCredential": {
+        "message": "क्रेडेंशियल प्राप्त करने का अनुरोध"
+    },
+    "messageSettingsSaved": {
+        "message": "सेटिंग्स सफलतापूर्वक अपडेट की गईं।"
+    },
+    "titleAppLinking": {
+        "message": "ANOTHERpass ऐप से लिंक करें"
+    },
+    "titleAppReLinking": {
+        "message": "ANOTHERpass ऐप से फिर से लिंक करें"
+    },
+    "messageAppLinking": {
+        "message": "ANOTHERpass ऐप से इस QR कोड को स्कैन करें, दिया गया ऐप पता दर्ज करें और 'आगे' पर क्लिक करें। लिंकिंग प्रक्रिया में कुछ मिनट लग सकते हैं।"
+    },
+    "messageAppReLinking": {
+        "message": "वॉल्ट ID $vaultId$ के साथ ANOTHERpass ऐप खोलें, नीचे दिया गया QR कोड स्कैन करें, दिया गया ऐप पता दर्ज करें और 'आगे' पर क्लिक करें। पुनः लिंकिंग प्रक्रिया में कुछ मिनट लग सकते हैं।",
+        "placeholders": {
+            "vaultId": {
+              "content": "$1",
+              "example": "fh2389fhdd34"
+            }
+          }
+    },
+    "errorMessageAlreadyLinked": {
+        "message": "यह एक्सटेंशन पहले से ही ऐप से लिंक है!"
+    },
+    "titleConfirmAppLink": {
+        "message": "ऐप लिंक $linkId$ की पुष्टि करें",
+        "placeholders": {
+            "linkId": {
+              "content": "$1",
+              "example": "ABC-DEF"
+            }
+          }
+    },
+    "messageConfirmAppLink": {
+        "message": "सुनिश्चित करें कि फ़िंगरप्रिंट $fingerprint$ ऐप में दिखाए गए फ़िंगरप्रिंट से मेल खाता है और इसे वहाँ भी स्वीकार करना न भूलें।",
+        "placeholders": {
+            "fingerprint": {
+              "content": "$1",
+              "example": "AB-CDE-FG"
+            }
+          }
+    },
+    "lblConfirmAppLinkYesSame": {
+        "message": "हाँ, समान है"
+    },
+    "lblConfirmAppLinkNoDifferent": {
+        "message": "नहीं, अलग है!"
+    },
+    "successMessageAppLink": {
+        "message": "एक्सटेंशन सफलतापूर्वक लिंक पहचानकर्ता $linkId$ के साथ वॉल्ट $vaultId$ से लिंक हो गया।",
+        "placeholders": {
+            "vaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            },
+            "linkId": {
+                "content": "$2",
+                "example": "ABC-DEF"
+            }
+          }
+    },
+    "errorMessageAppLinkDenied": {
+        "message": "ऐप में एक्सटेंशन को लिंक करने की अनुमति अस्वीकार कर दी गई है।"
+    },
+    "errorMessageAppUnknownError": {
+        "message": "किसी अज्ञात समस्या के कारण ऐप से लिंक नहीं किया जा सका। ऐप खोलें और पुनः प्रयास करें।"
+    },
+    "errorMessageAppHostUnreachable": {
+        "message": "ऐप से कनेक्ट करने में असमर्थ। जांचें कि हैंडल, IP या होस्टनेम सही है और आपने ANOTHERpass ऐप से QR कोड स्कैन किया है।"
+    },
+    "errorMessageAppVaultDiffers": {
+        "message": "किसी भिन्न वॉल्ट ID ($remoteVaultId$) से फिर से लिंक नहीं किया जा सकता। वर्तमान: $localVaultId$",
+        "placeholders": {
+            "remoteVaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            },
+            "localVaultId": {
+                "content": "$2",
+                "example": "fh2389fhdd34"
+            }
+          }
+    },
+    "errorMessageAppLinkInProgress": {
+        "message": "लगता है कि एक अन्य लिंकिंग प्रक्रिया पहले से चल रही है। कृपया पहले उसे पूरा करें या बंद करें।"
+    }
+}

@@ -1,0 +1,676 @@
+{
+    "extName": {
+        "message": "Extensão do Navegador ANOTHERpass",
+        "description": "Name of the extension"
+    },
+    "extDescription": {
+        "message": "Use o ANOTHERpass no navegador",
+        "description": "Description of the extension"
+    },
+    "extensionCap": {
+        "message": "Extensão",
+        "description": "Single wording of extension, Capitalised"
+    },
+    "extensionInfo": {
+        "message": "A Extensão ANOTHERpass é licenciada sob a GPLv3. A licença e o código-fonte podem ser encontrados <a href=\"https://github.com/jenspfahl/anotherpass-webext\" target=\"_blank\">aqui</a>.",
+        "description": "Info text"
+    },
+    "extensionHelp1": {
+        "message": "Esta é uma extensão de navegador para acessar um cofre <a href=\"https://anotherpass.jepfa.de\" target=\"_blank\">ANOTHERpass</a> vinculado.",
+        "description": "1. Help chapter"
+    },
+    "extensionHelp2": {
+        "message": "Para usar esta extensão, você precisa do <a href=\"https://anotherpass.jepfa.de/download\" target=\"_blank\">aplicativo Android ANOTHERpass</a> no seu dispositivo móvel. Mais detalhes sobre esta extensão podem ser encontrados <a href=\"https://anotherpass.jepfa.de/extension\" target=\"_blank\">aqui</a>.",
+        "description": "2. Help chapter"
+    },
+    "extensionHelp3": {
+        "message": "Para fazê-la funcionar, você precisa vincular a extensão ao seu aplicativo ANOTHERpass clicando no ícone de vínculo &#128279; exibido acima :-)",
+        "description": "3. Help chapter"
+    },
+    "lblOk": {
+        "message": "OK",
+        "description": "Button label for confirming something"
+    },
+    "lblCancel": {
+        "message": "Cancelar",
+        "description": "Button label for cancelling something"
+    },
+    "lblClose": {
+        "message": "Fechar",
+        "description": "Button label for closing something"
+    },
+    "lblNext": {
+        "message": "Avançar",
+        "description": "Button label for moving to the next step"
+    },
+    "lblImportAndClose": {
+        "message": "Importar e fechar",
+        "description": "Button label for importing a credential and closing something"
+    },
+    "lblDontShowAgain": {
+        "message": "Não mostrar esta mensagem novamente."
+    },
+    "vaultUnlocked": {
+        "message": "Cofre desbloqueado",
+        "description": "Lock status about the local vault"
+    },
+    "vaultLocked": {
+        "message": "Cofre bloqueado",
+        "description": "Lock status about the local vault"
+    },
+    "localVaultLocked": {
+        "message": "cofre local bloqueado",
+        "description": "states that the local vault is explicitly locked"
+    },
+    "messageLocalVaultUnlocked": {
+        "message": "O cofre local foi desbloqueado.",
+        "description": "states that the local vault is explicitly unlocked"
+    },
+    "wordCredentials": {
+        "message": "credenciais",
+        "description": "Plural for credential"
+    },
+    "lblNoLocalCredentials": {
+        "message": "nenhuma credencial armazenada",
+        "description": "Indicates no stored local credentials in the local vault"
+    },
+    "lblPassword": {
+        "message": "Senha",
+        "description": "A label for a password field"
+    },
+    "lblRepeatPassword": {
+        "message": "Repetir senha",
+        "description": "A label for a repeat-password field"
+    },
+    "hintInputPassword": {
+        "message": "Lembre-se de escolher uma senha difícil de adivinhar",
+        "description": "A hint as tooltip on password input fields"
+    },
+    "errorPasswordTooShort": {
+        "message": "Senha muito curta!",
+        "description": "Error shown if a password entered in a password field is too short"
+    },
+    "errorPasswordDiffers": {
+        "message": "A senha repetida é diferente!",
+        "description": "Error shown if a password entered in a password field differs to the repeat-password field"
+    },
+    "titleSuccess": {
+        "message": "Sucesso",
+        "description": "Success-Title of alert dialogs"
+    },
+    "titleWarning": {
+        "message": "Aviso",
+        "description": "Warning-Title of alert dialogs"
+    },
+    "titleError": {
+        "message": "Erro",
+        "description": "Error-Title of alert dialogs"
+    },
+    "titleConfigureLocalVaultPassword": {
+        "message": "Configurar senha do cofre local",
+        "description": "Title of a dialog to configure a local vault password"
+    },
+    "messageConfigureLocalVaultPassword": {
+        "message": "Para mais praticidade, você pode configurar uma senha do cofre local para desbloquear o cofre local sem precisar usar o aplicativo ANOTHERpass. Você ainda poderá usar o aplicativo para desbloquear a qualquer momento.",
+        "description": "Message of a dialog to configure a local vault password"
+    },
+    "successMessageConfigureLocalVaultPassword": {
+        "message": "Senha do cofre local configurada.",
+        "description": "Success-Message of a dialog after configuring a local vault password"
+    },
+    "titleRemoveLocalVaultPassword": {
+        "message": "Remover senha do cofre local",
+        "description": "Title of a dialog to remove the configured local vault password"
+    },
+    "messageRemoveLocalVaultPassword": {
+        "message": "Você está prestes a excluir a senha do cofre local. Isso significa que você só poderá desbloquear o cofre local com o aplicativo ANOTHERpass. Continuar?",
+        "description": "Message of a dialog to remove the configured local vault password"
+    },
+    "successMessageRemoveLocalVaultPassword": {
+        "message": "Senha do cofre local removida.",
+        "description": "Success-Message of a dialog after removing the local vault password"
+    },
+    "titleLockLocalVault": {
+        "message": "Bloquear cofre local",
+        "description": "Title of a dialog to lock the local vault"
+    },
+    "titleUnlockLocalVault": {
+        "message": "Desbloquear cofre local",
+        "description": "Title of a dialog to unlock the local vault with a password or the app"
+    },
+    "messageUnlockLocalVault": {
+        "message": "Digite a senha para desbloquear o cofre local ou use o aplicativo ANOTHERpass.",
+        "description": "Message of a dialog to unlock the local vault with a password or the app"
+    },
+    "successMessageUnlockLocalVault": {
+        "message": "Extensão desvinculada do aplicativo com sucesso! Agora você pode remover o dispositivo vinculado $linkId$ do seu aplicativo.",
+        "description": "Success message of a dialog if unlocking the local vault with a password was successful",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "errorMessageUnlockLocalVault": {
+        "message": "Não foi possível desbloquear o cofre local com a senha informada. Senha incorreta?",
+        "description": "Error message of a dialog if unlocking the local vault with a password has failed"
+    },
+    "messageLocalVaultIsLocked": {
+        "message": "O cofre local está bloqueado; desbloqueie-o primeiro ou busque a credencial no aplicativo.",
+        "description": "More comprehensive message displayed if the local vault is locked"
+    },
+    "lblUseTheApp": {
+        "message": "Usar o aplicativo",
+        "description": "Button label to initiate the app flow to unlock the local vault"
+    },
+    "lblLinkedState": {
+        "message": "Vinculada (como $linkId$)",
+        "description": "Label to indicate a linked extension (with the app) and the link id",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "lblNotLinkedState": {
+        "message": "Não vinculada",
+        "description": "Label to indicate an unlinked extension (with the app)"
+    },
+    "titleLinkTheApp": {
+        "message": "Vincular ao aplicativo ANOTHERpass"
+    },
+    "titleUnlinkFromApp": {
+        "message": "Desvincular do aplicativo"
+    },
+    "messageUnlinkFromApp": {
+        "message": "Tem certeza de que deseja desvincular $linkId$ do aplicativo? Isso também limpará o cofre local com todas as credenciais locais.",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "lblUnlink": {
+        "message": "Desvincular",
+        "description": "Label on a button to unlink the extension"
+    },
+    "linkedVaultId": {
+        "message": "com o ID do cofre do aplicativo",
+        "description": "To what ANOTHERpass vault ID the extension is linked"
+    },
+    "titleLinkDetails": {
+        "message": "Detalhes do vínculo de $linkId$",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "lblLocalVault": {
+        "message": "Cofre local"
+    },
+    "lblSettings": {
+        "message": "Configurações"
+    },
+    "lblHelp": {
+        "message": "Ajuda"
+    },
+    "lblAbout": {
+        "message": "Sobre esta extensão"
+    },
+    "tooltipFetchSingleCredential": {
+        "message": "Buscar uma única credencial do aplicativo"
+    },
+    "tooltipPasteRecentCredential": {
+        "message": "Colar a última credencial usada"
+    },
+    "tooltipCreateNewCredential": {
+        "message": "Criar nova credencial no aplicativo"
+    },
+    "lblFetchMultipleCredentials": {
+        "message": "Buscar múltiplas credenciais"
+    },
+    "tooltipFetchMultipleCredentials": {
+        "message": "Buscar uma seleção de credenciais do aplicativo"
+    },
+    "lblFetchAllCredentials": {
+        "message": "Buscar todas as credenciais"
+    },
+    "tooltipFetchAllCredentials": {
+        "message": "Buscar todas as credenciais do aplicativo, exceto as veladas"
+    },
+    "lblDownloadBackupFile": {
+        "message": "Baixar arquivo de backup do cofre"
+    },
+    "tooltipDownloadBackupFile": {
+        "message": "Baixar o arquivo de backup do cofre criptografado do aplicativo"
+    },
+    "tooltipSynchronizeAll": {
+        "message": "Sincronizar todas as credenciais locais com o aplicativo"
+    },
+    "lblSearchCredentials": {
+        "message": "Pesquisar credenciais"
+    },
+    "tooltipSearchCredentials": {
+        "message": "Pesquisar credenciais no cofre local"
+    },
+    "lblSortOrderDesc": {
+        "message": "Ordenar decrescente"
+    },
+    "lblSortOrderAsc": {
+        "message": "Ordenar crescente"
+    },
+    "tooltipSortOrder": {
+        "message": "Alterar a ordem de classificação das credenciais locais"
+    },
+    "titleDeleteAllLocalCredentials": {
+        "message": "Excluir todas as credenciais locais"
+    },
+    "messageDeleteAllLocalCredentials": {
+        "message": "Tem certeza de que deseja excluir todas as credenciais do cofre local? Isso não excluirá nenhuma credencial do dispositivo vinculado."
+    },
+    "successMessageDeleteAllLocalCredentials": {
+        "message": "Cofre local limpo."
+    },
+    "tooltipDeleteAllLocalCredentials": {
+        "message": "Excluir todas as credenciais locais do cofre local"
+    },
+    "lblCredential": {
+        "message": "Credencial",
+        "description": "A label used to combine with a credential name"
+    },
+    "tooltipCopyPassword": {
+        "message": "Copiar senha para a área de transferência"
+    },
+    "successMessagePasswordCopied": {
+        "message": "Senha copiada para a área de transferência."
+    },
+    "tooltipCopyOTP": {
+        "message": "Copiar senha de uso único para a área de transferência"
+    },
+    "successMessageOTPCopied": {
+        "message": "Senha de uso único copiada para a área de transferência."
+    },
+    "tooltipHotpCounter": {
+        "message": "contador atual: $counter$",
+        "placeholders": {
+            "counter": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "lblImportedAt": {
+        "message": "Importada em"
+    },
+    "lblWebsite": {
+        "message": "Site"
+    },
+    "lblUser": {
+        "message": "Usuário"
+    },
+    "lblOTP": {
+        "message": "Senha de uso único (OTP)"
+    },
+    "lblApplyCredentialToWebsite": {
+        "message": "Aplicar no site"
+    },
+    "tooltipApplyCredentialToWebsite": {
+        "message": "Aplicar esta credencial no site atual"
+    },
+    "lblSyncCredentialWithApp": {
+        "message": "Sincronizar com o aplicativo"
+    },
+    "tooltipSyncCredentialWithApp": {
+        "message": "Sincronizar esta credencial com o aplicativo"
+    },
+    "lblDeleteCredential": {
+        "message": "Excluir"
+    },
+    "tooltipDeleteCredential": {
+        "message": "Excluir esta credencial do cofre local"
+    },
+    "titleDeleteCredential": {
+        "message": "Excluir '$credentialName$'",
+        "placeholders": {
+            "credentialName": {
+                "content": "$1",
+                "example": "Wikipedia"
+            }
+        }
+    },
+    "messageDeleteCredential": {
+        "message": "Tem certeza de que deseja excluir esta credencial do cofre local?"
+    },
+    "lblSettingsColorTheme": {
+        "message": "Tema de cores",
+        "description": "Means dark or light theme"
+    },
+    "lblSettingsColorThemeDark": {
+        "message": "Escuro",
+        "description": "Means dark theme"
+    },
+    "lblSettingsColorThemeLight": {
+        "message": "Claro",
+        "description": "Means light theme"
+    },
+    "lblSettingsColorThemeAuto": {
+        "message": "Automático",
+        "description": "Means automatically light or dark theme, controlled by the OS"
+    },
+    "lblIconPosition": {
+        "message": "Posição do ícone no campo de texto"
+    },
+    "lblIconPositionLeft": {
+        "message": "No lado esquerdo"
+    },
+    "lblIconPositionRight": {
+        "message": "No lado direito"
+    },
+    "lblSettingsAutoLock": {
+        "message": "Minutos de inatividade após os quais o cofre local desbloqueado é bloqueado"
+    },
+    "lblSettingsRenderIcon": {
+        "message": "Exibir um ícone de credencial em cada campo de entrada de nome de usuário e senha. Observação: todos os sites precisam ser recarregados se esta configuração for alterada!"
+    },
+    "lblSettingsIconOpacity": {
+        "message": "Opacidade deste ícone"
+    },
+    "lblSettingsHostWithAppName": {
+        "message": "Nome de host, identificador (handle) ou endereço IP do aplicativo ANOTHERpass"
+    },
+    "lblSettingsHost": {
+        "message": "Nome de host, identificador (handle) ou endereço IP"
+    },
+    "lblSettingsPort": {
+        "message": "Porta do servidor do aplicativo",
+        "description": "hostname and port kind of belongs together"
+    },
+    "lblSettingsPollingTimeout": {
+        "message": "A extensão consulta credenciais com este tempo limite em segundos",
+        "description": "How long shall the extension poll the app host to retrieve data"
+    },
+    "lblSettingsPollingIntervall": {
+        "message": "e consulta a cada X segundos",
+        "description": "In which interval shall the extension poll the app host to retrieve data"
+    },
+    "lblChooseHostAlternative": {
+        "message": "escolher um endereço alternativo",
+        "description": "Means app host or handle or ip alternatives"
+    },
+    "lblSave": {
+        "message": "Salvar"
+    },
+    "lblReset": {
+        "message": "Redefinir"
+    },
+    "lblRelink": {
+        "message": "Revincular o aplicativo"
+    },
+    "lblUpdate": {
+        "message": "Atualizar"
+    },
+    "errorMessageMissingAppServer": {
+        "message": "É necessário informar um identificador (handle), nome de host ou endereço IP."
+    },
+    "errorMessageInvalidAppServer": {
+        "message": "Identificador (handle), nome de host ou endereço IP inválido."
+    },
+    "errorMessageInvalidAppPort": {
+        "message": "É necessário um número de porta numérico, que deve estar entre 1024 e 49151."
+    },
+    "errorMessageInvalidPollingTimeout": {
+        "message": "Tempo limite de consulta inválido; deve ser um número entre 1 e 300."
+    },
+    "errorMessageInvalidPollingInterval": {
+        "message": "Intervalo de consulta inválido; deve ser um número entre 1 e 60."
+    },
+    "errorMessageInvalidLockTimeout": {
+        "message": "Tempo limite de bloqueio inválido; deve ser um número entre 1 e 10080."
+    },
+    "errorMessageInvalidOpacityValue": {
+        "message": "Opacidade do ícone inválida; deve ser um número entre 1 e 100."
+    },
+    "titleManageServers": {
+        "message": "Gerenciar endereços do aplicativo"
+    },
+    "messageManageServers": {
+        "message": "Todos os endereços do aplicativo nesta lista podem ser usados para conectar ao aplicativo ANOTHERpass. Por exemplo, se você usar um laptop em uma rede diferente, o endereço de host do seu celular para conectar pode ser outro."
+    },
+    "tooltipResolvedHandle": {
+        "message": "Este identificador (handle) será traduzido para $ip$",
+        "description": "Explains which IP address is encoded in this handle",
+        "placeholders": {
+            "ip": {
+                "content": "$1",
+                "example": "172.29.0.1"
+            }
+        }
+    },
+    "lblAppHost": {
+        "message": "IP, identificador (handle) ou nome de host",
+        "description": "Indicates the app host as hostname, IP address or handle"
+    },
+    "lblNotes": {
+        "message": "Notas",
+        "description": "Indicates general notes"
+    },
+    "lblNewHostAddress": {
+        "message": "Novo endereço alternativo do aplicativo"
+    },
+    "lblCurrentHostAddress": {
+        "message": "Endereço atual do aplicativo"
+    },
+    "lblAlternativeHostAddress": {
+        "message": "Endereço alternativo do aplicativo"
+    },
+    "errorMessageInvalidAppHost": {
+        "message": "IP, identificador (handle) ou nome de host inválido"
+    },
+    "lblAddressMarkedForDeletion": {
+        "message": "$address$ marcado para exclusão",
+        "description": "Explains that the given app host address is going to be removed once saved.",
+        "placeholders": {
+            "address": {
+                "content": "$1",
+                "example": "172.29.0.1"
+            }
+        }
+    },
+    "lblOpenCredentialChooser": {
+        "message": "Abrir diálogo de seleção"
+    },
+    "lblRequestCredential": {
+        "message": "Solicitar credencial"
+    },
+    "lblCreateCredential": {
+        "message": "Criar nova credencial"
+    },
+    "lblSuggestedCredentialSection": {
+        "message": "Sugeridas"
+    },
+    "lblAllCredentialSection": {
+        "message": "Todas"
+    },
+    "titleRequestApproval": {
+        "message": "Solicitar aprovação pelo aplicativo ANOTHERpass",
+        "description": "Title of any app-interactive dialog"
+    },
+    "lblAppRequestAs": {
+        "message": "Solicitando como"
+    },
+    "lblAppRequestFingerprint": {
+        "message": "Com impressão digital"
+    },
+    "lblAppRequestTo": {
+        "message": "Para o endereço do aplicativo"
+    },
+    "lblAppRequestForWebsite": {
+        "message": "Para o site"
+    },
+    "lblAppRequestRememberSelection": {
+        "message": "Lembrar minha seleção para este site"
+    },
+    "lblAppRequestSaveSelection": {
+        "message": "Salvar minha seleção no cofre local"
+    },
+    "errorMessageExtensionNotLinked": {
+        "message": "A extensão não está vinculada a um aplicativo ANOTHERpass! Vincule-a primeiro."
+    },
+    "errorMessageRequestRejected": {
+        "message": "A solicitação foi rejeitada no aplicativo ou o cofre do aplicativo estava bloqueado."
+    },
+    "errorMessageCommunicationFailure": {
+        "message": "Falha ao se comunicar com o aplicativo. Atualizar o aplicativo pode resolver este problema."
+    },
+    "errorMessageSomethingWentWrong": {
+        "message": "Algo deu errado. Certifique-se de ter a versão mais recente instalada. Se este erro persistir, relate-o."
+    },
+    "errorMessageRequestTimedOut": {
+        "message": "Você não abriu o aplicativo em um tempo hábil, ou o endereço ou a porta do aplicativo está incorreto."
+    },
+    "successMessageCredentialsImported": {
+        "message": "$count$ credenciais importadas.",
+        "description": "Success message of fetching many credentials",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "successMessageCredentialsSynchronised": {
+        "message": "$count$ credenciais sincronizadas.",
+        "description": "Success message of synchronizing many credentials",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "successMessageCredentialSynchronised": {
+        "message": "Credencial '$name$' sincronizada.",
+        "description": "Success message of synchronizing one particular credential",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "Github"
+            }
+        }
+    },
+    "textAppRequestHint": {
+        "message": "Pegue seu dispositivo móvel, abra o aplicativo ANOTHERpass, inicie o servidor e siga as instruções."
+    },
+    "lblAppRequestMessageUnlockLocalVault": {
+        "message": "Solicitação para desbloquear o cofre local"
+    },
+    "lblAppRequestMessageFetchCredentials": {
+        "message": "Solicitação para buscar múltiplas credenciais"
+    },
+    "lblAppRequestMessageFetchAllCredentials": {
+        "message": "Solicitação para buscar TODAS as credenciais"
+    },
+    "lblAppRequestMessageSyncLocalVault": {
+        "message": "Solicitação para sincronizar o cofre local"
+    },
+    "lblAppRequestMessageCreateNewCredential": {
+        "message": "Solicitação para criar uma nova credencial no aplicativo"
+    },
+    "lblAppRequestMessageDownloadVaultFile": {
+        "message": "Solicitação para baixar o arquivo de backup do cofre do aplicativo"
+    },
+    "lblAppRequestMessageFetchAnyCredential": {
+        "message": "Solicitação para buscar uma credencial"
+    },
+    "messageSettingsSaved": {
+        "message": "Configurações atualizadas com sucesso."
+    },
+    "titleAppLinking": {
+        "message": "Vincular ao aplicativo ANOTHERpass"
+    },
+    "titleAppReLinking": {
+        "message": "Revincular ao aplicativo ANOTHERpass"
+    },
+    "messageAppLinking": {
+        "message": "Escaneie este código QR com o aplicativo ANOTHERpass, insira o endereço do aplicativo fornecido e clique em Avançar. O processo de vinculação pode levar alguns minutos."
+    },
+    "messageAppReLinking": {
+        "message": "Abra o aplicativo ANOTHERpass com o ID do cofre $vaultId$, escaneie o código QR abaixo, insira o endereço do aplicativo fornecido e clique em Avançar. O processo de revinculação pode levar alguns minutos.",
+        "placeholders": {
+            "vaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            }
+        }
+    },
+    "errorMessageAlreadyLinked": {
+        "message": "Esta extensão já está vinculada ao aplicativo!"
+    },
+    "titleConfirmAppLink": {
+        "message": "Confirmar vínculo com o aplicativo $linkId$",
+        "placeholders": {
+            "linkId": {
+                "content": "$1",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "messageConfirmAppLink": {
+        "message": "Certifique-se de que a impressão digital $fingerprint$ corresponda à exibida no aplicativo e não se esqueça de aceitá-la lá também.",
+        "placeholders": {
+            "fingerprint": {
+                "content": "$1",
+                "example": "AB-CDE-FG"
+            }
+        }
+    },
+    "lblConfirmAppLinkYesSame": {
+        "message": "Sim, é a mesma"
+    },
+    "lblConfirmAppLinkNoDifferent": {
+        "message": "Não, é diferente!"
+    },
+    "successMessageAppLink": {
+        "message": "A extensão foi vinculada com sucesso ao cofre $vaultId$ com o identificador do vínculo $linkId$.",
+        "placeholders": {
+            "vaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            },
+            "linkId": {
+                "content": "$2",
+                "example": "ABC-DEF"
+            }
+        }
+    },
+    "errorMessageAppLinkDenied": {
+        "message": "A vinculação da extensão foi negada no aplicativo."
+    },
+    "errorMessageAppUnknownError": {
+        "message": "Não foi possível vincular ao aplicativo devido a um problema desconhecido. Abra o aplicativo e tente novamente."
+    },
+    "errorMessageAppHostUnreachable": {
+        "message": "Não foi possível conectar ao aplicativo. Verifique se o identificador (handle), IP ou nome de host está correto e se você escaneou o código QR com o aplicativo ANOTHERpass."
+    },
+    "errorMessageAppVaultDiffers": {
+        "message": "Não é possível revincular a um ID de cofre diferente ($remoteVaultId$). Atual: $localVaultId$",
+        "placeholders": {
+            "remoteVaultId": {
+                "content": "$1",
+                "example": "fh2389fhdd34"
+            },
+            "localVaultId": {
+                "content": "$2",
+                "example": "fh2389fhdd34"
+            }
+        }
+    },
+    "errorMessageAppLinkInProgress": {
+        "message": "Parece que há outro processo de vinculação em andamento. Conclua ou feche esse processo primeiro."
+    }
+}

@@ -93,12 +93,21 @@ async function bsAlert(title, message, closeLabel, dontShowKey) {
 
 
 
-async function bsConfirm(title, message, okLabel, cancelLabel) {
+async function bsConfirm(title, message, okLabel, cancelLabel, okLeft = false) {
   const modalElem = document.createElement('div');
   const lblOk = okLabel || chrome.i18n.getMessage("lblOk");
   const lblCancel = cancelLabel || chrome.i18n.getMessage("lblCancel");
   modalElem.id = "modal-confirm";
   modalElem.className = "modal";
+  const footerButtons = okLeft
+    ? `
+      <button id="modal-btn-ok" type="button" class="btn btn-primary rounded-0 me-auto">${lblOk}</button>
+      <button id="modal-btn-cancel" type="button" class="btn btn-secondary rounded-0">${lblCancel}</button>
+    `
+    : `
+      <button id="modal-btn-cancel" type="button" class="btn btn-secondary rounded-0">${lblCancel}</button>
+      <button id="modal-btn-ok" type="button" class="btn btn-primary rounded-0">${lblOk}</button>
+    `;
   modalElem.innerHTML = `
     <div class="modal-dialog modal-dialog-centered _modal-dialog-scrollable">
       <div class="modal-content">
@@ -110,8 +119,7 @@ async function bsConfirm(title, message, okLabel, cancelLabel) {
           ${message}
       </div>    
       <div class="modal-footer">             
-      <button id="modal-btn-cancel" type="button" class="btn btn-secondary rounded-0">${lblCancel}</button>
-      <button id="modal-btn-ok" type="button" class="btn btn-primary rounded-0">${lblOk}</button>
+      ${footerButtons}
       </div>
     </div>
   </div>

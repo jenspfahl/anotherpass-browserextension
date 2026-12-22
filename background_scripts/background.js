@@ -465,6 +465,7 @@ function fetchCredential(message, sendResponse) {
     user: message.user,
     uid: message.uid === null ? undefined : message.uid,
     uids: message.uids,
+    ...(message.supportsEncryptedDownload ? { supportsEncryptedDownload: true } : {}),
   };
 
   getLocalValue("polling_interval").then((value) => {
@@ -575,10 +576,10 @@ async function linkToApp(sendResponse) {
 
 function openPasswordRequestDialog(command, tabId, website, credentialUid, user) {
   var width = 640;
-  var height = 570;
+  var height = 620;
   if (website) {
     width = 660;
-    height = 680;
+    height = 730;
   }
 
   const requestData = JSON.stringify({ 
@@ -606,7 +607,7 @@ function openLinkWithQrCodeDialog(relink) {
     type: "panel",
     url: "popup/app_link.html?data=" + encodeURIComponent(JSON.stringify({relink: relink})),
     width: 800,
-    height: 810,
+    height: 910,
   };
   
   chrome.windows.create(createData);
