@@ -612,5 +612,29 @@
     },
     "errorMessageAppLinkInProgress": {
         "message": "Un autre processus d'association semble déjà en cours. Veuillez d'abord le terminer ou le fermer."
+    },
+    "lblImportCredentialsFile": {
+        "message": "Importer un fichier de sauvegarde, CSV ou KeePass"
+    },
+    "tooltipImportCredentialsFile": {
+        "message": "Envoyer une sauvegarde (.json), un fichier CSV ou KeePass (.kdbx) et démarrer l'importation dans l'application"
+    },
+    "lblAppRequestImportFile": {
+        "message": "Sélectionner un fichier de sauvegarde (.json), CSV ou KeePass (.kdbx)"
+    },
+    "lblSendToApp": {
+        "message": "Envoyer à l'application"
+    },
+    "lblAppRequestMessageImportCredentialsFile": {
+        "message": "Sélectionnez un fichier de sauvegarde (.json), CSV ou KeePass (.kdbx) à importer dans l'application"
+    },
+    "lblAppRequestMessageWaitingImportApproval": {
+        "message": "Demande d'envoi du fichier d'importation à l'application"
+    },
+    "errorMessageUnsupportedImportFile": {
+        "message": "Veuillez sélectionner un fichier .json, .csv ou .kdbx non vide (max 50 Mo)."
+    },
+    "successMessageImportFileSent": {
+        "message": "Le fichier a été envoyé à l'application. Veuillez poursuivre l'importation dans l'application."
     }
 }

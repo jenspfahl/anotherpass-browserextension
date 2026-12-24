@@ -147,10 +147,10 @@
         "description": "Success message of a dialog if unlocking the local vault with a password was successful",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "errorMessageUnlockLocalVault": {
         "message": "दिए गए पासवर्ड से स्थानीय वॉल्ट अनलॉक नहीं किया जा सका। क्या पासवर्ड गलत है?",
@@ -169,10 +169,10 @@
         "description": "Label to indicate a linked extension (with the app) and the link id",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "lblNotLinkedState": {
         "message": "लिंक नहीं है",
@@ -188,10 +188,10 @@
         "message": "क्या आप वाकई $linkId$ को ऐप से अनलिंक करना चाहते हैं? इससे स्थानीय वॉल्ट और उसके सभी स्थानीय क्रेडेंशियल्स भी मिट जाएंगे।",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "lblUnlink": {
         "message": "अनलिंक करें",
@@ -205,10 +205,10 @@
         "message": "$linkId$ के लिंक विवरण",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "lblLocalVault": {
         "message": "स्थानीय वॉल्ट"
@@ -299,10 +299,10 @@
         "message": "वर्तमान काउंटर: $counter$",
         "placeholders": {
             "counter": {
-              "content": "$1",
-              "example": "3"
+                "content": "$1",
+                "example": "3"
             }
-          }
+        }
     },
     "lblImportedAt": {
         "message": "इम्पोर्ट का समय"
@@ -338,10 +338,10 @@
         "message": "'$credentialName$' हटाएं",
         "placeholders": {
             "credentialName": {
-              "content": "$1",
-              "example": "Wikipedia"
+                "content": "$1",
+                "example": "Wikipedia"
             }
-          }
+        }
     },
     "messageDeleteCredential": {
         "message": "क्या आप वाकई इस क्रेडेंशियल को स्थानीय वॉल्ट से हटाना चाहते हैं?"
@@ -446,10 +446,10 @@
         "description": "Explains which IP address is encoded in this handle",
         "placeholders": {
             "ip": {
-              "content": "$1",
-              "example": "172.29.0.1"
+                "content": "$1",
+                "example": "172.29.0.1"
             }
-          }
+        }
     },
     "lblAppHost": {
         "message": "IP, हैंडल या होस्टनेम",
@@ -476,10 +476,10 @@
         "description": "Explains that the given app host address is going to be removed once saved.",
         "placeholders": {
             "address": {
-              "content": "$1",
-              "example": "172.29.0.1"
+                "content": "$1",
+                "example": "172.29.0.1"
             }
-          }
+        }
     },
     "lblOpenCredentialChooser": {
         "message": "चयनकर्ता संवाद खोलें"
@@ -538,30 +538,30 @@
         "description": "Success message of fetching many credentials",
         "placeholders": {
             "count": {
-              "content": "$1",
-              "example": "3"
+                "content": "$1",
+                "example": "3"
             }
-          }
+        }
     },
     "successMessageCredentialsSynchronised": {
         "message": "$count$ क्रेडेंशियल्स सिंक किए गए।",
         "description": "Success message of synchronizing many credentials",
         "placeholders": {
             "count": {
-              "content": "$1",
-              "example": "3"
+                "content": "$1",
+                "example": "3"
             }
-          }
+        }
     },
     "successMessageCredentialSynchronised": {
         "message": "क्रेडेंशियल '$name$' सिंक किया गया।",
         "description": "Success message of synchronizing one particular credential",
         "placeholders": {
             "name": {
-              "content": "$1",
-              "example": "Github"
+                "content": "$1",
+                "example": "Github"
             }
-          }
+        }
     },
     "textAppRequestHint": {
         "message": "अपना मोबाइल डिवाइस लें, ANOTHERpass ऐप खोलें, सर्वर शुरू करें और निर्देशों का पालन करें।"
@@ -603,10 +603,10 @@
         "message": "वॉल्ट ID $vaultId$ के साथ ANOTHERpass ऐप खोलें, नीचे दिया गया QR कोड स्कैन करें, दिया गया ऐप पता दर्ज करें और 'आगे' पर क्लिक करें। पुनः लिंकिंग प्रक्रिया में कुछ मिनट लग सकते हैं।",
         "placeholders": {
             "vaultId": {
-              "content": "$1",
-              "example": "fh2389fhdd34"
+                "content": "$1",
+                "example": "fh2389fhdd34"
             }
-          }
+        }
     },
     "errorMessageAlreadyLinked": {
         "message": "यह एक्सटेंशन पहले से ही ऐप से लिंक है!"
@@ -615,19 +615,19 @@
         "message": "ऐप लिंक $linkId$ की पुष्टि करें",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "messageConfirmAppLink": {
         "message": "सुनिश्चित करें कि फ़िंगरप्रिंट $fingerprint$ ऐप में दिखाए गए फ़िंगरप्रिंट से मेल खाता है और इसे वहाँ भी स्वीकार करना न भूलें।",
         "placeholders": {
             "fingerprint": {
-              "content": "$1",
-              "example": "AB-CDE-FG"
+                "content": "$1",
+                "example": "AB-CDE-FG"
             }
-          }
+        }
     },
     "lblConfirmAppLinkYesSame": {
         "message": "हाँ, समान है"
@@ -646,7 +646,7 @@
                 "content": "$2",
                 "example": "ABC-DEF"
             }
-          }
+        }
     },
     "errorMessageAppLinkDenied": {
         "message": "ऐप में एक्सटेंशन को लिंक करने की अनुमति अस्वीकार कर दी गई है।"
@@ -668,9 +668,33 @@
                 "content": "$2",
                 "example": "fh2389fhdd34"
             }
-          }
+        }
     },
     "errorMessageAppLinkInProgress": {
         "message": "लगता है कि एक अन्य लिंकिंग प्रक्रिया पहले से चल रही है। कृपया पहले उसे पूरा करें या बंद करें।"
+    },
+    "lblImportCredentialsFile": {
+        "message": "बैकअप, CSV या KeePass फ़ाइल आयात करें"
+    },
+    "tooltipImportCredentialsFile": {
+        "message": "वॉल्ट बैकअप (.json), CSV या KeePass (.kdbx) फ़ाइल अपलोड करें और ऐप में आयात शुरू करें"
+    },
+    "lblAppRequestImportFile": {
+        "message": "बैकअप (.json), CSV या KeePass (.kdbx) फ़ाइल चुनें"
+    },
+    "lblSendToApp": {
+        "message": "ऐप पर भेजें"
+    },
+    "lblAppRequestMessageImportCredentialsFile": {
+        "message": "ऐप में आयात करने के लिए बैकअप (.json), CSV या KeePass (.kdbx) फ़ाइल चुनें"
+    },
+    "lblAppRequestMessageWaitingImportApproval": {
+        "message": "ऐप पर आयात फ़ाइल भेजने का अनुरोध"
+    },
+    "errorMessageUnsupportedImportFile": {
+        "message": "कृपया एक गैर-खाली .json, .csv या .kdbx फ़ाइल चुनें (अधिकतम 50 MB)।"
+    },
+    "successMessageImportFileSent": {
+        "message": "फ़ाइल ऐप पर भेज दी गई है। कृपया ऐप में आयात जारी रखें।"
     }
 }

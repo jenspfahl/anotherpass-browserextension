@@ -147,10 +147,10 @@
         "description": "Success message of a dialog if unlocking the local vault with a password was successful",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "errorMessageUnlockLocalVault": {
         "message": "No se puede desbloquear la bóveda local con la contraseña proporcionada. ¿Contraseña incorrecta?",
@@ -169,10 +169,10 @@
         "description": "Label to indicate a linked extension (with the app) and the link id",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "lblNotLinkedState": {
         "message": "No vinculada",
@@ -188,10 +188,10 @@
         "message": "¿Seguro que quieres desvincular $linkId$ de la app? Esto también borrará la bóveda local con todas las credenciales locales.",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "lblUnlink": {
         "message": "Desvincular",
@@ -205,10 +205,10 @@
         "message": "Detalles del vínculo $linkId$",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "lblLocalVault": {
         "message": "Bóveda local"
@@ -299,10 +299,10 @@
         "message": "contador actual: $counter$",
         "placeholders": {
             "counter": {
-              "content": "$1",
-              "example": "3"
+                "content": "$1",
+                "example": "3"
             }
-          }
+        }
     },
     "lblImportedAt": {
         "message": "Importada el"
@@ -338,10 +338,10 @@
         "message": "Eliminar '$credentialName$'",
         "placeholders": {
             "credentialName": {
-              "content": "$1",
-              "example": "Wikipedia"
+                "content": "$1",
+                "example": "Wikipedia"
             }
-          }
+        }
     },
     "messageDeleteCredential": {
         "message": "¿Seguro que quieres eliminar esta credencial de la bóveda local?"
@@ -446,10 +446,10 @@
         "description": "Explains which IP address is encoded in this handle",
         "placeholders": {
             "ip": {
-              "content": "$1",
-              "example": "172.29.0.1"
+                "content": "$1",
+                "example": "172.29.0.1"
             }
-          }
+        }
     },
     "lblAppHost": {
         "message": "IP, identificador (handle) o nombre de host",
@@ -476,10 +476,10 @@
         "description": "Explains that the given app host address is going to be removed once saved.",
         "placeholders": {
             "address": {
-              "content": "$1",
-              "example": "172.29.0.1"
+                "content": "$1",
+                "example": "172.29.0.1"
             }
-          }
+        }
     },
     "lblOpenCredentialChooser": {
         "message": "Abrir selector"
@@ -538,30 +538,30 @@
         "description": "Success message of fetching many credentials",
         "placeholders": {
             "count": {
-              "content": "$1",
-              "example": "3"
+                "content": "$1",
+                "example": "3"
             }
-          }
+        }
     },
     "successMessageCredentialsSynchronised": {
         "message": "$count$ credenciales sincronizadas.",
         "description": "Success message of synchronizing many credentials",
         "placeholders": {
             "count": {
-              "content": "$1",
-              "example": "3"
+                "content": "$1",
+                "example": "3"
             }
-          }
+        }
     },
     "successMessageCredentialSynchronised": {
         "message": "Credencial '$name$' sincronizada.",
         "description": "Success message of synchronizing one particular credential",
         "placeholders": {
             "name": {
-              "content": "$1",
-              "example": "Github"
+                "content": "$1",
+                "example": "Github"
             }
-          }
+        }
     },
     "textAppRequestHint": {
         "message": "Toma tu dispositivo móvil, abre la app ANOTHERpass, inicia el servidor y sigue las instrucciones."
@@ -603,10 +603,10 @@
         "message": "Abre la app ANOTHERpass con el ID de bóveda $vaultId$, escanea el siguiente código QR, introduce la dirección de la app proporcionada y haz clic en Siguiente. El proceso de revinculación puede tardar unos minutos.",
         "placeholders": {
             "vaultId": {
-              "content": "$1",
-              "example": "fh2389fhdd34"
+                "content": "$1",
+                "example": "fh2389fhdd34"
             }
-          }
+        }
     },
     "errorMessageAlreadyLinked": {
         "message": "¡Esta extensión ya está vinculada con la app!"
@@ -615,19 +615,19 @@
         "message": "Confirmar vínculo de la app $linkId$",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "messageConfirmAppLink": {
         "message": "Asegúrate de que la huella digital $fingerprint$ coincida con la que se muestra en la app y no olvides aceptarla allí también.",
         "placeholders": {
             "fingerprint": {
-              "content": "$1",
-              "example": "AB-CDE-FG"
+                "content": "$1",
+                "example": "AB-CDE-FG"
             }
-          }
+        }
     },
     "lblConfirmAppLinkYesSame": {
         "message": "Sí, coincide"
@@ -646,7 +646,7 @@
                 "content": "$2",
                 "example": "ABC-DEF"
             }
-          }
+        }
     },
     "errorMessageAppLinkDenied": {
         "message": "La vinculación de la extensión ha sido denegada en la app."
@@ -668,9 +668,33 @@
                 "content": "$2",
                 "example": "fh2389fhdd34"
             }
-          }
+        }
     },
     "errorMessageAppLinkInProgress": {
         "message": "Parece que hay otro proceso de vinculación en curso. Por favor, termina o cierra ese primero."
+    },
+    "lblImportCredentialsFile": {
+        "message": "Importar archivo de respaldo, CSV o KeePass"
+    },
+    "tooltipImportCredentialsFile": {
+        "message": "Subir una copia de seguridad (.json), archivo CSV o KeePass (.kdbx) e iniciar la importación en la aplicación"
+    },
+    "lblAppRequestImportFile": {
+        "message": "Seleccionar archivo de respaldo (.json), CSV o KeePass (.kdbx)"
+    },
+    "lblSendToApp": {
+        "message": "Enviar a la aplicación"
+    },
+    "lblAppRequestMessageImportCredentialsFile": {
+        "message": "Selecciona un archivo de respaldo (.json), CSV o KeePass (.kdbx) para importar en la aplicación"
+    },
+    "lblAppRequestMessageWaitingImportApproval": {
+        "message": "Solicitud para enviar el archivo de importación a la aplicación"
+    },
+    "errorMessageUnsupportedImportFile": {
+        "message": "Selecciona un archivo .json, .csv o .kdbx no vacío (máx. 50 MB)."
+    },
+    "successMessageImportFileSent": {
+        "message": "El archivo se ha enviado a la aplicación. Continúa la importación en la aplicación."
     }
 }

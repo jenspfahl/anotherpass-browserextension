@@ -147,10 +147,10 @@
         "description": "Success message of a dialog if unlocking the local vault with a password was successful",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "errorMessageUnlockLocalVault": {
         "message": "Kan de lokale kluis niet ontgrendelen met het opgegeven wachtwoord. Verkeerd wachtwoord?",
@@ -169,10 +169,10 @@
         "description": "Label to indicate a linked extension (with the app) and the link id",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "lblNotLinkedState": {
         "message": "Niet gekoppeld",
@@ -188,10 +188,10 @@
         "message": "Weet je zeker dat je $linkId$ wilt ontkoppelen van de app? Hiermee wordt ook de lokale kluis met alle lokale inloggegevens gewist.",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "lblUnlink": {
         "message": "Ontkoppelen",
@@ -205,10 +205,10 @@
         "message": "Koppelingsgegevens van $linkId$",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "lblLocalVault": {
         "message": "Lokale kluis"
@@ -299,10 +299,10 @@
         "message": "huidige teller: $counter$",
         "placeholders": {
             "counter": {
-              "content": "$1",
-              "example": "3"
+                "content": "$1",
+                "example": "3"
             }
-          }
+        }
     },
     "lblImportedAt": {
         "message": "Geïmporteerd op"
@@ -338,10 +338,10 @@
         "message": "'$credentialName$' verwijderen",
         "placeholders": {
             "credentialName": {
-              "content": "$1",
-              "example": "Wikipedia"
+                "content": "$1",
+                "example": "Wikipedia"
             }
-          }
+        }
     },
     "messageDeleteCredential": {
         "message": "Weet je zeker dat je deze inloggegevens uit de lokale kluis wilt verwijderen?"
@@ -446,10 +446,10 @@
         "description": "Explains which IP address is encoded in this handle",
         "placeholders": {
             "ip": {
-              "content": "$1",
-              "example": "172.29.0.1"
+                "content": "$1",
+                "example": "172.29.0.1"
             }
-          }
+        }
     },
     "lblAppHost": {
         "message": "IP, handle of hostnaam",
@@ -476,10 +476,10 @@
         "description": "Explains that the given app host address is going to be removed once saved.",
         "placeholders": {
             "address": {
-              "content": "$1",
-              "example": "172.29.0.1"
+                "content": "$1",
+                "example": "172.29.0.1"
             }
-          }
+        }
     },
     "lblOpenCredentialChooser": {
         "message": "Keuzevenster openen"
@@ -538,30 +538,30 @@
         "description": "Success message of fetching many credentials",
         "placeholders": {
             "count": {
-              "content": "$1",
-              "example": "3"
+                "content": "$1",
+                "example": "3"
             }
-          }
+        }
     },
     "successMessageCredentialsSynchronised": {
         "message": "$count$ inloggegevens gesynchroniseerd.",
         "description": "Success message of synchronizing many credentials",
         "placeholders": {
             "count": {
-              "content": "$1",
-              "example": "3"
+                "content": "$1",
+                "example": "3"
             }
-          }
+        }
     },
     "successMessageCredentialSynchronised": {
         "message": "Inloggegevens '$name$' gesynchroniseerd.",
         "description": "Success message of synchronizing one particular credential",
         "placeholders": {
             "name": {
-              "content": "$1",
-              "example": "Github"
+                "content": "$1",
+                "example": "Github"
             }
-          }
+        }
     },
     "textAppRequestHint": {
         "message": "Pak je mobiele apparaat, open de ANOTHERpass-app, start de server en volg de instructies."
@@ -603,10 +603,10 @@
         "message": "Open de ANOTHERpass-app met kluis-ID $vaultId$, scan de onderstaande QR-code, voer het opgegeven app-adres in en klik op Volgende. Het proces om opnieuw te koppelen kan enkele minuten duren.",
         "placeholders": {
             "vaultId": {
-              "content": "$1",
-              "example": "fh2389fhdd34"
+                "content": "$1",
+                "example": "fh2389fhdd34"
             }
-          }
+        }
     },
     "errorMessageAlreadyLinked": {
         "message": "Deze extensie is al gekoppeld aan de app!"
@@ -615,19 +615,19 @@
         "message": "App-koppeling $linkId$ bevestigen",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "messageConfirmAppLink": {
         "message": "Controleer of de vingerafdruk $fingerprint$ overeenkomt met die in de app en vergeet niet deze daar ook te accepteren.",
         "placeholders": {
             "fingerprint": {
-              "content": "$1",
-              "example": "AB-CDE-FG"
+                "content": "$1",
+                "example": "AB-CDE-FG"
             }
-          }
+        }
     },
     "lblConfirmAppLinkYesSame": {
         "message": "Ja, komt overeen"
@@ -646,7 +646,7 @@
                 "content": "$2",
                 "example": "ABC-DEF"
             }
-          }
+        }
     },
     "errorMessageAppLinkDenied": {
         "message": "Het koppelen van de extensie is geweigerd in de app."
@@ -668,9 +668,33 @@
                 "content": "$2",
                 "example": "fh2389fhdd34"
             }
-          }
+        }
     },
     "errorMessageAppLinkInProgress": {
         "message": "Er lijkt al een ander koppelingsproces bezig te zijn. Rond dat proces eerst af of sluit het."
+    },
+    "lblImportCredentialsFile": {
+        "message": "Back-up-, CSV- of KeePass-bestand importeren"
+    },
+    "tooltipImportCredentialsFile": {
+        "message": "Upload een kluisback-up (.json), CSV- of KeePass-bestand (.kdbx) en start de import in de app"
+    },
+    "lblAppRequestImportFile": {
+        "message": "Selecteer back-up- (.json), CSV- of KeePass-bestand (.kdbx)"
+    },
+    "lblSendToApp": {
+        "message": "Naar app sturen"
+    },
+    "lblAppRequestMessageImportCredentialsFile": {
+        "message": "Selecteer een back-up- (.json), CSV- of KeePass-bestand (.kdbx) om te importeren in de app"
+    },
+    "lblAppRequestMessageWaitingImportApproval": {
+        "message": "Verzoek om het importbestand naar de app te sturen"
+    },
+    "errorMessageUnsupportedImportFile": {
+        "message": "Selecteer een niet-leeg .json-, .csv- of .kdbx-bestand (max. 50 MB)."
+    },
+    "successMessageImportFileSent": {
+        "message": "Het bestand is naar de app gestuurd. Ga verder met importeren in de app."
     }
 }

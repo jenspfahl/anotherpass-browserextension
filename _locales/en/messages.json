@@ -1,182 +1,182 @@
 {
     "extName": {
         "message": "ANOTHERpass Browser Extension",
-        "description" : "Name of the extension"
+        "description": "Name of the extension"
     },
     "extDescription": {
         "message": "Use ANOTHERpass in the browser",
-        "description" : "Description of the extension"
+        "description": "Description of the extension"
     },
     "extensionCap": {
         "message": "Extension",
-        "description" : "Single wording of extension, Capitalised"
+        "description": "Single wording of extension, Capitalised"
     },
     "extensionInfo": {
         "message": "ANOTHERpass Extension is licensed under GPLv3. License and source code can be found <a href=\"https://github.com/jenspfahl/anotherpass-webext\" target=\"_blank\">here</a>.",
-        "description" : "Info text"
+        "description": "Info text"
     },
     "extensionHelp1": {
         "message": "This is a browser extension to access a linked <a href=\"https://anotherpass.jepfa.de\" target=\"_blank\">ANOTHERpass</a> vault.",
-        "description" : "1. Help chapter"
+        "description": "1. Help chapter"
     },
     "extensionHelp2": {
         "message": "To use this extension you need the <a href=\"https://anotherpass.jepfa.de/download\" target=\"_blank\">ANOTHERpass Android app</a> on your mobile device. More details about this extension can be found <a href=\"https://anotherpass.jepfa.de/extension\" target=\"_blank\">here</a>.",
-        "description" : "2. Help chapter"
+        "description": "2. Help chapter"
     },
     "extensionHelp3": {
         "message": "To get it working, you have to link the extension with your ANOTHERpass app by clicking on the link icon &#128279; displayed above :-)",
-        "description" : "3. Help chapter"
+        "description": "3. Help chapter"
     },
     "lblOk": {
         "message": "Ok",
-        "description" : "Button label for confirming something"
+        "description": "Button label for confirming something"
     },
     "lblCancel": {
         "message": "Cancel",
-        "description" : "Button label for cancelling something"
+        "description": "Button label for cancelling something"
     },
     "lblClose": {
         "message": "Close",
-        "description" : "Button label for closing something"
+        "description": "Button label for closing something"
     },
     "lblNext": {
         "message": "Next",
-        "description" : "Button label for moving to the next step"
+        "description": "Button label for moving to the next step"
     },
     "lblImportAndClose": {
         "message": "Import and Close",
-        "description" : "Button label for importing a credential and closing something"
+        "description": "Button label for importing a credential and closing something"
     },
     "lblDontShowAgain": {
         "message": "Don't show this message again."
     },
     "vaultUnlocked": {
         "message": "Vault unlocked",
-        "description" : "Lock status about the local vault"
+        "description": "Lock status about the local vault"
     },
     "vaultLocked": {
         "message": "Vault locked",
-        "description" : "Lock status about the local vault"
+        "description": "Lock status about the local vault"
     },
     "localVaultLocked": {
         "message": "local vault locked",
-        "description" : "states that the local vault is explicitly locked"
+        "description": "states that the local vault is explicitly locked"
     },
     "messageLocalVaultUnlocked": {
         "message": "Local vault has been unlocked.",
-        "description" : "states that the local vault is explicitly unlocked"
+        "description": "states that the local vault is explicitly unlocked"
     },
     "wordCredentials": {
         "message": "credentials",
-        "description" : "Plural for credential"
+        "description": "Plural for credential"
     },
     "lblNoLocalCredentials": {
         "message": "no stored credentials",
-        "description" : "Indicates no stored local credentials in the local vault"
+        "description": "Indicates no stored local credentials in the local vault"
     },
     "lblPassword": {
         "message": "Password",
-        "description" : "A label for a password field"
+        "description": "A label for a password field"
     },
     "lblRepeatPassword": {
         "message": "Repeat password",
-        "description" : "A label for a repeat-password field"
+        "description": "A label for a repeat-password field"
     },
     "hintInputPassword": {
         "message": "Remember to select a hard to guess password",
-        "description" : "A hint as tooltip on password input fields"
+        "description": "A hint as tooltip on password input fields"
     },
     "errorPasswordTooShort": {
         "message": "Password too short!",
-        "description" : "Error shown if a password entered in a password field is too short"
+        "description": "Error shown if a password entered in a password field is too short"
     },
     "errorPasswordDiffers": {
         "message": "Repeated password differs!",
-        "description" : "Error shown if a password entered in a password field differs to the repeat-password field"
+        "description": "Error shown if a password entered in a password field differs to the repeat-password field"
     },
     "titleSuccess": {
         "message": "Success",
-        "description" : "Success-Title of alert dialogs"
+        "description": "Success-Title of alert dialogs"
     },
     "titleWarning": {
         "message": "Warning",
-        "description" : "Warning-Title of alert dialogs"
+        "description": "Warning-Title of alert dialogs"
     },
     "titleError": {
         "message": "Error",
-        "description" : "Error-Title of alert dialogs"
+        "description": "Error-Title of alert dialogs"
     },
     "titleConfigureLocalVaultPassword": {
         "message": "Configure local vault password",
-        "description" : "Title of a dialog to configure a local vault password"
+        "description": "Title of a dialog to configure a local vault password"
     },
     "messageConfigureLocalVaultPassword": {
         "message": "For more convenience you can configure a local vault password to unlock the local vault without the need to use the ANOTHERpass app. You may still use the app to unlock at any time.",
-        "description" : "Message of a dialog to configure a local vault password"
+        "description": "Message of a dialog to configure a local vault password"
     },
     "successMessageConfigureLocalVaultPassword": {
         "message": "Local vault password configured.",
-        "description" : "Success-Message of a dialog after configuring a local vault password"
+        "description": "Success-Message of a dialog after configuring a local vault password"
     },
     "titleRemoveLocalVaultPassword": {
         "message": "Remove local vault password",
-        "description" : "Title of a dialog to remove the configured local vault password"
+        "description": "Title of a dialog to remove the configured local vault password"
     },
     "messageRemoveLocalVaultPassword": {
         "message": "You are about to delete the local vault password. That means you will only be able to unlock the local vault with the ANOTHERpass app. Continue?",
-        "description" : "Message of a dialog to remove the configured local vault password"
+        "description": "Message of a dialog to remove the configured local vault password"
     },
     "successMessageRemoveLocalVaultPassword": {
         "message": "Local vault password removed.",
-        "description" : "Success-Message of a dialog after removing the local vault password"
+        "description": "Success-Message of a dialog after removing the local vault password"
     },
     "titleLockLocalVault": {
         "message": "Lock local vault",
-        "description" : "Title of a dialog to lock the local vault"
+        "description": "Title of a dialog to lock the local vault"
     },
     "titleUnlockLocalVault": {
         "message": "Unlock local vault",
-        "description" : "Title of a dialog to unlock the local vault with a password or the app"
+        "description": "Title of a dialog to unlock the local vault with a password or the app"
     },
     "messageUnlockLocalVault": {
         "message": "Enter the password to unlock the local vault or use the ANOTHERpass app.",
-        "description" : "Message of a dialog to unlock the local vault with a password or the app"
+        "description": "Message of a dialog to unlock the local vault with a password or the app"
     },
     "successMessageUnlockLocalVault": {
         "message": "Extension successfully unlinked from the app! You can now remove the linked device $linkId$ from your app.",
-        "description" : "Success message of a dialog if unlocking the local vault with a password was successful",
+        "description": "Success message of a dialog if unlocking the local vault with a password was successful",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "errorMessageUnlockLocalVault": {
         "message": "Cannot unlock the local vault with provided password. Wrong password?",
-        "description" : "Error message of a dialog if unlocking the local vault with a password has failed"
+        "description": "Error message of a dialog if unlocking the local vault with a password has failed"
     },
     "messageLocalVaultIsLocked": {
         "message": "Local vault is locked, unlock first or fetch credential from the app.",
-        "description" : "More comprehensive message displayed if the local vault is locked"
+        "description": "More comprehensive message displayed if the local vault is locked"
     },
     "lblUseTheApp": {
         "message": "Use the app",
-        "description" : "Button label to initiate the app flow to unlock the local vault"
+        "description": "Button label to initiate the app flow to unlock the local vault"
     },
     "lblLinkedState": {
         "message": "Linked (as $linkId$)",
-        "description" : "Label to indicate a linked extension (with the app) and the link id",
+        "description": "Label to indicate a linked extension (with the app) and the link id",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "lblNotLinkedState": {
         "message": "Not linked",
-        "description" : "Label to indicate an unlinked extension (with the app)"
+        "description": "Label to indicate an unlinked extension (with the app)"
     },
     "titleLinkTheApp": {
         "message": "Link with ANOTHERpass app"
@@ -188,27 +188,27 @@
         "message": "Are you sure you want to unlink $linkId$ from the app? This will also wipe the local vault with all local credentials.",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "lblUnlink": {
         "message": "Unlink",
-        "description" : "Label on a button to unlink the extension"
+        "description": "Label on a button to unlink the extension"
     },
     "linkedVaultId": {
         "message": "with app vault ID",
-        "description" : "To what ANOTHERpass vault ID the extension is linked"
+        "description": "To what ANOTHERpass vault ID the extension is linked"
     },
     "titleLinkDetails": {
         "message": "Link details of $linkId$",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "lblLocalVault": {
         "message": "Local vault"
@@ -299,10 +299,10 @@
         "message": "current counter: $counter$",
         "placeholders": {
             "counter": {
-              "content": "$1",
-              "example": "3"
+                "content": "$1",
+                "example": "3"
             }
-          }
+        }
     },
     "lblImportedAt": {
         "message": "Imported at"
@@ -338,10 +338,10 @@
         "message": "Delete '$credentialName$'",
         "placeholders": {
             "credentialName": {
-              "content": "$1",
-              "example": "Wikipedia"
+                "content": "$1",
+                "example": "Wikipedia"
             }
-          }
+        }
     },
     "messageDeleteCredential": {
         "message": "Are you sure you want to delete this credential from the local vault?"
@@ -443,13 +443,13 @@
     },
     "tooltipResolvedHandle": {
         "message": "This handle will be translated to $ip$",
-        "description" : "Explains which IP address is encoded in this handle",
+        "description": "Explains which IP address is encoded in this handle",
         "placeholders": {
             "ip": {
-              "content": "$1",
-              "example": "172.29.0.1"
+                "content": "$1",
+                "example": "172.29.0.1"
             }
-          }
+        }
     },
     "lblAppHost": {
         "message": "IP, handle or hostname",
@@ -473,13 +473,13 @@
     },
     "lblAddressMarkedForDeletion": {
         "message": "$address$ marked for deletion",
-        "description" : "Explains that the given app host address is going to be removed once saved.",
+        "description": "Explains that the given app host address is going to be removed once saved.",
         "placeholders": {
             "address": {
-              "content": "$1",
-              "example": "172.29.0.1"
+                "content": "$1",
+                "example": "172.29.0.1"
             }
-          }
+        }
     },
     "lblOpenCredentialChooser": {
         "message": "Open chooser dialog"
@@ -496,7 +496,7 @@
     "lblAllCredentialSection": {
         "message": "All"
     },
-    "titleRequestApproval" : {
+    "titleRequestApproval": {
         "message": "Request approval via the ANOTHERpass app",
         "description": "Title of any app-interactive dialog"
     },
@@ -535,33 +535,33 @@
     },
     "successMessageCredentialsImported": {
         "message": "$count$ credentials imported.",
-        "description" : "Success message of fetching many credentials",
+        "description": "Success message of fetching many credentials",
         "placeholders": {
             "count": {
-              "content": "$1",
-              "example": "3"
+                "content": "$1",
+                "example": "3"
             }
-          }
+        }
     },
     "successMessageCredentialsSynchronised": {
         "message": "$count$ credentials synchronized.",
-        "description" : "Success message of synchronizing many credentials",
+        "description": "Success message of synchronizing many credentials",
         "placeholders": {
             "count": {
-              "content": "$1",
-              "example": "3"
+                "content": "$1",
+                "example": "3"
             }
-          }
+        }
     },
     "successMessageCredentialSynchronised": {
         "message": "Credential '$name$' synchronized.",
-        "description" : "Success message of synchronizing one particular credential",
+        "description": "Success message of synchronizing one particular credential",
         "placeholders": {
             "name": {
-              "content": "$1",
-              "example": "Github"
+                "content": "$1",
+                "example": "Github"
             }
-          }
+        }
     },
     "textAppRequestHint": {
         "message": "Take your mobile device, open the ANOTHERpass app, start the server and follow the instructions."
@@ -603,10 +603,10 @@
         "message": "Open the ANOTHERpass app with vault ID $vaultId$, scan the QR code below, enter the provided app address and click Next. The relinking process may take a few minutes.",
         "placeholders": {
             "vaultId": {
-              "content": "$1",
-              "example": "fh2389fhdd34"
+                "content": "$1",
+                "example": "fh2389fhdd34"
             }
-          }
+        }
     },
     "errorMessageAlreadyLinked": {
         "message": "This extension is already linked with the app!"
@@ -615,19 +615,19 @@
         "message": "Confirm app link $linkId$",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "messageConfirmAppLink": {
         "message": "Ensure that the fingerprint $fingerprint$ matches the one shown in the app and don't forget to accept it there too.",
         "placeholders": {
             "fingerprint": {
-              "content": "$1",
-              "example": "AB-CDE-FG"
+                "content": "$1",
+                "example": "AB-CDE-FG"
             }
-          }
+        }
     },
     "lblConfirmAppLinkYesSame": {
         "message": "Yes, same"
@@ -646,7 +646,7 @@
                 "content": "$2",
                 "example": "ABC-DEF"
             }
-          }
+        }
     },
     "errorMessageAppLinkDenied": {
         "message": "Linking the extension has been denied in the app."
@@ -668,10 +668,33 @@
                 "content": "$2",
                 "example": "fh2389fhdd34"
             }
-          }
+        }
     },
     "errorMessageAppLinkInProgress": {
         "message": "It seems there is another linking process in progress. Please finish or close that one first."
+    },
+    "lblImportCredentialsFile": {
+        "message": "Import backup, CSV or KeePass file"
+    },
+    "tooltipImportCredentialsFile": {
+        "message": "Upload a vault backup (.json), CSV, or KeePass (.kdbx) file and start the import in the app"
+    },
+    "lblAppRequestImportFile": {
+        "message": "Select backup (.json), CSV or KeePass (.kdbx) file"
+    },
+    "lblSendToApp": {
+        "message": "Send to app"
+    },
+    "lblAppRequestMessageImportCredentialsFile": {
+        "message": "Select a backup (.json), CSV or KeePass (.kdbx) file to import in the app"
+    },
+    "lblAppRequestMessageWaitingImportApproval": {
+        "message": "Request to send the import file to the app"
+    },
+    "errorMessageUnsupportedImportFile": {
+        "message": "Please select a non-empty .json, .csv or .kdbx file (max 50 MB)."
+    },
+    "successMessageImportFileSent": {
+        "message": "The file has been sent to the app. Please continue the import in the app."
     }
-    
 }

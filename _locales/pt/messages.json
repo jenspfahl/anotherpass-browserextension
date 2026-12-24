@@ -672,5 +672,29 @@
     },
     "errorMessageAppLinkInProgress": {
         "message": "Parece que há outro processo de vinculação em andamento. Conclua ou feche esse processo primeiro."
+    },
+    "lblImportCredentialsFile": {
+        "message": "Importar arquivo de backup, CSV ou KeePass"
+    },
+    "tooltipImportCredentialsFile": {
+        "message": "Enviar um backup (.json), arquivo CSV ou KeePass (.kdbx) e iniciar a importação no aplicativo"
+    },
+    "lblAppRequestImportFile": {
+        "message": "Selecionar arquivo de backup (.json), CSV ou KeePass (.kdbx)"
+    },
+    "lblSendToApp": {
+        "message": "Enviar para o aplicativo"
+    },
+    "lblAppRequestMessageImportCredentialsFile": {
+        "message": "Selecione um arquivo de backup (.json), CSV ou KeePass (.kdbx) para importar no aplicativo"
+    },
+    "lblAppRequestMessageWaitingImportApproval": {
+        "message": "Solicitação para enviar o arquivo de importação ao aplicativo"
+    },
+    "errorMessageUnsupportedImportFile": {
+        "message": "Selecione um arquivo .json, .csv ou .kdbx não vazio (máx. 50 MB)."
+    },
+    "successMessageImportFileSent": {
+        "message": "O arquivo foi enviado ao aplicativo. Continue a importação no aplicativo."
     }
 }

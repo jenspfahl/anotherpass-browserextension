@@ -446,7 +446,12 @@ function formatOtp(otpString) {
 }
 
 function bytesToBase64(bytes) {
-  const binString = String.fromCodePoint(...bytes);
+  const byteArray = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  let binString = "";
+  const chunkSize = 0x8000;
+  for (let i = 0; i < byteArray.length; i += chunkSize) {
+    binString += String.fromCharCode(...byteArray.subarray(i, i + chunkSize));
+  }
   return btoa(binString);
 }
 

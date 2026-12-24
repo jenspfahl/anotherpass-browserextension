@@ -9,6 +9,8 @@ document.getElementById("fetch_multiple_credentials").innerHTML = chrome.i18n.ge
 document.getElementById("fetch_multiple_credentials").title = chrome.i18n.getMessage("tooltipFetchMultipleCredentials");
 document.getElementById("fetch_all_credentials").innerHTML = chrome.i18n.getMessage("lblFetchAllCredentials");
 document.getElementById("fetch_all_credentials").title = chrome.i18n.getMessage("tooltipFetchAllCredentials");
+document.getElementById("import_credentials_file").innerHTML = chrome.i18n.getMessage("lblImportCredentialsFile");
+document.getElementById("import_credentials_file").title = chrome.i18n.getMessage("tooltipImportCredentialsFile");
 document.getElementById("download_vault_backup").innerHTML = chrome.i18n.getMessage("lblDownloadBackupFile");
 document.getElementById("download_vault_backup").title = chrome.i18n.getMessage("tooltipDownloadBackupFile");
 document.getElementById("sync_credentials").title = chrome.i18n.getMessage("tooltipSynchronizeAll");
@@ -286,6 +288,11 @@ getLocalValue("linked").then(async (linked) => {
     else if (e.target.id === "fetch_all_credentials") {
       chrome.runtime.sendMessage({
         action: "start_all_passwords_request_flow"
+      });
+    }
+    else if (e.target.id === "import_credentials_file") {
+      chrome.runtime.sendMessage({
+        action: "start_import_credentials_file_flow"
       });
     }
     else if (e.target.id === "download_vault_backup") {

@@ -175,6 +175,12 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
       return false;  
     }
 
+    case "start_import_credentials_file_flow": {
+      openPasswordRequestDialog("import_credentials_file");
+
+      return false;
+    }
+
     case "start_sync_password_request_flow": {
       openPasswordRequestDialog("fetch_credential_for_uid", undefined, undefined, message.uid);
 
@@ -465,6 +471,8 @@ function fetchCredential(message, sendResponse) {
     user: message.user,
     uid: message.uid === null ? undefined : message.uid,
     uids: message.uids,
+    ...(message.filename ? { filename: message.filename } : {}),
+    ...(typeof message.fileSize === "number" ? { fileSize: message.fileSize } : {}),
     ...(message.supportsEncryptedDownload ? { supportsEncryptedDownload: true } : {}),
   };
 
@@ -580,6 +588,9 @@ function openPasswordRequestDialog(command, tabId, website, credentialUid, user)
   if (website) {
     width = 660;
     height = 730;
+  } else if (command === "import_credentials_file") {
+    width = 660;
+    height = 700;
   }
 
   const requestData = JSON.stringify({ 

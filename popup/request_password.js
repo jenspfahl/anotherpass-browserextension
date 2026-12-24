@@ -1,13 +1,15 @@
 document.getElementById("update_server").innerHTML = chrome.i18n.getMessage("lblUpdate");
 document.getElementById("close").innerHTML = chrome.i18n.getMessage("lblCancel");
 document.getElementById("host").placeholder = chrome.i18n.getMessage("lblAppHost");
+document.getElementById("send_import_file").innerHTML = chrome.i18n.getMessage("lblSendToApp");
 
-
+const MAX_IMPORT_FILE_BYTES = 50 * 1024 * 1024;
 
 const requestData = JSON.parse(new URLSearchParams(location.search).get('data'));
 const targetTabId = requestData.tabId;
 
 let _credential, _requestIdentifier, _stopPolling, _lastResponseMsg = "", _otpAuth;
+let _selectedImportFile = null, _pollingStarted = false;
 
 document.addEventListener("click", async (e) => {
 
@@ -203,11 +205,18 @@ getLocalValue("linked").then(async (linked) => {
     else if (requestData.command === "download_vault_backup") {
       requestText = "lblAppRequestMessageDownloadVaultFile";
     }
+    else if (requestData.command === "import_credentials_file") {
+      requestText = "lblAppRequestMessageImportCredentialsFile";
+    }
     else {
       requestText = "lblAppRequestMessageFetchAnyCredential";
     }
 
-    document.getElementById("instruction").innerHTML = "<strong>" + chrome.i18n.getMessage(requestText) + " .. </strong><p><small>" + chrome.i18n.getMessage("textAppRequestHint") + "</small>";
+    if (requestData.command === "import_credentials_file") {
+      document.getElementById("instruction").innerHTML = "<strong>" + chrome.i18n.getMessage(requestText) + "</strong>";
+    } else {
+      document.getElementById("instruction").innerHTML = "<strong>" + chrome.i18n.getMessage(requestText) + " .. </strong><p><small>" + chrome.i18n.getMessage("textAppRequestHint") + "</small>";
+    }
 
     console.debug("requestData", requestData);
     const targetUrl = requestData.website;
@@ -237,7 +246,6 @@ getLocalValue("linked").then(async (linked) => {
         const sessionKeyAsArray = await aesKeyToArray(sessionKey);
         const sessionKeyBase64 = bytesToBase64(sessionKeyAsArray);
         //console.debug("Request Session Key = " + sessionKeyBase64);
-        _requestIdentifier = sessionKeyBase64;
         
         const baseKey = await getKey("base_key");
         const baseKeyAsArray = await aesKeyToArray(baseKey);
@@ -289,7 +297,56 @@ getLocalValue("linked").then(async (linked) => {
           console.debug("Sync for uids:", targetUids);
         }
 
-        poll(async function (progress) {
+        if (requestData.command === "import_credentials_file") {
+          const importFileSection = document.getElementById("importFileSection");
+          const waitingSection = document.getElementById("waiting_section");
+          const importFileInput = document.getElementById("import_file_input");
+          const sendImportFileBtn = document.getElementById("send_import_file");
+
+          importFileSection.classList.remove("d-none");
+          waitingSection.classList.add("d-none");
+
+          importFileInput.addEventListener("change", () => {
+            const file = importFileInput.files && importFileInput.files[0];
+            if (!file) {
+              _selectedImportFile = null;
+              sendImportFileBtn.disabled = true;
+              return;
+            }
+            const lowerName = (file.name || "").toLowerCase();
+            if ((!lowerName.endsWith(".csv") && !lowerName.endsWith(".kdbx") && !lowerName.endsWith(".json")) || file.size <= 0 || file.size > MAX_IMPORT_FILE_BYTES) {
+              _selectedImportFile = null;
+              importFileInput.value = "";
+              sendImportFileBtn.disabled = true;
+              bsAlert(
+                chrome.i18n.getMessage("titleError"),
+                chrome.i18n.getMessage("errorMessageUnsupportedImportFile")
+              );
+              return;
+            }
+            _selectedImportFile = file;
+            sendImportFileBtn.disabled = false;
+          });
+
+          sendImportFileBtn.addEventListener("click", () => {
+            if (!_selectedImportFile || _pollingStarted) {
+              return;
+            }
+            _pollingStarted = true;
+            importFileInput.disabled = true;
+            sendImportFileBtn.disabled = true;
+            document.getElementById("instruction").innerHTML =
+              "<strong>" + chrome.i18n.getMessage("lblAppRequestMessageWaitingImportApproval") + " .. </strong><p><small>" + chrome.i18n.getMessage("textAppRequestHint") + "</small>";
+            waitingSection.classList.remove("d-none");
+            startPolling();
+          });
+        } else {
+          startPolling();
+        }
+
+        function startPolling() {
+          _requestIdentifier = sessionKeyBase64;
+          poll(async function (progress) {
 
           if (_stopPolling) {
             _stopPolling = false;
@@ -317,6 +374,9 @@ getLocalValue("linked").then(async (linked) => {
               user: user,
               uid: targetUid,
               uids: targetUids,
+              ...(requestData.command === "import_credentials_file" && _selectedImportFile
+                ? { filename: _selectedImportFile.name, fileSize: _selectedImportFile.size }
+                : {}),
               ...(requestData.command === "download_vault_backup" ? { supportsEncryptedDownload: true } : {}),
             };
           }
@@ -496,6 +556,23 @@ getLocalValue("linked").then(async (linked) => {
               window.close();
               
             }
+            else if (requestData.command === "import_credentials_file") {
+              try {
+                await uploadEncryptedImportFile(response.uploadKey, response.uploadSecret, _selectedImportFile);
+                await bsAlert(
+                  chrome.i18n.getMessage("titleSuccess"),
+                  chrome.i18n.getMessage("successMessageImportFileSent")
+                );
+              } catch (uploadError) {
+                const errorMessage = uploadError && uploadError.message ? uploadError.message : String(uploadError);
+                console.error("Failed to upload import file:", uploadError);
+                await bsAlert(
+                  chrome.i18n.getMessage("titleError"),
+                  chrome.i18n.getMessage("errorMessageCommunicationFailure") + "<br><code>Error: " + escapeHtml(errorMessage) + "</code>"
+                );
+              }
+              window.close();
+            }
           }
         }).catch(function (e) {
           console.error(e);
@@ -511,6 +588,41 @@ getLocalValue("linked").then(async (linked) => {
             window.close();
           });
         });
+        }
+
+        async function uploadEncryptedImportFile(uploadKey, uploadSecretBase64, file) {
+          if (!uploadKey || !uploadSecretBase64 || !file) {
+            throw new Error("Missing upload parameters");
+          }
+          const buffer = await file.arrayBuffer();
+          const dataBase64 = bytesToBase64(new Uint8Array(buffer));
+          const payloadJson = JSON.stringify({
+            filename: file.name,
+            dataBase64: dataBase64,
+          });
+          const uploadAesKey = await arrayToAesKey(base64ToBytes(uploadSecretBase64));
+          const encryptedPayload = await encryptMessage(uploadAesKey, payloadJson);
+          const url = "http://" + await getAddress() + "/" + uploadKey;
+
+          const uploadResponse = await fetch(url, {
+            method: "POST",
+            headers: {
+              "Content-Type": "text/plain",
+            },
+            body: encryptedPayload,
+            signal: AbortSignal.timeout(30000),
+          });
+          if (!uploadResponse.ok) {
+            let errMsg = "HTTP " + uploadResponse.status;
+            try {
+              const errBody = await uploadResponse.json();
+              if (errBody && errBody.error) {
+                errMsg += " - " + errBody.error;
+              }
+            } catch (_) {}
+            throw new Error(errMsg);
+          }
+        }
 
 
         async function downloadEncryptedVaultBackup(url, filename, downloadSecretBase64) {

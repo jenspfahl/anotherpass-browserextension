@@ -203,3 +203,7 @@
 .translatedAppRequestSaveSelection::before {
   content: "__MSG_lblAppRequestSaveSelection__";
 }
+
+.translatedAppRequestImportFile::before {
+  content: "__MSG_lblAppRequestImportFile__";
+}

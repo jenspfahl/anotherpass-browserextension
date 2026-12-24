@@ -672,5 +672,29 @@
     },
     "errorMessageAppLinkInProgress": {
         "message": "Похоже, уже выполняется другой процесс привязки. Сначала завершите или закройте его."
+    },
+    "lblImportCredentialsFile": {
+        "message": "Импортировать файл резервной копии, CSV или KeePass"
+    },
+    "tooltipImportCredentialsFile": {
+        "message": "Загрузить резервную копию (.json), файл CSV или KeePass (.kdbx) и начать импорт в приложении"
+    },
+    "lblAppRequestImportFile": {
+        "message": "Выбрать файл резервной копии (.json), CSV или KeePass (.kdbx)"
+    },
+    "lblSendToApp": {
+        "message": "Отправить в приложение"
+    },
+    "lblAppRequestMessageImportCredentialsFile": {
+        "message": "Выберите файл резервной копии (.json), CSV или KeePass (.kdbx) для импорта в приложении"
+    },
+    "lblAppRequestMessageWaitingImportApproval": {
+        "message": "Запрос на отправку файла импорта в приложение"
+    },
+    "errorMessageUnsupportedImportFile": {
+        "message": "Выберите непустой файл .json, .csv или .kdbx (макс. 50 МБ)."
+    },
+    "successMessageImportFileSent": {
+        "message": "Файл отправлен в приложение. Продолжите импорт в приложении."
     }
 }

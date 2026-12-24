@@ -672,5 +672,29 @@
     },
     "errorMessageAppLinkInProgress": {
         "message": "似乎已有另一个链接过程正在进行中。请先完成或关闭该过程。"
+    },
+    "lblImportCredentialsFile": {
+        "message": "导入备份、CSV 或 KeePass 文件"
+    },
+    "tooltipImportCredentialsFile": {
+        "message": "上传保险库备份 (.json)、CSV 或 KeePass (.kdbx) 文件并在应用中开始导入"
+    },
+    "lblAppRequestImportFile": {
+        "message": "选择备份 (.json)、CSV 或 KeePass (.kdbx) 文件"
+    },
+    "lblSendToApp": {
+        "message": "发送到应用"
+    },
+    "lblAppRequestMessageImportCredentialsFile": {
+        "message": "选择要在应用中导入的备份 (.json)、CSV 或 KeePass (.kdbx) 文件"
+    },
+    "lblAppRequestMessageWaitingImportApproval": {
+        "message": "请求将导入文件发送到应用"
+    },
+    "errorMessageUnsupportedImportFile": {
+        "message": "请选择非空的 .json、.csv 或 .kdbx 文件（最大 50 MB）。"
+    },
+    "successMessageImportFileSent": {
+        "message": "文件已发送到应用。请在应用中继续导入。"
     }
 }

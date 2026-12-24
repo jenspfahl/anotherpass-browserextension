@@ -1,182 +1,182 @@
 {
     "extName": {
         "message": "ANOTHERpass Browsererweiterung",
-        "description" : "Name of the extension"
+        "description": "Name of the extension"
     },
     "extDescription": {
         "message": "Verwende ANOTHERpass im Browser",
-        "description" : "Description of the extension"
+        "description": "Description of the extension"
     },
     "extensionCap": {
         "message": "Erweiterung",
-        "description" : "Single wording of extension, Capitalised"
+        "description": "Single wording of extension, Capitalised"
     },
     "extensionInfo": {
         "message": "Die ANOTHERpass Erweiterung ist unter GPLv3 lizensiert. Lizenz und Quellcode kann <a href=\"https://github.com/jenspfahl/anotherpass-webext\" target=\"_blank\">hier</a> eingesehen werden.",
-        "description" : "Info text"
+        "description": "Info text"
     },
     "extensionHelp1": {
         "message": "Mit dieser Browsererweiterung kann auf einen verknüpften <a href=\"https://anotherpass.jepfa.de\" target=\"_blank\">ANOTHERpass</a>-Tresor zugegriffen werden.",
-        "description" : "1. Help chapter"
+        "description": "1. Help chapter"
     },
     "extensionHelp2": {
         "message": "Um die Erweiterung benutzen zu können, benötigst du die <a href=\"https://anotherpass.jepfa.de/download\" target=\"_blank\">ANOTHERpass Android-App</a> auf deinem Mobilgerät. Mehr Informationen über die Erweiterung findest du <a href=\"https://anotherpass.jepfa.de/extension\" target=\"_blank\">hier</a>.",
-        "description" : "2. Help chapter"
+        "description": "2. Help chapter"
     },
     "extensionHelp3": {
         "message": "Als Erstes musst du die Erweiterug mit der ANOTHERpass App verknüpfen. Klicke dafür auf das Verbinden-Symbol &#128279; oben :-)",
-        "description" : "3. Help chapter"
+        "description": "3. Help chapter"
     },
     "lblOk": {
         "message": "Ok",
-        "description" : "Button label for confirming something"
+        "description": "Button label for confirming something"
     },
     "lblCancel": {
         "message": "Abbrechen",
-        "description" : "Button label for canelling something"
+        "description": "Button label for canelling something"
     },
     "lblClose": {
         "message": "Schließen",
-        "description" : "Button label for closing something"
+        "description": "Button label for closing something"
     },
     "lblNext": {
         "message": "Weiter",
-        "description" : "Button label for moving to the next step"
+        "description": "Button label for moving to the next step"
     },
     "lblImportAndClose": {
         "message": "Importiern und Schließen",
-        "description" : "Button label for importing a credential and closing something"
+        "description": "Button label for importing a credential and closing something"
     },
     "lblDontShowAgain": {
         "message": "Diese Meldung nicht mehr anzeigen."
     },
     "vaultUnlocked": {
         "message": "Tresor entsperrt",
-        "description" : "Lock status about the local vault"
+        "description": "Lock status about the local vault"
     },
     "vaultLocked": {
         "message": "Tresor gesperrt",
-        "description" : "Lock status about the local vault"
+        "description": "Lock status about the local vault"
     },
     "localVaultLocked": {
         "message": "lokaler Tresor gesperrt",
-        "description" : "states that the local vault is explicitly locked"
+        "description": "states that the local vault is explicitly locked"
     },
     "messageLocalVaultUnlocked": {
         "message": "Lokaler Tresor wurde entsperrt.",
-        "description" : "states that the local vault is explicitly unlocked"
+        "description": "states that the local vault is explicitly unlocked"
     },
     "wordCredentials": {
         "message": "Zugangsdaten",
-        "description" : "Plural for credential"
+        "description": "Plural for credential"
     },
     "lblNoLocalCredentials": {
         "message": "keine gespeicherten Zugangsdaten",
-        "description" : "Indicates no stored local credentials in the local vault"
+        "description": "Indicates no stored local credentials in the local vault"
     },
     "lblPassword": {
         "message": "Passwort",
-        "description" : "A label for a password input field"
+        "description": "A label for a password input field"
     },
     "lblRepeatPassword": {
         "message": "Passwort wiederholen",
-        "description" : "A label for a repeat-password input field"
+        "description": "A label for a repeat-password input field"
     },
     "hintInputPassword": {
         "message": "Verwende ein schwer zu erratenes Passwort",
-        "description" : "A hint as tooltip on password input fields"
+        "description": "A hint as tooltip on password input fields"
     },
     "errorPasswordTooShort": {
         "message": "Passwort zu kurz!",
-        "description" : "Error shown if a password entered in a password field is too short"
+        "description": "Error shown if a password entered in a password field is too short"
     },
     "errorPasswordDiffers": {
         "message": "Passwortwiederholung ist unterschiedlich!",
-        "description" : "Error shown if a password entered in a password field differs to the repeat-password field"
+        "description": "Error shown if a password entered in a password field differs to the repeat-password field"
     },
     "titleSuccess": {
         "message": "Erfolg",
-        "description" : "Success-Title of alert dialogs"
+        "description": "Success-Title of alert dialogs"
     },
     "titleWarning": {
         "message": "Warnung",
-        "description" : "Warning-Title of alert dialogs"
+        "description": "Warning-Title of alert dialogs"
     },
     "titleError": {
         "message": "Fehler",
-        "description" : "Error-Title of alert dialogs"
+        "description": "Error-Title of alert dialogs"
     },
     "titleConfigureLocalVaultPassword": {
         "message": "Setze ein Passwort für den lokalen Tresor",
-        "description" : "Title of a dialog to configure a local vault password"
+        "description": "Title of a dialog to configure a local vault password"
     },
     "messageConfigureLocalVaultPassword": {
         "message": "Für mehr Komfort kann ein Passwort für den lokalen Tresor erstellt werden, um den lokalen Tresor zu entsperren, ohne die ANOTHERpass-App verwenden zu müssen. Du kannst weiterhin die App jederzeit zum Entsperren verwenden.",
-        "description" : "Message of a dialog to configure a local vault password"
+        "description": "Message of a dialog to configure a local vault password"
     },
     "successMessageConfigureLocalVaultPassword": {
         "message": "Passwort für lokalen Tresor erstellt.",
-        "description" : "Success-Message of a dialog after configuring a local vault password"
+        "description": "Success-Message of a dialog after configuring a local vault password"
     },
     "titleRemoveLocalVaultPassword": {
         "message": "Entferne Passwort für den lokalen Tresor",
-        "description" : "Title of a dialog to remove the configured local vault password"
+        "description": "Title of a dialog to remove the configured local vault password"
     },
     "messageRemoveLocalVaultPassword": {
         "message": "Möchtest du wirklich das Passwort für den lokalen Tresor entfernen? Das bedeutet, dass du den lokalen Tresor nur mit der ANOTHERpass-App entsperren kannst.",
-        "description" : "Message of a dialog to remove the configured local vault password"
+        "description": "Message of a dialog to remove the configured local vault password"
     },
     "successMessageRemoveLocalVaultPassword": {
         "message": "Passwort für lokalen Tresor entfernt.",
-        "description" : "Success-Message of a dialog after removing the local vault password"
+        "description": "Success-Message of a dialog after removing the local vault password"
     },
     "titleLockLocalVault": {
         "message": "Lokalen Tresor sperren",
-        "description" : "Title of a dialog to lock the local vault"
+        "description": "Title of a dialog to lock the local vault"
     },
     "titleUnlockLocalVault": {
         "message": "Lokalen Tresor entsperren",
-        "description" : "Title of a dialog to unlock the local vault with a password or the app"
+        "description": "Title of a dialog to unlock the local vault with a password or the app"
     },
     "successMessageUnlockLocalVault": {
         "message": "Erweiterung erfolgreich von der App getrennt! Nun kannst du das verknüpfte Gerät $linkId$ von der App entfernen.",
-        "description" : "Success message of a dialog if unlocking the local vault with a password was successful",
+        "description": "Success message of a dialog if unlocking the local vault with a password was successful",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "messageUnlockLocalVault": {
         "message": "Gib das Passwort ein, um den lokalen Tresor zu entsperren oder verwende die ANOTHERpass App.",
-        "description" : "Message of a dialog to unlock the local vault with a password or the app"
+        "description": "Message of a dialog to unlock the local vault with a password or the app"
     },
     "errorMessageUnlockLocalVault": {
         "message": "Lokaler Tresor konnte nicht mit dem angegebenen Passwort entsperrt werden. Falsches Passwort?",
-        "description" : "Error message of a dialog if unlocking the local vault with a password has failed"
+        "description": "Error message of a dialog if unlocking the local vault with a password has failed"
     },
     "messageLocalVaultIsLocked": {
         "message": "Lokaler Tresor muss erst entsperrt oder Zugangsdaten von der App abgefragt werden.",
-        "description" : "More comprehensive message displayed if the local vault is locked"
+        "description": "More comprehensive message displayed if the local vault is locked"
     },
     "lblUseTheApp": {
         "message": "Verwende die App",
-        "description" : "Button label to initiate the app flow to unlock the local vault"
+        "description": "Button label to initiate the app flow to unlock the local vault"
     },
     "lblLinkedState": {
         "message": "Verknüpft (als $linkId$)",
-        "description" : "Label to indicate a linked extension (with the app) and the link id",
+        "description": "Label to indicate a linked extension (with the app) and the link id",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "lblNotLinkedState": {
         "message": "Nicht verknüpft",
-        "description" : "Label to indicate an unlinked extension (with the app)"
+        "description": "Label to indicate an unlinked extension (with the app)"
     },
     "titleLinkTheApp": {
         "message": "Mit der ANOTHERpass-App verknüpfen"
@@ -188,27 +188,27 @@
         "message": "Soll wirklich die Verknüpfung zur App mit der Link-ID $linkId$ getrennt werden? Es wird auch der lokale Tresor komplett gelöscht werden.",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "lblUnlink": {
         "message": "Trennen",
-        "description" : "Label on a buton to unlink the extension"
+        "description": "Label on a buton to unlink the extension"
     },
     "linkedVaultId": {
         "message": "mit App-Tresor ID",
-        "description" : "To what ANOTHERpass vault id the extension is linked to"
+        "description": "To what ANOTHERpass vault id the extension is linked to"
     },
     "titleLinkDetails": {
         "message": "Verknüpfungsdetails für $linkId$",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "lblLocalVault": {
         "message": "Lokaler Tresor"
@@ -299,10 +299,10 @@
         "message": "Aktueller Zähler: $counter$",
         "placeholders": {
             "counter": {
-              "content": "$1",
-              "example": "3"
+                "content": "$1",
+                "example": "3"
             }
-          }
+        }
     },
     "lblImportedAt": {
         "message": "Importiert am"
@@ -338,10 +338,10 @@
         "message": "Lösche '$credentialName$'",
         "placeholders": {
             "credentialName": {
-              "content": "$1",
-              "example": "Wikipedia"
+                "content": "$1",
+                "example": "Wikipedia"
             }
-          }
+        }
     },
     "messageDeleteCredential": {
         "message": "Sollen diese Zugangsdaten wirklich vom lokalen Tresor entfernt werden?"
@@ -440,18 +440,16 @@
     },
     "messageManageServers": {
         "message": "Alle App-Hostadressen in dieser Liste können zum Herstellen einer Verbindung mit der ANOTHERpass-App verwendet werden. Wenn du z.B. deinen Laptop in verschiedenen Netzwerken verwendest (zu Hause vs. auf Arbeit), kann die App-Hostadresse (z.B. die IP) unterschiedlich sein."
-    }
-    ,
+    },
     "tooltipResolvedHandle": {
         "message": "Dieses Handle entspricht der IP $ip$",
-        "description" : "Explains which IP address is encoded in this handle",
+        "description": "Explains which IP address is encoded in this handle",
         "placeholders": {
             "ip": {
-              "content": "$1",
-              "example": "172.29.0.1"
+                "content": "$1",
+                "example": "172.29.0.1"
             }
-          }
-
+        }
     },
     "lblAppHost": {
         "message": "IP, Handle oder Hostname",
@@ -475,18 +473,17 @@
     },
     "lblAddressMarkedForDeletion": {
         "message": "$address$ zum Löschen vorgesehen",
-        "description" : "Explains that the given app host address is going to be removed once saved.",
+        "description": "Explains that the given app host address is going to be removed once saved.",
         "placeholders": {
             "address": {
-              "content": "$1",
-              "example": "172.29.0.1"
+                "content": "$1",
+                "example": "172.29.0.1"
             }
-          }
+        }
     },
     "lblOpenCredentialChooser": {
         "message": "Öffne Auswahldialog"
-    }
-    ,
+    },
     "lblRequestCredential": {
         "message": "Zugangsdaten abfragen"
     },
@@ -499,7 +496,7 @@
     "lblAllCredentialSection": {
         "message": "Alle"
     },
-    "titleRequestApproval" : {
+    "titleRequestApproval": {
         "message": "Genehmigung über die ANOTHERpass-App",
         "description": "Title of any app-interative dialog"
     },
@@ -538,33 +535,33 @@
     },
     "successMessageCredentialsImported": {
         "message": "$count$ Zugangsdaten importiert.",
-        "description" : "Success message of fetching many credentials",
+        "description": "Success message of fetching many credentials",
         "placeholders": {
             "count": {
-              "content": "$1",
-              "example": "3"
+                "content": "$1",
+                "example": "3"
             }
-          }
+        }
     },
     "successMessageCredentialsSynchronised": {
         "message": "$count$ Zugangsdaten synchronisiert.",
-        "description" : "Success message of synchronising many credentials",
+        "description": "Success message of synchronising many credentials",
         "placeholders": {
             "count": {
-              "content": "$1",
-              "example": "3"
+                "content": "$1",
+                "example": "3"
             }
-          }
+        }
     },
     "successMessageCredentialSynchronised": {
         "message": "Zugangsdaten '$name$' synchronisiert.",
-        "description" : "Success message of synchronising one particular credential",
+        "description": "Success message of synchronising one particular credential",
         "placeholders": {
             "name": {
-              "content": "$1",
-              "example": "Github"
+                "content": "$1",
+                "example": "Github"
             }
-          }
+        }
     },
     "textAppRequestHint": {
         "message": "Nimm dein Mobilgerät, öffne die ANOTHERpass-App, starte den Server und folge den Anweisungen."
@@ -606,12 +603,11 @@
         "message": "Öffne die ANOTHERpass-App mit der Tresor-ID $vaultId$, scanne den QR-Code unten, gebe die bereitgestellte App-Adresse ein und klicke auf Weiter. Der Vorgang kann einige Minuten dauern.",
         "placeholders": {
             "vaultId": {
-              "content": "$1",
-              "example": "fh2389fhdd34"
+                "content": "$1",
+                "example": "fh2389fhdd34"
             }
-          }
-    }
-    ,
+        }
+    },
     "errorMessageAlreadyLinked": {
         "message": "Die Erweiterung ist bereits mit der App verknüpft!"
     },
@@ -619,19 +615,19 @@
         "message": "Bestätige App-Verknüpfung $linkId$",
         "placeholders": {
             "linkId": {
-              "content": "$1",
-              "example": "ABC-DEF"
+                "content": "$1",
+                "example": "ABC-DEF"
             }
-          }
+        }
     },
     "messageConfirmAppLink": {
         "message": "Achte darauf, dass der Fingerabdruck $fingerprint$ mit dem in der App übereinstimmt und vergiß nicht, auch dort die Verknüpfung zu akzeptieren.",
         "placeholders": {
             "fingerprint": {
-              "content": "$1",
-              "example": "AB-CDE-FG"
+                "content": "$1",
+                "example": "AB-CDE-FG"
             }
-          }
+        }
     },
     "lblConfirmAppLinkYesSame": {
         "message": "Ja, stimmt überein"
@@ -650,7 +646,7 @@
                 "content": "$2",
                 "example": "ABC-DEF"
             }
-          }
+        }
     },
     "errorMessageAppLinkDenied": {
         "message": "Die Verknüpfung der Erweiterung wurde in der App verweigert."
@@ -672,10 +668,33 @@
                 "content": "$2",
                 "example": "fh2389fhdd34"
             }
-          }
+        }
     },
     "errorMessageAppLinkInProgress": {
         "message": "Es scheint, als ob eine andere Verknüpfung gerade etabliert wird. Bitte schließe eine von beiden."
+    },
+    "lblImportCredentialsFile": {
+        "message": "Backup-, CSV- oder KeePass-Datei importieren"
+    },
+    "tooltipImportCredentialsFile": {
+        "message": "Tresor-Backup (.json), CSV- oder KeePass-Datei (.kdbx) hochladen und Import in der App starten"
+    },
+    "lblAppRequestImportFile": {
+        "message": "Backup- (.json), CSV- oder KeePass-Datei (.kdbx) auswählen"
+    },
+    "lblSendToApp": {
+        "message": "An App senden"
+    },
+    "lblAppRequestMessageImportCredentialsFile": {
+        "message": "Wähle eine Backup- (.json), CSV- oder KeePass-Datei (.kdbx) für den Import in der App"
+    },
+    "lblAppRequestMessageWaitingImportApproval": {
+        "message": "Anfrage zum Senden der Importdatei an die App"
+    },
+    "errorMessageUnsupportedImportFile": {
+        "message": "Bitte wähle eine nicht-leere .json-, .csv- oder .kdbx-Datei (max. 50 MB)."
+    },
+    "successMessageImportFileSent": {
+        "message": "Die Datei wurde an die App gesendet. Bitte setze den Import in der App fort."
     }
-
 }
