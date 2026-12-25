@@ -590,7 +590,7 @@ function openPasswordRequestDialog(command, tabId, website, credentialUid, user)
     height = 730;
   } else if (command === "import_credentials_file") {
     width = 660;
-    height = 700;
+    height = 745;
   }
 
   const requestData = JSON.stringify({ 
